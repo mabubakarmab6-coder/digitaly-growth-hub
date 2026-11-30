@@ -15,18 +15,24 @@ const retiredSlugs = [
   "how-does-digital-marketing-work",
 ];
 
-test("all nine removed articles and the Insights listing return HTTP 404", async () => {
-  for (const path of ["/insights", ...retiredSlugs.map(slug => `/insights/${slug}`)]) {
+test("all nine removed articles still return HTTP 404", async () => {
+  for (const path of retiredSlugs.map(slug => `/insights/${slug}`)) {
     const response = await fetch(`${origin}${path}`, { redirect: "manual" });
     assert.equal(response.status, 404, path);
   }
 });
 
-test("the public sitemap excludes the removed Insights section and articles", async () => {
+test("the dedicated Insights overview is accessible", async () => {
+  const response = await fetch(`${origin}/insights`, { redirect: "manual" });
+  assert.equal(response.status, 200);
+});
+
+test("the public sitemap includes the Insights overview but excludes retired articles", async () => {
   const response = await fetch(`${origin}/sitemap.xml`);
   assert.equal(response.status, 200);
   const xml = await response.text();
   assert.ok(xml.includes("<urlset"));
-  assert.equal(/<loc>[^<]*\/insights(?:[\/<])/.test(xml), false);
+  assert.ok(xml.includes("https://digitalymarket.com/insights</loc>"));
+  assert.equal(/<loc>[^<]*\/insights\//.test(xml), false);
   assert.ok(xml.includes("https://digitalymarket.com/services/web-creation</loc>"));
 });

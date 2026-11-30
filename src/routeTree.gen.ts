@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DiagnosticDemoRouteImport } from './routes/diagnostic-demo'
 import { Route as FounderRouteImport } from './routes/founder'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -50,6 +51,11 @@ const DiagnosticDemoRoute = DiagnosticDemoRouteImport.update({
 const FounderRoute = FounderRouteImport.update({
   id: '/founder',
   path: '/founder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/diagnostic-demo': typeof DiagnosticDemoRoute
   '/founder': typeof FounderRoute
+  '/insights': typeof InsightsRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/diagnostic-demo': typeof DiagnosticDemoRoute
   '/founder': typeof FounderRoute
+  '/insights': typeof InsightsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/diagnostic-demo': typeof DiagnosticDemoRoute
   '/founder': typeof FounderRoute
+  '/insights': typeof InsightsRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/diagnostic-demo'
     | '/founder'
+    | '/insights'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/diagnostic-demo'
     | '/founder'
+    | '/insights'
     | '/privacy'
     | '/sitemap.xml'
     | '/start'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/diagnostic-demo'
     | '/founder'
+    | '/insights'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
@@ -296,6 +308,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   DiagnosticDemoRoute: typeof DiagnosticDemoRoute
   FounderRoute: typeof FounderRoute
+  InsightsRoute: typeof InsightsRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -337,6 +350,13 @@ declare module '@tanstack/react-router' {
       path: '/founder'
       fullPath: '/founder'
       preLoaderRoute: typeof FounderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -498,6 +518,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   DiagnosticDemoRoute: DiagnosticDemoRoute,
   FounderRoute: FounderRoute,
+  InsightsRoute: InsightsRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

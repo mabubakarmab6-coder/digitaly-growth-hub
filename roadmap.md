@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add Insights between Work and About in the shared header, introduce its dedicated overview without restoring retired articles, and verify desktop/mobile navigation without publishing (four widths; three article/sitemap checks pass).
+
 - [x] Remove separate header dropdown buttons; verify cursor-open menus, keyboard access, phone taps, and consultation opening without publishing (five widths, no overflow/runtime errors, 14 regression tests pass).
 
 - [x] Remove the Home dropdown and align shared navigation/consultation-button typography and styling; verify desktop/mobile without publishing (seven widths, direct Home navigation, Services dropdown, consultation dialog, 14 regression checks).

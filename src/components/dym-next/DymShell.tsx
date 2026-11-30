@@ -29,6 +29,7 @@ const navigation:NavigationItem[]=[
   {title:"Services",path:"/services",children:serviceMenu},
   {title:"Industries",path:"/industries",children:[{title:"All industries",path:"/industries"},{title:"E-commerce businesses",path:"/industries/ecommerce"},{title:"Manufacturers",path:"/industries/manufacturing-b2b"},{title:"Local businesses",path:"/industries/local-business"},{title:"Professional services",path:"/industries/professional-services"}]},
   {title:"Work",path:"/work",children:[{title:"Selected work",path:"/work"},{title:"Gems Gallery",path:"/work/gemstone-gallery"},{title:"SensyTalk",path:"/work/SensyTalk"}]},
+  {title:"Insights",path:"/insights",children:[]},
   {title:"About",path:"/about",children:[{title:"About DigitalyMarket",path:"/about"},{title:"Meet the founder",path:"/founder"},{title:"Our methodology",path:"/#method"}]},
   {title:"Contact",path:INQUIRY_PATH,children:[{title:"Start a growth conversation",path:INQUIRY_PATH},{title:"Our approach",path:"/#method"},{title:"Frequently asked questions",path:"/#faq"}]},
 ];
