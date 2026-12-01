@@ -4,7 +4,6 @@ import { blogPosts } from "@/data/blog";
 import { industries } from "@/data/industries";
 
 const BASE_URL = "https://digitalymarket.com";
-const LAST_MODIFIED = "2026-10-13";
 
 interface SitemapEntry {
   path: string;
@@ -22,12 +21,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/about", changefreq: "monthly", priority: "0.8" },
           { path: "/founder", changefreq: "monthly", priority: "0.7" },
           { path: "/services", changefreq: "weekly", priority: "0.9" },
+          { path: "/services/web-creation", changefreq: "monthly", priority: "0.7" },
+          { path: "/services/paid-marketing", changefreq: "monthly", priority: "0.7" },
           { path: "/services/GEO", changefreq: "monthly", priority: "0.7" },
           { path: "/services/seo", changefreq: "monthly", priority: "0.7" },
           { path: "/services/ecommerce-marketplace-growth", changefreq: "monthly", priority: "0.7" },
           { path: "/services/analytics-cro", changefreq: "monthly", priority: "0.7" },
-          { path: "/services/paid-marketing", changefreq: "monthly", priority: "0.7" },
-          { path: "/services/web-creation", changefreq: "monthly", priority: "0.7" },
           { path: "/industries", changefreq: "weekly", priority: "0.9" },
           ...industries.map((industry) => ({
             path: `/industries/${industry.slug}`,
@@ -52,7 +51,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
-            `    <lastmod>${e.lastmod ?? LAST_MODIFIED}</lastmod>`,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

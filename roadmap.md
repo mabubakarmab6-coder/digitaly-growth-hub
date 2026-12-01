@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Update sitemap dates/coverage and complete a deep preview/live SEO and GEO audit; all 29 pages reachable, 16 tests pass; report delivered without publishing.
+- [x] Check Google's sitemap record and priority-article indexing using the selected verified URL-prefix property (0 errors/warnings; digital marketing guide, GEO guide and GEO service indexed with matching canonicals).
+- [ ] Implement additional verified SEO corrections (blocked: awaiting the SEO review approval).
+
 - [x] Restore all nine articles, list them on Insights, restore sitemap entries, and verify reading/navigation without publishing (14 tests pass; four widths, article clicks, and consultation opening checked).
 
 - [x] Add Insights between Work and About in the shared header, introduce its dedicated overview without restoring retired articles, and verify desktop/mobile navigation without publishing (four widths; three article/sitemap checks pass).

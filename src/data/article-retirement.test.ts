@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
+import { blogPosts } from "./blog";
 
 // Integration checks against the running preview; never target production.
 const origin = "http://localhost:8080";
@@ -42,4 +43,33 @@ test("the public sitemap includes the Insights overview and all nine restored ar
 test("unknown articles still return HTTP 404", async () => {
   const response = await fetch(`${origin}/insights/not-a-real-article`, { redirect: "manual" });
   assert.equal(response.status, 404);
+});
+
+test("sitemap uses page-specific article dates and omits fallback dates elsewhere", async () => {
+  const response = await fetch(`${origin}/sitemap.xml`);
+  assert.equal(response.status, 200);
+  const xml = await response.text();
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1] ?? "");
+  assert.equal(entries.length, 29);
+  for (const entry of entries) {
+    const article = blogPosts.find(post => entry.includes(`/insights/${post.slug}</loc>`));
+    if (article) {
+      assert.ok(entry.includes(`<lastmod>${article.modifiedDate ?? article.publishDate}</lastmod>`), article.slug);
+    } else {
+      assert.equal(entry.includes("<lastmod>"), false, entry);
+    }
+  }
+});
+
+test("sitemap keeps the approved origin, unique reachable URLs, and canonical GEO casing", async () => {
+  const xml = await (await fetch(`${origin}/sitemap.xml`)).text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1] ?? "");
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(urls.includes("https://digitalymarket.com/services/GEO"));
+  assert.equal(urls.includes("https://digitalymarket.com/services/geo"), false);
+  for (const url of urls) {
+    assert.equal(new URL(url).origin, "https://digitalymarket.com");
+    const response = await fetch(`${origin}${new URL(url).pathname}`, { redirect: "manual" });
+    assert.equal(response.status, 200, url);
+  }
 });
