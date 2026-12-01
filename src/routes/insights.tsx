@@ -15,6 +15,7 @@ export const Route = createFileRoute("/insights")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://digitalymarket.com/insights" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://digitalymarket.com/insights" }],

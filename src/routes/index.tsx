@@ -25,10 +25,14 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
+          "@id": "https://digitalymarket.com/#organization",
+          url: "https://digitalymarket.com/",
           name: "DigitalyMarket",
           description,
           founder: {
             "@type": "Person",
+            "@id": "https://digitalymarket.com/founder#person",
+            url: "https://digitalymarket.com/founder",
             name: "Mohammad Abubakar",
             jobTitle: "Founder & Growth Strategist",
           },

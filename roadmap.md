@@ -2,7 +2,9 @@
 
 - [x] Update sitemap dates/coverage and complete a deep preview/live SEO and GEO audit; all 29 pages reachable, 16 tests pass; report delivered without publishing.
 - [x] Check Google's sitemap record and priority-article indexing using the selected verified URL-prefix property (0 errors/warnings; digital marketing guide, GEO guide and GEO service indexed with matching canonicals).
-- [ ] Implement additional verified SEO corrections (blocked: awaiting the SEO review approval).
+- [x] Implement approved verified SEO metadata/content corrections, recheck the stale findings and record three completed fixes; 19 tests and article/author/navigation checks pass; not published.
+- [x] Correct the privacy disclosure for confirmed Google Analytics 4 and Google Tag Manager only; preserve tracking and enquiry rules; phone layout and Google privacy links verified.
+- [ ] Resolve the remaining legacy service-page scope before deleting public pages (blocked: separate retirement authorization required).
 
 - [x] Restore all nine articles, list them on Insights, restore sitemap entries, and verify reading/navigation without publishing (14 tests pass; four widths, article clicks, and consultation opening checked).
 

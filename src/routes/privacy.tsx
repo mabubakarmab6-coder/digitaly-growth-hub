@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/components/site/constants";
 
 const title = "Privacy Policy | DigitalyMarket";
 const description =
-  "How DigitalyMarket collects, uses and protects the information you share through a growth conversation enquiry.";
+  "How DigitalyMarket handles enquiry information and website analytics through Google Analytics 4 and Google Tag Manager.";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -54,13 +54,16 @@ const sections: { heading: string; body: string[] }[] = [
   {
     heading: "Analytics",
     body: [
-      "This website does not use analytics, advertising pixels or tracking cookies. We do not record which pages you visit.",
+      "This website uses Google Analytics 4, delivered through Google Tag Manager, to understand website usage. Google Tag Manager manages the analytics tag; it is not a separate analytics reporting service.",
+      "Analytics can collect information about pages viewed, interactions, device and browser details, and traffic sources. Google Analytics may use cookies or similar technologies, depending on your browser settings and the analytics configuration.",
+      "Google Analytics 4 and Google Tag Manager are the only currently enabled website tracking tools. We do not send the name, work email, company name or free-text answers from your enquiry form to Google Analytics.",
     ],
   },
   {
     heading: "Your choices",
     body: [
       "You can request access to, correction of, or deletion of the information you shared with us. Email us and we'll action it.",
+      "You can manage cookies through your browser settings. These settings may limit analytics collection. For information about Google's processing, see Google's Privacy Policy and its explanation of how Google uses information from sites that use its services.",
     ],
   },
 ];
@@ -78,8 +81,8 @@ function PrivacyPage() {
                 Privacy Policy
               </h1>
               <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                We keep this simple: we only collect what you choose to tell us in an enquiry, and we
-                only use it to reply to you.
+                This policy explains how we handle information you share in an enquiry and how
+                Google Analytics helps us understand website usage.
               </p>
 
               <div className="mt-12 grid gap-10">
@@ -99,6 +102,14 @@ function PrivacyPage() {
                   </section>
                 ))}
               </div>
+
+              <section className="mt-10">
+                <h2 className="text-xl font-semibold text-foreground">Google's Privacy Information</h2>
+                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                  <li><a href="https://policies.google.com/privacy" className="font-semibold text-primary underline underline-offset-4">Google Privacy Policy</a></li>
+                  <li><a href="https://policies.google.com/technologies/partner-sites" className="font-semibold text-primary underline underline-offset-4">How Google Uses Information From Sites That Use Its Services</a></li>
+                </ul>
+              </section>
 
               <p className="mt-12 border-t border-hairline pt-6 text-sm text-muted-foreground">
                 Questions about this policy?{" "}

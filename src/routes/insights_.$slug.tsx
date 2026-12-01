@@ -49,6 +49,8 @@ export const Route = createFileRoute("/insights_/$slug")({
             dateModified: post.modifiedDate ?? post.publishDate,
             author: {
               "@type": "Person",
+              "@id": `${origin}/founder#person`,
+              url: `${origin}/founder`,
               name: post.author,
             },
             mainEntityOfPage: {
@@ -57,6 +59,8 @@ export const Route = createFileRoute("/insights_/$slug")({
             },
             publisher: {
               "@type": "Organization",
+              "@id": `${origin}/#organization`,
+              url: `${origin}/`,
               name: "DigitalyMarket",
               logo: {
                 "@type": "ImageObject",
@@ -119,9 +123,12 @@ function InsightsPage() {
                 {post.title}
              </h1>
              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <span>{post.author}</span>
+                <Link to="/founder" className="hover:text-primary hover:underline">{post.author}</Link>
                 <span>•</span>
                 <time dateTime={post.publishDate}>{formattedDate}</time>
+                {post.modifiedDate && post.modifiedDate !== post.publishDate ? (
+                  <span>Updated <time dateTime={post.modifiedDate}>{new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${post.modifiedDate}T00:00:00Z`))}</time></span>
+                ) : null}
              </div>
              <div 
                className="mt-12 text-foreground" 

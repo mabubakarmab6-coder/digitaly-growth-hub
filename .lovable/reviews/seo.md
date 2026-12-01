@@ -1,5 +1,9 @@
 # DigitalyMarket SEO & GEO Review
 
+## Approved Fixes Completed
+
+Three stored failing findings were corrected and recorded as fixed awaiting scanner verification: root metadata fallback, social-preview completeness and the digital-marketing guide opportunity. All 29 public pages have unique titles/descriptions and self-referencing canonicals/OG URLs; 19 tests pass. Added verified Google sources and qualified GEO claims, related guides, author links and stable entity IDs. The two significantly revised articles carry December 1 update dates. The privacy statement now discloses only the user-confirmed GA4/GTM tools, with no tracking configuration changes. Legacy service scope still needs a separate retirement decision. Nothing published; this status supersedes the baseline recommendations below.
+
 **0 current scanner findings are failing; all 9 current foundations findings pass.** The full content, metadata and GSC scanner records are stale (November 1) and are not a current verdict. Fresh manual checks and Google's current search snapshot are summarized below.
 
 ## Current Scanner Findings

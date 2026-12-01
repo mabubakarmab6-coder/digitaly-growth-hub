@@ -17,7 +17,7 @@ export const Route=createFileRoute("/founder")({
   head:()=>({
     meta:[{title},{name:"description",content:description},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:type",content:"website"},{property:"og:url",content:url},{name:"twitter:card",content:"summary_large_image"}],
     links:[{rel:"canonical",href:url}],
-    scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage",mainEntity:{"@type":"Person",name:"Mohammad Abubakar Siddiqui",jobTitle:"Founder & Growth Strategist",worksFor:{"@type":"Organization",name:"DigitalyMarket",url:"https://digitalymarket.com"}}})}],
+    scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage",url,mainEntity:{"@type":"Person","@id":`${url}#person`,url,name:"Mohammad Abubakar Siddiqui",jobTitle:"Founder & Growth Strategist",worksFor:{"@type":"Organization","@id":"https://digitalymarket.com/#organization",name:"DigitalyMarket",url:"https://digitalymarket.com/"}}})}],
   }),
 });
 const experience=[
