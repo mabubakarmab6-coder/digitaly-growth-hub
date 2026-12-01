@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 // Integration checks against the running preview; never target production.
 const origin = "http://localhost:8080";
-const retiredSlugs = [
+const restoredSlugs = [
   "what-is-digital-marketing",
   "what-is-ecommerce-marketing",
   "what-is-ecommerce-growth",
@@ -15,10 +15,10 @@ const retiredSlugs = [
   "how-does-digital-marketing-work",
 ];
 
-test("all nine removed articles still return HTTP 404", async () => {
-  for (const path of retiredSlugs.map(slug => `/insights/${slug}`)) {
+test("all nine restored articles return HTTP 200", async () => {
+  for (const path of restoredSlugs.map(slug => `/insights/${slug}`)) {
     const response = await fetch(`${origin}${path}`, { redirect: "manual" });
-    assert.equal(response.status, 404, path);
+    assert.equal(response.status, 200, path);
   }
 });
 
@@ -27,12 +27,19 @@ test("the dedicated Insights overview is accessible", async () => {
   assert.equal(response.status, 200);
 });
 
-test("the public sitemap includes the Insights overview but excludes retired articles", async () => {
+test("the public sitemap includes the Insights overview and all nine restored articles", async () => {
   const response = await fetch(`${origin}/sitemap.xml`);
   assert.equal(response.status, 200);
   const xml = await response.text();
   assert.ok(xml.includes("<urlset"));
   assert.ok(xml.includes("https://digitalymarket.com/insights</loc>"));
-  assert.equal(/<loc>[^<]*\/insights\//.test(xml), false);
+  for (const slug of restoredSlugs) {
+    assert.ok(xml.includes(`https://digitalymarket.com/insights/${slug}</loc>`), slug);
+  }
   assert.ok(xml.includes("https://digitalymarket.com/services/web-creation</loc>"));
+});
+
+test("unknown articles still return HTTP 404", async () => {
+  const response = await fetch(`${origin}/insights/not-a-real-article`, { redirect: "manual" });
+  assert.equal(response.status, 404);
 });

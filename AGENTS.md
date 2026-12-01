@@ -21,6 +21,6 @@
 - Serve website photography and approved logos through WebP asset pointers, keep shared editorial URLs in one data module, and retain PNG favicon/JPEG social-preview compatibility copies and original CDN pointers, because image optimization must preserve artwork and earlier deployments.
 
 - Retire article sections by deleting their route files and data and removing navigation, previews, and sitemap entries together, because removed articles must return real 404 responses without dangling links.
-- Keep the Insights overview separate from retired article URLs; restoring its navigation must not republish removed articles.
+- Keep the Insights overview and un-nested article reader as separate leaf routes backed by shared article data, because listing and reading pages require independent metadata and must not render over one another.
 - Apply heading capitalization in the global heading-only CSS rule, including nested accents and overrides of uppercase utilities, because dynamic headings must stay consistent without changing shared data, brands, or body copy.
 - Style the shared header with global font/color tokens independently of its page shell; open populated menus from the parent link by pointer hover, keyboard focus, or first touch without separate dropdown buttons, because all headers must stay consistent and accessible.

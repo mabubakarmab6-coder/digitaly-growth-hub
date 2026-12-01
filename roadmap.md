@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Restore all nine articles, list them on Insights, restore sitemap entries, and verify reading/navigation without publishing (14 tests pass; four widths, article clicks, and consultation opening checked).
+
 - [x] Add Insights between Work and About in the shared header, introduce its dedicated overview without restoring retired articles, and verify desktop/mobile navigation without publishing (four widths; three article/sitemap checks pass).
 
 - [x] Remove separate header dropdown buttons; verify cursor-open menus, keyboard access, phone taps, and consultation opening without publishing (five widths, no overflow/runtime errors, 14 regression tests pass).

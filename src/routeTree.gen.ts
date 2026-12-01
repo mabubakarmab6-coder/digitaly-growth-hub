@@ -20,6 +20,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
+import { Route as InsightsSlugRouteImport } from './routes/insights_.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesGEORouteImport } from './routes/services.GEO'
 import { Route as ServicesAnalyticsCroRouteImport } from './routes/services.analytics-cro'
@@ -86,6 +87,11 @@ const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
 const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
   id: '/industries/$slug',
   path: '/industries/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights_/$slug',
+  path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/services/GEO': typeof ServicesGEORoute
   '/services/analytics-cro': typeof ServicesAnalyticsCroRoute
   '/services/ecommerce-marketplace-growth': typeof ServicesEcommerceMarketplaceGrowthRoute
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/services/GEO': typeof ServicesGEORoute
   '/services/analytics-cro': typeof ServicesAnalyticsCroRoute
   '/services/ecommerce-marketplace-growth': typeof ServicesEcommerceMarketplaceGrowthRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/insights_/$slug': typeof InsightsSlugRoute
   '/services/GEO': typeof ServicesGEORoute
   '/services/analytics-cro': typeof ServicesAnalyticsCroRoute
   '/services/ecommerce-marketplace-growth': typeof ServicesEcommerceMarketplaceGrowthRoute
@@ -239,6 +248,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/industries/$slug'
+    | '/insights/$slug'
     | '/services/GEO'
     | '/services/analytics-cro'
     | '/services/ecommerce-marketplace-growth'
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/industries/$slug'
+    | '/insights/$slug'
     | '/services/GEO'
     | '/services/analytics-cro'
     | '/services/ecommerce-marketplace-growth'
@@ -288,6 +299,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/industries/$slug'
+    | '/insights_/$slug'
     | '/services/GEO'
     | '/services/analytics-cro'
     | '/services/ecommerce-marketplace-growth'
@@ -314,6 +326,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StartRoute: typeof StartRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkSensyTalkRoute: typeof WorkSensyTalkRoute
   WorkGemstoneGalleryRoute: typeof WorkGemstoneGalleryRoute
@@ -399,6 +412,13 @@ declare module '@tanstack/react-router' {
       path: '/industries/$slug'
       fullPath: '/industries/$slug'
       preLoaderRoute: typeof IndustriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/$slug': {
+      id: '/insights_/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -524,6 +544,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StartRoute: StartRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkSensyTalkRoute: WorkSensyTalkRoute,
   WorkGemstoneGalleryRoute: WorkGemstoneGalleryRoute,

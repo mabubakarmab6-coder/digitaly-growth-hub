@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { blogPosts } from "@/data/blog";
 import { industries } from "@/data/industries";
 
 const BASE_URL = "https://digitalymarket.com";
@@ -7,6 +8,7 @@ const LAST_MODIFIED = "2026-10-13";
 
 interface SitemapEntry {
   path: string;
+  lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
@@ -36,6 +38,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/work/gemstone-gallery", changefreq: "monthly", priority: "0.8" },
           { path: "/work/SensyTalk", changefreq: "monthly", priority: "0.8" },
           { path: "/insights", changefreq: "monthly", priority: "0.6" },
+          ...blogPosts.map((post) => ({
+            path: `/insights/${post.slug}`,
+            lastmod: post.modifiedDate ?? post.publishDate,
+            changefreq: "monthly" as const,
+            priority: "0.6",
+          })),
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
         ];
 
@@ -44,7 +52,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
-            `    <lastmod>${LAST_MODIFIED}</lastmod>`,
+            `    <lastmod>${e.lastmod ?? LAST_MODIFIED}</lastmod>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
