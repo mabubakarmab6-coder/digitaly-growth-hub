@@ -27,3 +27,4 @@
 - Apply heading capitalization in the global heading-only CSS rule, including nested accents and overrides of uppercase utilities, because dynamic headings must stay consistent without changing shared data, brands, or body copy.
 - Style the shared header with global font/color tokens independently of its page shell; open populated menus from the parent link by pointer hover, keyboard focus, or first touch without separate dropdown buttons, because all headers must stay consistent and accessible.
 - Keep editorial image descriptions with shared editorial assets and project image descriptions in shared work records, because repeated placements must describe the same visible subject without inventing screenshots or outcomes.
+- Keep the homepage location embed isolated in FooterLocation and omit external map loading on local or credential-bearing previews, because footer maps must not affect other pages or expose preview credentials.

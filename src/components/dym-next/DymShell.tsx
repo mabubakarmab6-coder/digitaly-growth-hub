@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/site/BrandLogo";
+import { FooterLocation } from "@/components/site/FooterLocation";
 import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
 import { CONTACT_EMAIL, INQUIRY_PATH, INSTAGRAM_URL, LINKEDIN_URL } from "@/components/site/constants";
 import "./dym-next.css";
@@ -65,19 +66,19 @@ export function DymHeader(){
     </div>
   </header>;
 }
-export function DymFooter(){
+export function DymFooter({homepage=false}:{homepage?:boolean}){
  return <footer className="dm-footer"><div className="dm-container"><div className="dm-footer-main">
   <div><a href="/" className="dm-footer-logo" aria-label="DigitalyMarket homepage"><BrandLogo/></a><p>DigitalyMarket is a business-first digital growth consultancy. Understand · Strategize · Grow.</p></div>
   <div><h4>Explore</h4><a href="/about">About</a><a href="/founder">Meet the founder</a><a href="/industries">Who we help</a><a href="/work">Selected work</a></div>
   <div><h4>Capabilities</h4>{dymServices.map(x=><a key={x[2]} href={x[2]}>{x[1]}</a>)}</div>
   <div><h4>Connect</h4><a href={INQUIRY_PATH}>Start a conversation</a><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a><a href="/privacy">Privacy policy</a></div>
- </div><div className="dm-footer-bottom"><span>© {new Date().getFullYear()} DigitalyMarket · Understand · Strategize · Grow.</span><span><a href="/privacy">Privacy</a></span></div></div></footer>;
+ </div>{homepage&&<FooterLocation/>}<div className="dm-footer-bottom"><span>© {new Date().getFullYear()} DigitalyMarket · Understand · Strategize · Grow.</span><span><a href="/privacy">Privacy</a></span></div></div></footer>;
 }
 export function DymCta(){
  return <div className="dm-container dm-cta-wrap"><section className="dm-cta-section"><div><span className="dm-eyebrow">START WITH CLARITY</span><h2>Before choosing a service, understand the challenge.</h2><p>Tell us what you're trying to achieve. We'll start with the business problem.</p></div><a href={INQUIRY_PATH} className="dm-btn dm-btn-white">Start a conversation ↗</a></section></div>;
 }
 export function DymShell({children,homepage=false}:{children:ReactNode;homepage?:boolean}){
- return <div className={"dm-site"+(homepage?" dm-home":"")}><a className="dm-skip-link" href="#main">Skip to content</a><DymHeader/><main id="main">{children}</main><DymFooter/><GlobalFloatingCta/></div>;
+  return <div className={"dm-site"+(homepage?" dm-home":"")}><a className="dm-skip-link" href="#main">Skip to content</a><DymHeader/><main id="main">{children}</main><DymFooter homepage={homepage}/><GlobalFloatingCta/></div>;
 }
 export function DymPageHero({eyebrow,title,description,crumb}:{eyebrow:string;title:string;description:string;crumb:string}){
  return <section className="dm-page-hero"><div className="dm-container"><div className="dm-breadcrumb"><a href="/">Home</a><span>/</span><span>{crumb}</span></div><span className="dm-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><div className="dm-cta-row"><a href={INQUIRY_PATH} className="dm-btn dm-btn-primary">Start a conversation ↗</a><a href="/work" className="dm-btn dm-btn-outline">Explore project examples</a></div></div></section>;
