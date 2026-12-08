@@ -71,7 +71,7 @@ export function DymFooter(){
   <div><h4>Explore</h4><a href="/about">About</a><a href="/founder">Meet the founder</a><a href="/industries">Who we help</a><a href="/work">Selected work</a></div>
   <div><h4>Capabilities</h4>{dymServices.map(x=><a key={x[2]} href={x[2]}>{x[1]}</a>)}</div>
   <div><h4>Connect</h4><a href={INQUIRY_PATH}>Start a conversation</a><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a><a href="/privacy">Privacy policy</a></div>
- </div><div className="dm-footer-bottom"><span>© {new Date().getFullYear()} DigitalyMarket · Understand · Strategize · Grow.</span><span><a href="/sitemap.xml">Sitemap</a> · <a href="/privacy">Privacy</a></span></div></div></footer>;
+ </div><div className="dm-footer-bottom"><span>© {new Date().getFullYear()} DigitalyMarket · Understand · Strategize · Grow.</span><span><a href="/privacy">Privacy</a></span></div></div></footer>;
 }
 export function DymCta(){
  return <div className="dm-container dm-cta-wrap"><section className="dm-cta-section"><div><span className="dm-eyebrow">START WITH CLARITY</span><h2>Before choosing a service, understand the challenge.</h2><p>Tell us what you're trying to achieve. We'll start with the business problem.</p></div><a href={INQUIRY_PATH} className="dm-btn dm-btn-white">Start a conversation ↗</a></section></div>;
