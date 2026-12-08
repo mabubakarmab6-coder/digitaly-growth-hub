@@ -158,7 +158,7 @@ export function WorkAndInsights() {
                       >
                         <img
                           src={project.imageUrl || fallbackImage.url}
-                          alt={`${project.title} preview`}
+                          alt={project.imageAlt}
                           loading="lazy"
                           width={1200}
                           height={750}

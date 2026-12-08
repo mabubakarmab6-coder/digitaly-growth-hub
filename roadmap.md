@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Reviewed actual artwork and optimized accurate, accessible alt descriptions; verified 88 image placements across 29 pages, homepage-to-case-study navigation, and 21 tests; not published.
+
 - [x] Update sitemap dates/coverage and complete a deep preview/live SEO and GEO audit; all 29 pages reachable, 16 tests pass; report delivered without publishing.
 - [x] Check Google's sitemap record and priority-article indexing using the selected verified URL-prefix property (0 errors/warnings; digital marketing guide, GEO guide and GEO service indexed with matching canonicals).
 - [x] Implement approved verified SEO metadata/content corrections, recheck the stale findings and record three completed fixes; 19 tests and article/author/navigation checks pass; not published.

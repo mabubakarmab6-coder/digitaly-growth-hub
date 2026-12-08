@@ -9,6 +9,7 @@ import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
 import { Reveal } from "@/components/site/Reveal";
 import { Cta } from "@/components/site/Cta";
 import { INQUIRY_PATH } from "@/components/site/constants";
+import { workProjects } from "@/data/work";
 
 const url = "https://digitalymarket.com/work/SensyTalk";
 const liveUrl = "https://sensytalk-redesign.vercel.app/";
@@ -174,7 +175,7 @@ function SensyTalkCaseStudy() {
         <section className="relative overflow-hidden bg-navy">
           <img
             src={heroImage.url}
-            alt="SensyTalk redesigned homepage hero interface showing official Meta WhatsApp Business Solution Partner positioning and live product tour"
+            alt={workProjects.find(project => project.slug === "SensyTalk")?.imageAlt ?? "SensyTalk website redesign"}
             width={1600}
             height={1008}
             className="absolute inset-0 h-full w-full object-cover opacity-35"
@@ -407,7 +408,7 @@ function SensyTalkCaseStudy() {
                 <div className="overflow-hidden rounded-3xl border border-hairline bg-card shadow-soft">
                   <img
                     src={inboxImage.url}
-                    alt="SensyTalk multi-agent shared inbox and visual drag-and-drop chatbot builder interface"
+                    alt="SensyTalk WhatsApp shared inbox with conversation tags beside a visual chatbot workflow builder"
                     className="w-full object-cover"
                   />
                   <div className="p-7">
@@ -423,7 +424,7 @@ function SensyTalkCaseStudy() {
                 <div className="overflow-hidden rounded-3xl border border-hairline bg-card shadow-soft">
                   <img
                     src={pricingImage.url}
-                    alt="SensyTalk transparent pricing tiers with interactive dynamic ROI calculator"
+                    alt="SensyTalk pricing comparison showing three subscription plans and their included features"
                     className="w-full object-cover"
                   />
                   <div className="p-7">

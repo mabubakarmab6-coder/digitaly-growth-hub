@@ -7,7 +7,7 @@ import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
 import { Reveal } from "@/components/site/Reveal";
 import { Cta } from "@/components/site/Cta";
 import { INQUIRY_PATH } from "@/components/site/constants";
-import { GEMS_GALLERY_LIVE_URL } from "@/data/work";
+import { GEMS_GALLERY_LIVE_URL, workProjects } from "@/data/work";
 
 const url = "https://digitalymarket.com/work/gemstone-gallery";
 const liveUrl = GEMS_GALLERY_LIVE_URL;
@@ -172,7 +172,7 @@ function GemsGalleryCaseStudy() {
         <section className="relative overflow-hidden bg-navy">
           <img
             src={heroImage.url}
-            alt="Abstract composition of faceted and polished gemstone forms over a navy digital grid, representing gemstone manufacturing and digital strategy"
+            alt={workProjects.find(project => project.slug === "gemstone-gallery")?.imageAlt ?? "Gemstone illustration for the Gems Gallery case study"}
             width={1600}
             height={1008}
             className="absolute inset-0 h-full w-full object-cover opacity-40"

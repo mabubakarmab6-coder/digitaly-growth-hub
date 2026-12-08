@@ -21,7 +21,7 @@ export function Founder() {
             <div className="aspect-[4/5] w-full sm:aspect-[3/4] lg:aspect-[4/5]">
               <img
                 src={founderSeated.url}
-                alt="DigitalyMarket founder Mohammad Abubakar seated at his desk in a professional setting"
+                alt="Mohammad Abubakar Siddiqui, founder of DigitalyMarket, seated at his desk"
                 loading="lazy"
                 decoding="async"
                 width={1024}

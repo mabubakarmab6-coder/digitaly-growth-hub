@@ -31,6 +31,7 @@ export interface WorkProject {
   detailedServices?: ProjectServiceArea[]; // For the 17-section Case Study
   technologies: string[];
   imageUrl: string;
+  imageAlt: string;
   liveUrl?: string; // External client website
   projectHubSlug?: string; // e.g. 'gemstone-gallery' mapping to /projects/gemstone-gallery
   status?: string; // Overall project status
@@ -76,6 +77,7 @@ export const workProjects: WorkProject[] = [
     ],
     technologies: ["UX Strategy", "Information Architecture", "AI-Assisted Development", "SEO", "GEO"],
     imageUrl: gemsGalleryHero.url,
+    imageAlt: "Gems Gallery case-study illustration of faceted gemstones and polished stones on a geometric grid",
     liveUrl: GEMS_GALLERY_LIVE_URL,
     status: "Completed",
     nextSteps: "Future improvements could include technical SEO completion, tracking measurement from traffic to inquiry, and content expansion around manufacturing processes.",
@@ -127,6 +129,7 @@ export const workProjects: WorkProject[] = [
     ],
     technologies: ["React 19", "Vite 8", "Tailwind CSS", "Lucide Icons", "TypeScript", "CRO", "SEO", "GEO"],
     imageUrl: sensytalkHero.url,
+    imageAlt: "SensyTalk website redesign showing WhatsApp marketing messaging and product interface previews",
     liveUrl: "https://sensytalk-redesign.vercel.app",
     status: "Preview Deployed (Production Rollout Pending)",
     nextSteps: "Production DNS cutover from legacy WordPress to Vercel, automated CRM webhook ingestion, and 30-day post-launch conversion tracking.",

@@ -17,7 +17,7 @@ export const seoService: ExpandedService = {
   key: "SEO", eyebrow: "Search Engine Optimisation (SEO)",
   h1: "Be easier to find when customers are actively searching.",
   summary: "Improve how conventional search engines crawl, understand and display your pages. We connect technical health, useful content and buyer intent to genuine business opportunities.",
-  image: seoImage, alt: "Professional working environment representing search planning",
+  image: seoImage, alt: "Two professionals discussing documents during a business consultation",
   difference: "SEO focuses on conventional organic search, including Google and Bing results, indexing, keywords, technical quality and local visibility. GEO is a distinct offering for discovery through generative AI answers.",
   challenges: [
     {title:"Relevant buyers cannot find you",copy:"Important service, product and location pages are missing from relevant searches."},
@@ -43,7 +43,7 @@ export const marketplaceService: ExpandedService = {
   key:"E-commerce / Marketplace", eyebrow:"E-commerce & Marketplace Growth",
   h1:"Grow the right channels. Improve the buying experience.",
   summary:"Your own store and third-party marketplaces are different commercial environments. We diagnose discovery, catalogue quality, customer experience, operations and contribution before recommending changes.",
-  image:commerceImage,alt:"Products prepared for an e-commerce purchase experience",
+  image:commerceImage,alt:"E-commerce illustration with product cards, a shopping cart and an upward chart",
   difference:"A branded online store gives control over the customer experience and measurement. Marketplace growth additionally depends on listing relevance, platform policy, account health, fulfilment and platform-specific advertising.",
   challenges:[
     {title:"Products are hard to discover",copy:"Product taxonomy, listings and content are incomplete or inconsistent."},
@@ -69,7 +69,7 @@ export const analyticsService: ExpandedService = {
   key:"Analytics & CRO", eyebrow:"Analytics, Tracking & Conversion Optimisation",
   h1:"Stop counting activity. Start learning what drives outcomes.",
   summary:"Clear measurement helps you understand customer behaviour and remove avoidable buying friction. We prioritise trustworthy events, practical reporting and evidence-led conversion improvement.",
-  image:measurementImage,alt:"E-commerce setting representing digital customer journeys",
+  image:measurementImage,alt:"Product packaging beside a smartphone displaying an online store product page",
   difference:"Tracking, attribution and conversion optimisation solve related but different problems. The agency's own future T&T implementation remains a separate workstream; this is the client-facing service.",
   challenges:[
     {title:"Numbers disagree",copy:"Platforms report conflicting results and unclear event ownership."},

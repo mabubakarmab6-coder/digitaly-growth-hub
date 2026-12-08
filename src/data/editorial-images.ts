@@ -20,3 +20,16 @@ export const editorialImages = {
   geo: geo.url,
   analytics: analytics.url,
 } as const;
+
+/** Describe the visible subject, not the service outcome or an unverified client. */
+export const editorialImageAlts = {
+  team: "Team planning a project with sticky notes on an office wall",
+  commerce: "Shop assistant serving a customer at a retail checkout",
+  factory: "Manufacturing worker using a computer beside industrial machinery",
+  local: "Customer paying by card at a café counter",
+  gems: "Pearl necklace displayed in a jewelry box — editorial photograph, not Gems Gallery project work",
+  saas: "Laptop displaying charts and market data — editorial photograph, not the SensyTalk interface",
+  seo: "Smartphone showing a Facebook login beside wooden letters spelling social media",
+  geo: "Developers working at desktop computers in an office",
+  analytics: "Laptop displaying a website analytics dashboard with a traffic chart",
+} as const;
