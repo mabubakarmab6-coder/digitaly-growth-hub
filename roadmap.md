@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Correct excessive Insights article whitespace with a wider shared container, readable text measure, and responsive QA; preserve content, SEO, and unrelated layouts.
+
 - [x] Reviewed actual artwork and optimized accurate, accessible alt descriptions; verified 88 image placements across 29 pages, homepage-to-case-study navigation, and 21 tests; not published.
 
 - [x] Update sitemap dates/coverage and complete a deep preview/live SEO and GEO audit; all 29 pages reachable, 16 tests pass; report delivered without publishing.

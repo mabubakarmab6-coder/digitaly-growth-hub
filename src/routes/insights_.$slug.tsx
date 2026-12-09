@@ -130,8 +130,8 @@ function InsightsPage() {
   }).format(new Date(`${post.publishDate}T00:00:00Z`));
   return (
     <DymShell>
-        <article className="container-page py-16 sm:py-20 lg:py-28">
-          <div className="max-w-3xl mx-auto">
+        <article className="dm-container py-16 sm:py-20 lg:py-28">
+          <div className="mx-auto w-full max-w-5xl">
              {post.category ? (
                <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                  <Link to="/" className="transition-colors hover:text-foreground">Home</Link>
@@ -158,7 +158,7 @@ function InsightsPage() {
                 ) : null}
              </div>
              <div 
-               className="mt-12 text-foreground" 
+               className="mt-12 text-foreground [&_li]:max-w-[85ch] [&_p]:max-w-[85ch]"
                dangerouslySetInnerHTML={{ __html: post.content }} 
              />
              
