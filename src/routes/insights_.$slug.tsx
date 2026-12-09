@@ -35,6 +35,16 @@ export const Route = createFileRoute("/insights_/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: post.description },
+        ...(post.socialImage
+          ? [
+              { property: "og:image", content: `${origin}${post.socialImage.src}` },
+              { property: "og:image:width", content: String(post.socialImage.width) },
+              { property: "og:image:height", content: String(post.socialImage.height) },
+              { property: "og:image:alt", content: post.socialImage.alt },
+              { name: "twitter:image", content: `${origin}${post.socialImage.src}` },
+              { name: "twitter:image:alt", content: post.socialImage.alt },
+            ]
+          : []),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -47,6 +57,7 @@ export const Route = createFileRoute("/insights_/$slug")({
             description: post.description,
             datePublished: post.publishDate,
             dateModified: post.modifiedDate ?? post.publishDate,
+            ...(post.socialImage ? { image: `${origin}${post.socialImage.src}` } : {}),
             author: {
               "@type": "Person",
               "@id": `${origin}/founder#person`,
@@ -80,7 +91,23 @@ export const Route = createFileRoute("/insights_/$slug")({
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           }),
-        }
+        },
+        ...(post.faqs?.length
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: post.faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                  })),
+                }),
+              },
+            ]
+          : []),
       ],
     };
   },
