@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://digitalymarket.com/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "business-profile-verification", content: "QbHLWymdkX29vcF2iEOZ4MjoGshBJmGsp1j_FE3yUPc" },
+      { name: "business-profile-verification", content: "j8r8rCOzkYS0RwXBQM7z9XNdFEHNj8j89TaXvY2uFpg" },
     ],
     links: [{ rel: "canonical", href: "https://digitalymarket.com/" }],
     scripts: [
