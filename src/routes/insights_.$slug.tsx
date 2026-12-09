@@ -146,7 +146,7 @@ function InsightsPage() {
                </Link>
              )}
              {post.category ? <p className="eyebrow mb-5">{post.category}</p> : null}
-             <h1 className="text-4xl leading-[1.1] font-semibold text-foreground sm:text-5xl">
+             <h1 className="text-4xl leading-[1.1] font-semibold text-foreground text-balance sm:text-5xl">
                 {post.title}
              </h1>
              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">

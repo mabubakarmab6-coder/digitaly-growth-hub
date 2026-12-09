@@ -18,7 +18,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "what-is-digital-marketing",
-    title: "What Is Digital Marketing? Meaning, How It Works and a Practical Guide for Business Owners",
+    title: "What Is Digital Marketing? Meaning and How It Works",
     seoTitle: "What Is Digital Marketing? Meaning & How It Works",
     description: "What is digital marketing? A simple definition, what it includes, how it works for businesses, real examples, and how to build a strategy that grows sales.",
     publishDate: "2026-08-05",
