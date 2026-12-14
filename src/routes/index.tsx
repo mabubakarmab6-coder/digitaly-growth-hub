@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
             "@type": "Person",
             "@id": "https://digitalymarket.com/founder#person",
             url: "https://digitalymarket.com/founder",
-            name: "Mohammad Abubakar",
+            name: "M. Abubakar",
             jobTitle: "Founder & Growth Strategist",
           },
           areaServed: "Worldwide",

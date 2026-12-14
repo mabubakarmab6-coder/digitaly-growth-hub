@@ -21,7 +21,7 @@ export function Founder() {
             <div className="aspect-[4/5] w-full sm:aspect-[3/4] lg:aspect-[4/5]">
               <img
                 src={founderSeated.url}
-                alt="Mohammad Abubakar Siddiqui, founder of DigitalyMarket, seated at his desk"
+                alt="M. Abubakar, founder of DigitalyMarket, seated at his desk"
                 loading="lazy"
                 decoding="async"
                 width={1024}
@@ -30,7 +30,7 @@ export function Founder() {
               />
             </div>
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-navy/0 px-5 pt-10 pb-4 text-xs font-medium text-navy-foreground/90">
-              Mohammad Abubakar — Founder &amp; Growth Strategist
+              M. Abubakar — Founder &amp; Growth Strategist
             </figcaption>
           </figure>
         </Reveal>
@@ -40,7 +40,7 @@ export function Founder() {
           <h2 className="mt-4 text-3xl leading-[1.15] font-semibold text-foreground sm:text-4xl lg:text-[2.6rem]">
             Agency Leadership Grounded in Commercial Execution.
           </h2>
-          <p className="mt-6 text-lg font-semibold text-foreground">Mohammad Abubakar</p>
+          <p className="mt-6 text-lg font-semibold text-foreground">M. Abubakar</p>
           <p className="text-sm text-primary">Founder &amp; Principal Growth Strategist</p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
             DigitalyMarket was founded on a direct principle: digital marketing should be measured

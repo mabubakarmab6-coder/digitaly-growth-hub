@@ -9,7 +9,7 @@ export function FounderSignature() {
         <Reveal className="mx-auto flex max-w-3xl flex-col items-start gap-7 rounded-3xl border border-hairline bg-card p-7 shadow-soft sm:flex-row sm:items-center sm:gap-9 sm:p-9">
           <img
             src={founderSeated.url}
-            alt="Mohammad Abubakar Siddiqui, founder of DigitalyMarket, seated at his desk"
+            alt="M. Abubakar, founder of DigitalyMarket, seated at his desk"
             loading="lazy"
             decoding="async"
             width={320}
@@ -19,7 +19,7 @@ export function FounderSignature() {
           <div>
             <p className="eyebrow">From the founder</p>
             <p className="mt-3 text-lg font-semibold text-foreground">
-              Mohammad Abubakar Siddiqui
+              M. Abubakar
             </p>
             <p className="text-sm text-primary">Founder &amp; Growth Strategist</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">

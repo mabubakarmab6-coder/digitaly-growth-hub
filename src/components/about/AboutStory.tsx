@@ -24,7 +24,7 @@ export function AboutStory() {
           <figure className="overflow-hidden rounded-3xl border border-hairline bg-card shadow-lift">
             <img
               src={founderStanding.url}
-              alt="Mohammad Abubakar Siddiqui, founder of DigitalyMarket, standing in a professional setting"
+              alt="M. Abubakar, founder of DigitalyMarket, standing in a professional setting"
               loading="lazy"
               decoding="async"
               width={1024}

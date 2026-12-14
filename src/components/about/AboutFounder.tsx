@@ -12,7 +12,7 @@ export function AboutFounder() {
           <figure className="relative overflow-hidden rounded-3xl border border-hairline bg-card shadow-lift">
             <img
               src={founderSeated.url}
-              alt="Mohammad Abubakar Siddiqui, founder of DigitalyMarket, seated at his desk"
+              alt="M. Abubakar, founder of DigitalyMarket, seated at his desk"
               loading="lazy"
               decoding="async"
               width={1024}
@@ -20,7 +20,7 @@ export function AboutFounder() {
               className="aspect-[4/5] w-full object-cover object-[50%_28%]"
             />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-navy/0 px-5 pt-10 pb-4 text-xs font-medium text-navy-foreground/90">
-              Mohammad Abubakar Siddiqui — Founder &amp; Growth Strategist
+              M. Abubakar — Founder &amp; Growth Strategist
             </figcaption>
           </figure>
         </Reveal>
@@ -31,7 +31,7 @@ export function AboutFounder() {
             The Strategic Leadership Behind DigitalyMarket.
           </h2>
           <p className="mt-6 text-lg font-semibold text-foreground">
-            Mohammad Abubakar Siddiqui
+            M. Abubakar
           </p>
           <p className="text-sm text-primary">Founder &amp; Principal Growth Strategist</p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">

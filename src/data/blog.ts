@@ -23,7 +23,7 @@ export const blogPosts: BlogPost[] = [
     description: "What is digital marketing? A simple definition, what it includes, how it works for businesses, real examples, and how to build a strategy that grows sales.",
     publishDate: "2026-08-05",
     modifiedDate: "2026-12-09",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     category: "Digital Marketing",
     socialImage: { src: "/images/insights/what-is-digital-marketing/what-is-digital-marketing-og.jpg", width: 1200, height: 630, alt: "What Is Digital Marketing? A Practical Guide for Business Owners by DigitalyMarket" },
     relatedSlugs: ["how-does-digital-marketing-work", "what-is-seo", "what-is-paid-marketing", "what-is-generative-engine-optimization"],
@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = [
       <h3 class="text-2xl font-semibold mt-6 mb-2">What is GEO, and does my business need it?</h3>
       <p class="mb-4">Generative Engine Optimization helps your business appear in AI answers from tools like ChatGPT and Google AI Overviews. If your buyers research online, it is worth starting now.</p>
       <h2 class="text-3xl font-bold mt-8 mb-4">About DigitalyMarket</h2>
-      <p class="mb-4">DigitalyMarket is a business-first digital growth consultancy founded by <a href="/founder" class="text-primary hover:underline">Mohammad Abubakar</a>, who brings 8+ years of e-commerce and marketplace growth experience across Amazon, Flipkart, Meesho and Etsy. We help e-commerce brands, manufacturers, local businesses and professional services find what is holding growth back, then plan and execute the fix across <a href="/services" class="text-primary hover:underline">websites, SEO, GEO, performance marketing, marketplaces and analytics</a>.</p>
+      <p class="mb-4">DigitalyMarket is a business-first digital growth consultancy founded by <a href="/founder" class="text-primary hover:underline">M. Abubakar</a>, who brings 8+ years of e-commerce and marketplace growth experience across Amazon, Flipkart, Meesho and Etsy. We help e-commerce brands, manufacturers, local businesses and professional services find what is holding growth back, then plan and execute the fix across <a href="/services" class="text-primary hover:underline">websites, SEO, GEO, performance marketing, marketplaces and analytics</a>.</p>
       <p class="mb-4"><strong>Find what's holding your business back.</strong> <a href="/start" class="text-primary hover:underline">Start a growth conversation</a> with DigitalyMarket.</p>
     `
   }
@@ -128,7 +128,7 @@ export const blogPosts: BlogPost[] = [
     title: "What Is E-Commerce Marketing? Strategies to Drive Online Sales",
     description: "Learn what e-commerce marketing is and how to use it to drive traffic, convert visitors, and retain customers for your online store.",
     publishDate: "2026-08-08",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4">With millions of online stores competing for attention, simply having a great product is no longer enough. To succeed, you need to actively drive traffic to your store and convert those visitors into paying customers. But <strong>what is e-commerce marketing</strong>, and how can you leverage it to grow your business?</p>
       
@@ -171,7 +171,7 @@ export const blogPosts: BlogPost[] = [
     title: "What Is E-Commerce Growth? Scaling Your Online Store",
     description: "Understand the mechanics of e-commerce growth, from improving conversion rates to expanding product lines and entering new markets.",
     publishDate: "2026-08-12",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4">Starting an online store is just the beginning. The real challenge—and opportunity—lies in scaling it. But <strong>what is e-commerce growth</strong>, and how does it differ from standard e-commerce marketing?</p>
       
@@ -218,7 +218,7 @@ export const blogPosts: BlogPost[] = [
     title: "What Is SEO? The Ultimate Guide to Search Engine Optimization",
     description: "Learn what SEO is, how search engines work, and the essential strategies to rank higher on Google and drive organic traffic to your website.",
     publishDate: "2026-08-15",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4">When you need a product, service, or answer, where do you go? Like billions of other people, you probably turn to Google. But have you ever wondered how Google decides which websites to show first? The answer lies in SEO. But <strong>what is SEO</strong>, and why is it critical for your business?</p>
       
@@ -269,7 +269,7 @@ export const blogPosts: BlogPost[] = [
     title: "What Is E-Commerce SEO? A Complete Guide to Growing Organic Sales",
     description: "Learn what e-commerce SEO means, how it differs from general SEO, and how to optimize product and category pages to turn organic traffic into organic sales.",
     publishDate: "2026-08-19",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4">For an online store, traffic is the lifeblood of revenue. But paying for every single visitor through ads can quickly eat into your profit margins. This is where organic search comes in. But <strong>what is e-commerce SEO</strong>, and how can you leverage it to drive sustainable, long-term sales?</p>
       
@@ -316,7 +316,7 @@ export const blogPosts: BlogPost[] = [
     title: "What Is Paid Marketing? A Beginner's Guide to Online Advertising",
     description: "Discover the fundamentals of paid marketing, from Google and Meta Ads to understanding CPC, CPA, and how it compares to organic marketing strategies.",
     publishDate: "2026-08-22",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4">In the digital landscape, visibility is everything. While organic strategies build long-term authority, sometimes you need instant visibility and immediate sales. This is where paid marketing shines. But <strong>what is paid marketing</strong>, and how does it actually work?</p>
       
@@ -366,7 +366,7 @@ export const blogPosts: BlogPost[] = [
     title: "What Is Performance Marketing? A Guide to Measurable Digital Growth",
     description: "Explore performance marketing, key metrics like ROAS, CAC, and CPA, and why prioritizing revenue and measurable growth beats vanity metrics.",
     publishDate: "2026-08-26",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4">For decades, marketing was famous for the quote: <em>"Half the money I spend on advertising is wasted; the trouble is I don't know which half."</em> Today, data has solved that problem. Enter performance marketing. But <strong>what is performance marketing</strong>, and how does it guarantee digital growth?</p>
       
@@ -406,7 +406,7 @@ export const blogPosts: BlogPost[] = [
     description: "Learn what GEO means, how it relates to SEO, and how clear, source-backed content supports AI discovery—without guarantees of rankings or citations.",
     publishDate: "2026-08-29",
     modifiedDate: "2026-12-01",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     content: `
       <p class="mb-4"><strong>Generative Engine Optimization (GEO) is the practice of improving the clarity, usefulness and discoverability of information that AI-powered search and answer tools may use.</strong> For a business, this means describing its actual services, expertise and evidence accurately—not trying to guarantee a recommendation.</p>
       <p class="mb-4">GEO is an industry term, not a certification or a separate Google ranking system. DigitalyMarket's <a href="/services/GEO" class="text-primary hover:underline">GEO approach</a> builds on a crawlable website, useful content and consistent business information.</p>
@@ -455,7 +455,7 @@ export const blogPosts: BlogPost[] = [
     description: "Explain how digital marketing works—from business objectives and audience research to channels, traffic, conversion, measurement, and optimization.",
     publishDate: "2026-09-24",
     modifiedDate: "2026-09-24",
-    author: "Mohammad Abubakar",
+    author: "M. Abubakar",
     category: "Digital Marketing",
     relatedSlugs: [
       "what-is-digital-marketing",

@@ -18,7 +18,7 @@ import { AboutFinalCta } from "@/components/about/AboutFinalCta";
 
 const title = "About DigitalyMarket | A Business-First Digital Growth Partner";
 const description =
-  "DigitalyMarket understands the business before recommending the marketing. Meet the thinking, the principles and the founder — Mohammad Abubakar Siddiqui — behind the agency.";
+  "DigitalyMarket understands the business before recommending the marketing. Meet the thinking, the principles and the founder — M. Abubakar — behind the agency.";
 const url = "https://digitalymarket.com/about";
 
 export const Route = createFileRoute("/about")({
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/about")({
               "A business-first digital growth partner offering web creation, paid marketing and GEO.",
             founder: {
               "@type": "Person",
-              name: "Mohammad Abubakar Siddiqui",
+              name: "M. Abubakar",
               jobTitle: "Founder & Growth Strategist",
             },
           },
