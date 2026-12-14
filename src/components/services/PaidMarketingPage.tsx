@@ -293,7 +293,7 @@ export function PaidMarketingPage() {
           <div>
             <p className="eyebrow">Frequently asked questions</p>
             <h2 id="paid-faq" className={heading}>
-              Before You Enquire.
+              Before You Inquire.
             </h2>
             <p className={`mt-5 ${body}`}>
               Practical answers about scope, costs, readiness and realistic expectations.

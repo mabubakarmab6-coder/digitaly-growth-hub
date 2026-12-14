@@ -16,7 +16,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
         .from("inquiries")
         .select("id", { count: "exact", head: true })
         .eq("id", inquiryId);
-      if (lookupError) throw new Error("Could not validate this enquiry.");
+      if (lookupError) throw new Error("Could not validate this inquiry.");
       isRetry = (existingCount ?? 0) > 0;
     }
 
@@ -28,8 +28,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
         .ilike("work_email", data.workEmail)
         .gte("created_at", windowStart);
 
-      if (countError) throw new Error("Could not validate this enquiry.");
-      if ((count ?? 0) >= 3) throw new Error("Please wait before sending another enquiry.");
+      if (countError) throw new Error("Could not validate this inquiry.");
+      if ((count ?? 0) >= 3) throw new Error("Please wait before sending another inquiry.");
 
       const sanitizedSourcePage =
         !data.sourcePage ||
@@ -56,7 +56,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
           details: error.details,
           hint: error.hint,
         });
-        throw new Error("Could not save the enquiry.");
+        throw new Error("Could not save the inquiry.");
       }
 
       // Notify the team. A notification failure must not fail the submission.

@@ -190,7 +190,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
       console.error(
         "Enquiry submission failed: the server did not confirm delivery. Answers have been retained.",
       );
-      setSubmitError("Something went wrong while sending your enquiry. Please try again.");
+      setSubmitError("Something went wrong while sending your inquiry. Please try again.");
     } finally {
       submissionInFlight.current = false;
       setSubmitting(false);
@@ -234,7 +234,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
                 Thanks — We've Got It.
               </DialogTitle>
               <DialogDescription className="mt-4 max-w-lg text-base leading-relaxed">
-                We've received your enquiry and will review the information you've shared. We'll get
+                We've received your inquiry and will review the information you've shared. We'll get
                 back to you by email with the appropriate next step.
               </DialogDescription>
               <Button
@@ -360,7 +360,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
                 </div>
 
                 <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
-                  By sending this enquiry, you agree that DigitalyMarket may contact you about it.
+                  By sending this inquiry, you agree that DigitalyMarket may contact you about it.
                   See our{" "}
                   <a
                     href="/privacy"
@@ -393,7 +393,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
                     </>
                   ) : (
                     <>
-                      Send Enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      Send Inquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}
                 </Button>

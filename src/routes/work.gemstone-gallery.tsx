@@ -379,8 +379,8 @@ function GemsGalleryCaseStudy() {
             </div>
             <Reveal className="mt-8 max-w-2xl">
               <p className="text-sm leading-relaxed text-navy-foreground/70">
-                An e-commerce flow (Product → Cart → Checkout) would have optimised for a transaction
-                the business does not run online. An informational B2B flow optimises for the decision a
+                An e-commerce flow (Product → Cart → Checkout) would have optimized for a transaction
+                the business does not run online. An informational B2B flow optimizes for the decision a
                 professional buyer actually makes: whether this manufacturer is worth contacting.
               </p>
             </Reveal>
@@ -395,7 +395,7 @@ function GemsGalleryCaseStudy() {
               <Reveal>
                 <div className="rounded-3xl bg-navy p-10 text-center shadow-lift">
                   <p className="text-xs font-bold tracking-[0.2em] text-navy-foreground/60 uppercase">
-                    Centre of the experience
+                    Center of the experience
                   </p>
                   <p className="mt-4 text-2xl font-semibold tracking-tight text-navy-foreground">
                     Gems Gallery
@@ -665,7 +665,7 @@ function GemsGalleryCaseStudy() {
           <div className="container-page">
             <SectionHead
               eyebrow="Strategic trade-off"
-              heading="Colour-Based Material Spectrum Instead of Gemstone Names."
+              heading="Color-Based Material Spectrum Instead of Gemstone Names."
               intro="Not every decision is universally correct. This one was made deliberately, with a known cost."
             />
             <div className="mt-12 grid gap-6 md:grid-cols-3">

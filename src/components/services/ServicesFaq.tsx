@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "Do you work with B2B and manufacturing businesses?",
-    a: "Yes. Longer buying cycles and technical products need a different approach to discovery, credibility and enquiry quality — that's factored into the diagnosis.",
+    a: "Yes. Longer buying cycles and technical products need a different approach to discovery, credibility and inquiry quality — that's factored into the diagnosis.",
   },
   {
     q: "Can you work alongside an existing marketing team?",

@@ -13,17 +13,17 @@ const serviceMenu=[
   {title:"Website & E-commerce Development",path:"/services/web-creation"},
   {title:"E-commerce & Marketplace Growth",path:"/services/ecommerce-marketplace-growth"},
   {title:"Performance Marketing",path:"/services/paid-marketing"},
-  {title:"Search Engine Optimisation (SEO)",path:"/services/seo"},
-  {title:"Generative Engine Optimisation (GEO)",path:"/services/GEO"},
+  {title:"Search Engine Optimization (SEO)",path:"/services/seo"},
+  {title:"Generative Engine Optimization (GEO)",path:"/services/GEO"},
   {title:"Analytics, Tracking & CRO",path:"/services/analytics-cro"},
 ];
 export const dymServices=[
   ["01","Website & E-commerce Development","/services/web-creation","Design and improve websites, storefronts and customer journeys."],
-  ["02","E-commerce & Marketplace Growth","/services/ecommerce-marketplace-growth","Strengthen catalogue quality, discoverability and marketplace performance."],
+  ["02","E-commerce & Marketplace Growth","/services/ecommerce-marketplace-growth","Strengthen catalog quality, discoverability and marketplace performance."],
   ["03","Performance Marketing","/services/paid-marketing","Plan paid customer acquisition around meaningful business outcomes."],
-  ["04","Search Engine Optimisation (SEO)","/services/seo","Improve relevant organic visibility on conventional search engines."],
-  ["05","Generative Engine Optimisation (GEO)","/services/GEO","Build clearer, more credible signals for AI answer-engine discoverability."],
-  ["06","Analytics, Tracking & CRO","/services/analytics-cro","Measure the customer journey and prioritise improvements."],
+  ["04","Search Engine Optimization (SEO)","/services/seo","Improve relevant organic visibility on conventional search engines."],
+  ["05","Generative Engine Optimization (GEO)","/services/GEO","Build clearer, more credible signals for AI answer-engine discoverability."],
+  ["06","Analytics, Tracking & CRO","/services/analytics-cro","Measure the customer journey and prioritize improvements."],
 ] as const;
 const navigation:NavigationItem[]=[
   {title:"Home",path:"/",children:[]},

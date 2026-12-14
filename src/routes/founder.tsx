@@ -21,7 +21,7 @@ export const Route=createFileRoute("/founder")({
   }),
 });
 const experience=[
-  ["E-commerce & marketplaces","Practical exposure to online selling, catalogue operations and customer journeys."],
+  ["E-commerce & marketplaces","Practical exposure to online selling, catalog operations and customer journeys."],
   ["Sales & business development","Understanding buyer requirements, commercial decisions and long-term relationships."],
   ["Operations & CRM","Connecting customer experience and operational delivery with business outcomes."],
   ["Digital strategy","Applying commercial experience to digital growth systems, messaging and acquisition."]

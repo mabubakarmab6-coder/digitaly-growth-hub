@@ -11,7 +11,7 @@ const examples = [
   },
   {
     context: "Professional Services",
-    example: "Expertise visibility and trust usually shape enquiries more than ad spend alone.",
+    example: "Expertise visibility and trust usually shape inquiries more than ad spend alone.",
     slug: "professional-services",
   },
   {
@@ -22,7 +22,7 @@ const examples = [
   {
     context: "E-commerce",
     example:
-      "Product discovery, store experience and repeat purchase behaviour often move together.",
+      "Product discovery, store experience and repeat purchase behavior often move together.",
     slug: "ecommerce",
   },
 ] as const;

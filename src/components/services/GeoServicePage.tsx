@@ -388,7 +388,7 @@ export function GeoServicePage() {
             <p className="text-xs font-semibold tracking-[0.18em] text-navy-muted uppercase">The connected system</p>
             <h2 className="mt-4 text-3xl leading-[1.15] font-semibold sm:text-4xl">GEO Is Not an Isolated Tactic</h2>
             <p className="mt-5 text-base leading-relaxed text-navy-muted sm:text-lg">
-              It works across the wider digital ecosystem. The centre is not a platform or a trick—it
+              It works across the wider digital ecosystem. The center is not a platform or a trick—it
               is a coherent understanding of the business and the information surrounding it.
             </p>
           </Reveal>

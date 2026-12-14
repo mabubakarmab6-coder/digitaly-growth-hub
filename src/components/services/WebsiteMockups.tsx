@@ -143,7 +143,7 @@ export function PathVisual({ kind }: { kind: "create" | "redesign" | "optimize" 
           Explore the collection <ArrowUpRight size={14} />
         </span>
       </div>
-      <figcaption>Illustrative product-to-enquiry journey</figcaption>
+      <figcaption>Illustrative product-to-inquiry journey</figcaption>
     </figure>
   );
 }

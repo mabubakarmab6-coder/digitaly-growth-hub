@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "How do you track analytics and evaluate performance?",
-    a: "We configure clean, reliable tracking infrastructure and evaluate performance against meaningful commercial indicators: qualified enquiry volume, conversion rate, search visibility, and audience engagement, rather than superficial vanity impressions.",
+    a: "We configure clean, reliable tracking infrastructure and evaluate performance against meaningful commercial indicators: qualified inquiry volume, conversion rate, search visibility, and audience engagement, rather than superficial vanity impressions.",
   },
   {
     q: "Do you guarantee specific rankings, traffic, or lead volumes?",
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "How do we start a conversation with your team?",
-    a: "Submit an enquiry through our form detailing your business and primary objectives. We review your submission, conduct an initial review of your digital presence, and follow up by email with relevant insights and recommended next steps.",
+    a: "Submit an inquiry through our form detailing your business and primary objectives. We review your submission, conduct an initial review of your digital presence, and follow up by email with relevant insights and recommended next steps.",
   },
 ];
 

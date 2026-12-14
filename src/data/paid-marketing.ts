@@ -9,7 +9,7 @@ export const paidMarketing = {
       body: "For a B2B manufacturer, relevance may matter more than volume. Understand who makes the buying decision and where advertising can reach them.",
     },
     {
-      title: "Enquiries Are Inconsistent or Poorly Qualified",
+      title: "Inquiries Are Inconsistent or Poorly Qualified",
       body: "Review the audience, message and desired action together. More leads are not necessarily better leads.",
     },
     {
@@ -140,7 +140,7 @@ export const paidMarketing = {
       a: "We assess how the destination and measurement setup affect campaign readiness. Landing-page development, advanced tracking implementation or deeper conversion-rate optimization may require separately agreed work. It may be more useful to address those foundations before launching or expanding campaigns.",
     },
     {
-      q: "What happens after an enquiry, and can the scope be tailored?",
+      q: "What happens after an inquiry, and can the scope be tailored?",
       a: "We review the business context you share and follow up by email to understand your needs and discuss an appropriate next step. Scope is tailored to the business rather than a fixed package. A conversation does not commit you to campaign management or every related service.",
     },
   ],

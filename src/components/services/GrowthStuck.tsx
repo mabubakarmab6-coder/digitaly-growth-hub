@@ -10,7 +10,7 @@ const situations = [
   {
     icon: MousePointerClick,
     title: "Attention isn't turning into action",
-    copy: "You're paying for clicks and impressions, but the enquiries or sales don't match the spend.",
+    copy: "You're paying for clicks and impressions, but the inquiries or sales don't match the spend.",
   },
   {
     icon: LayoutTemplate,
@@ -39,7 +39,7 @@ export function GrowthStuck() {
             Where Is Your Growth Getting Stuck?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            These are situations we see often. You may recognise one, a few, or something different
+            These are situations we see often. You may recognize one, a few, or something different
             entirely — that's exactly what a first conversation is for.
           </p>
         </Reveal>

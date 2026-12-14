@@ -51,7 +51,7 @@ export const industries: Industry[] = [
     shortName: "Manufacturing & B2B",
     eyebrow: "Industry — Manufacturing & B2B",
     hubCopy:
-      "Build stronger digital visibility, communicate your capabilities clearly, and create better paths to qualified business enquiries.",
+      "Build stronger digital visibility, communicate your capabilities clearly, and create better paths to qualified business inquiries.",
     hubCta: "Explore Manufacturing & B2B",
     cardImage: manufacturingCard,
     cardAlt: "Modern manufacturing floor with precision machinery under natural light",
@@ -63,11 +63,11 @@ export const industries: Industry[] = [
       "Your capability is real. The question is whether the people evaluating suppliers can find it, understand it and trust it before they ever contact you.",
     metaTitle: "Digital Marketing for Manufacturers & B2B Companies | DigitalyMarket",
     metaDescription:
-      "Digital growth for manufacturers, suppliers and B2B companies — stronger visibility, clearer capability communication and better qualified enquiries. Start with a conversation.",
+      "Digital growth for manufacturers, suppliers and B2B companies — stronger visibility, clearer capability communication and better qualified inquiries. Start with a conversation.",
     context: {
       heading: "How Digital Growth Works in a B2B Business",
       paragraphs: [
-        "Manufacturing and B2B buying rarely happens in a single session. A specification is written, options are researched quietly, a shortlist forms, and only then does an enquiry arrive. Much of that journey happens without you in the room.",
+        "Manufacturing and B2B buying rarely happens in a single session. A specification is written, options are researched quietly, a shortlist forms, and only then does an inquiry arrive. Much of that journey happens without you in the room.",
         "That means digital is not a replacement for your sales team — it is what your sales team walks into. When a buyer, engineer or procurement lead arrives at a conversation already convinced you are credible, the entire cycle behaves differently.",
       ],
       notes: [
@@ -81,7 +81,7 @@ export const industries: Industry[] = [
         },
         {
           label: "Cycles vary widely",
-          text: "A repeat component order and a new tooling programme are not the same journey.",
+          text: "A repeat component order and a new tooling program are not the same journey.",
         },
       ],
     },
@@ -100,7 +100,7 @@ export const industries: Industry[] = [
         "Visibility with buyers outside your network",
         "Capability that is understandable at a glance",
         "Credibility that survives quiet research",
-        "Enquiries from better-fit prospects",
+        "Inquiries from better-fit prospects",
         "A website that carries the sales conversation",
       ],
     },
@@ -112,7 +112,7 @@ export const industries: Industry[] = [
         "Growth depends heavily on referrals, exhibitions and existing relationships.",
         "The website reads as a brochure rather than a working part of the sales process.",
         "Technical strength is obvious internally but hard to grasp from the outside.",
-        "Enquiries arrive, but many are the wrong size, sector or scope.",
+        "Inquiries arrive, but many are the wrong size, sector or scope.",
         "Competitors with weaker capability appear stronger online.",
       ],
     },
@@ -126,7 +126,7 @@ export const industries: Industry[] = [
         why: "Machine lists and certifications answer 'what you own', not 'can you solve my problem'.",
       },
       {
-        title: "Unqualified enquiries",
+        title: "Unqualified inquiries",
         why: "Sales time spent filtering poor-fit leads is time not spent on the ones worth winning.",
       },
       {
@@ -139,7 +139,7 @@ export const industries: Industry[] = [
       },
       {
         title: "Digital treated as marketing only",
-        why: "When digital is disconnected from sales, it produces activity instead of enquiries.",
+        why: "When digital is disconnected from sales, it produces activity instead of inquiries.",
       },
     ],
     bridges: [
@@ -150,7 +150,7 @@ export const industries: Industry[] = [
         area: "Digital presence, website structure and content strategy",
       },
       {
-        challenge: "Enquiries come from the wrong kind of buyer.",
+        challenge: "Inquiries come from the wrong kind of buyer.",
         opportunity:
           "Frame who you serve best so the right prospects self-identify earlier in the journey.",
         area: "Positioning, messaging and acquisition strategy",
@@ -175,8 +175,8 @@ export const industries: Industry[] = [
         eyebrow: "Strategic insight",
         title: "A Capability Page Is a Sales Asset, Not a Specification Sheet.",
         body: [
-          "Most manufacturing websites are organised around internal structure: machines, departments, certifications. Buyers arrive organised around their problem instead.",
-          "Reorganising the same information around applications and outcomes often changes enquiry quality before anything is spent on advertising.",
+          "Most manufacturing websites are organized around internal structure: machines, departments, certifications. Buyers arrive organized around their problem instead.",
+          "Reorganizing the same information around applications and outcomes often changes inquiry quality before anything is spent on advertising.",
         ],
       },
     ],
@@ -188,7 +188,7 @@ export const industries: Industry[] = [
         { label: "Problem", desc: "A requirement or constraint appears internally." },
         { label: "Research", desc: "Options are explored quietly, often without contact." },
         { label: "Shortlist", desc: "A handful of credible suppliers survive the filter." },
-        { label: "Enquiry", desc: "Contact is made, usually late and well informed." },
+        { label: "Inquiry", desc: "Contact is made, usually late and well informed." },
         { label: "Relationship", desc: "Trust is confirmed and repeat business follows." },
       ],
     },
@@ -202,8 +202,8 @@ export const industries: Industry[] = [
         desc: "How clearly your processes, applications and standards read to an outsider.",
       },
       {
-        title: "Enquiry quality",
-        desc: "What kinds of enquiries arrive today and which ones you actually want more of.",
+        title: "Inquiry quality",
+        desc: "What kinds of inquiries arrive today and which ones you actually want more of.",
       },
       {
         title: "Buyer journey",
@@ -251,7 +251,7 @@ export const industries: Industry[] = [
     name: "Professional Services",
     shortName: "Professional Services",
     eyebrow: "Industry — Professional Services",
-    hubCopy: "Turn expertise into visibility, credibility and meaningful enquiries.",
+    hubCopy: "Turn expertise into visibility, credibility and meaningful inquiries.",
     hubCta: "Explore Professional Services",
     cardImage: professionalCard,
     cardAlt: "Calm professional services office with a consultation table and documents",
@@ -260,10 +260,10 @@ export const industries: Industry[] = [
     h1Lead: "Digital Growth for Firms That Sell",
     h1Accent: "Expertise.",
     heroCopy:
-      "Your clients are buying judgement they cannot inspect in advance. Digital's job is to make that judgement visible, credible and easy to act on.",
+      "Your clients are buying judgment they cannot inspect in advance. Digital's job is to make that judgment visible, credible and easy to act on.",
     metaTitle: "Digital Marketing for Professional Services Firms | DigitalyMarket",
     metaDescription:
-      "Digital growth for consultants, accounting firms and specialist practices — make expertise visible, build credibility and generate meaningful enquiries.",
+      "Digital growth for consultants, accounting firms and specialist practices — make expertise visible, build credibility and generate meaningful inquiries.",
     context: {
       heading: "How Digital Growth Works in a Professional Practice",
       paragraphs: [
@@ -272,7 +272,7 @@ export const industries: Industry[] = [
       ],
       notes: [
         {
-          label: "Trust precedes enquiry",
+          label: "Trust precedes inquiry",
           text: "Most people decide whether to contact you before they ever speak to you.",
         },
         {
@@ -288,7 +288,7 @@ export const industries: Industry[] = [
     gap: {
       heading: "Your Expertise Has Deepened. Has Your Visibility Followed?",
       intro:
-        "Most established practices already hold the substance. What is often missing is the public surface that lets someone new recognise it.",
+        "Most established practices already hold the substance. What is often missing is the public surface that lets someone new recognize it.",
       have: [
         "Deep specialist expertise",
         "A record of solving real client problems",
@@ -300,7 +300,7 @@ export const industries: Industry[] = [
         "Discoverability beyond your existing network",
         "Evidence of thinking that a stranger can read",
         "A site that explains fit, not just services",
-        "Enquiries from clients you want to serve",
+        "Inquiries from clients you want to serve",
         "A simple, low-friction way to start a conversation",
       ],
     },
@@ -311,7 +311,7 @@ export const industries: Industry[] = [
         "Growth is almost entirely referral-dependent and hard to forecast.",
         "The website describes services but never demonstrates thinking.",
         "The firm feels interchangeable with others in the same category.",
-        "Enquiries arrive from people who cannot afford or do not fit the practice.",
+        "Inquiries arrive from people who cannot afford or do not fit the practice.",
         "Content gets published occasionally, without a clear purpose.",
       ],
     },
@@ -350,7 +350,7 @@ export const industries: Industry[] = [
       {
         challenge: "The firm reads like every other firm in the category.",
         opportunity:
-          "Sharpen positioning so the right client recognises themselves within seconds.",
+          "Sharpen positioning so the right client recognizes themselves within seconds.",
         area: "Positioning, messaging and website experience",
       },
       {
@@ -365,7 +365,7 @@ export const industries: Industry[] = [
         title: "Authority Is Not Claimed. It Is Inferred.",
         body: [
           "Nobody believes a firm because it calls itself a leading practice. They believe it because something they read made a complicated thing simpler.",
-          "This is why a single genuinely useful explanation of a problem your clients face will usually outperform a page of credentials. It gives the reader an experience of your judgement instead of a description of it.",
+          "This is why a single genuinely useful explanation of a problem your clients face will usually outperform a page of credentials. It gives the reader an experience of your judgment instead of a description of it.",
         ],
       },
       {
@@ -406,7 +406,7 @@ export const industries: Industry[] = [
         desc: "Talks, notes, frameworks and answers you already give clients repeatedly.",
       },
       {
-        title: "Enquiry sources",
+        title: "Inquiry sources",
         desc: "Where current clients actually come from, and how repeatable that is.",
       },
       {
@@ -503,12 +503,12 @@ export const industries: Industry[] = [
     },
     stuck: {
       heading: "Where Local and Service Businesses Get Stuck",
-      intro: "You may recognise a few of these; not every business faces all of them.",
+      intro: "You may recognize a few of these; not every business faces all of them.",
       items: [
         "Customers nearby simply do not know the business exists.",
         "Listings and information are inconsistent across places people look.",
         "The website looks fine but does not answer practical questions.",
-        "Enquiries come in but are slow to be answered or followed up.",
+        "Inquiries come in but are slow to be answered or followed up.",
         "Busy and quiet periods swing hard, with no way to influence them.",
       ],
     },
@@ -531,7 +531,7 @@ export const industries: Industry[] = [
       },
       {
         title: "Inconsistent follow-up",
-        why: "An enquiry that waits hours has usually already been served by someone else.",
+        why: "An inquiry that waits hours has usually already been served by someone else.",
       },
       {
         title: "No repeat mechanism",
@@ -551,7 +551,7 @@ export const industries: Industry[] = [
       },
       {
         challenge: "Demand is unpredictable week to week.",
-        opportunity: "Create a steadier flow of enquiries you can plan staffing around.",
+        opportunity: "Create a steadier flow of inquiries you can plan staffing around.",
         area: "Acquisition and paid channels",
       },
     ],
@@ -561,7 +561,7 @@ export const industries: Industry[] = [
         title: "Most Local Businesses Do Not Have a Traffic Problem.",
         body: [
           "When we look at a struggling local business, the issue is rarely that nobody visited. It is that the people who visited could not quickly answer their own questions.",
-          "Fixing clarity — what you do, what it costs roughly, where you are, how to start — usually produces more enquiries than adding a new channel on top of the same confusion.",
+          "Fixing clarity — what you do, what it costs roughly, where you are, how to start — usually produces more inquiries than adding a new channel on top of the same confusion.",
         ],
       },
       {
@@ -602,8 +602,8 @@ export const industries: Industry[] = [
         desc: "How many taps stand between interest and a call, message or booking.",
       },
       {
-        title: "Enquiry handling",
-        desc: "How fast enquiries are answered and what happens if nobody picks up.",
+        title: "Inquiry handling",
+        desc: "How fast inquiries are answered and what happens if nobody picks up.",
       },
       {
         title: "Repeat and reputation",
@@ -656,11 +656,11 @@ export const industries: Industry[] = [
       "Traffic is rarely the whole story. Growth usually comes from how products are discovered, how they are presented, and what happens after the first order.",
     metaTitle: "E-commerce Growth & Digital Marketing Agency | DigitalyMarket",
     metaDescription:
-      "E-commerce growth across product discovery, acquisition, store experience, conversion and retention — built around your catalogue, margins and goals.",
+      "E-commerce growth across product discovery, acquisition, store experience, conversion and retention — built around your catalog, margins and goals.",
     context: {
       heading: "How Digital Growth Works in E-Commerce",
       paragraphs: [
-        "E-commerce is unusually measurable, which makes it easy to optimise the wrong thing. Spend rises, sessions rise, and profitability quietly does not.",
+        "E-commerce is unusually measurable, which makes it easy to optimize the wrong thing. Spend rises, sessions rise, and profitability quietly does not.",
         "The useful view is the whole system: how products get discovered, how well the store converts the attention it already receives, and how much a customer is worth beyond their first purchase. Changing one without the others rarely holds.",
       ],
       notes: [
@@ -679,14 +679,14 @@ export const industries: Industry[] = [
       ],
     },
     gap: {
-      heading: "Your Catalogue Has Grown. Has Your Commerce Experience Kept Up?",
+      heading: "Your Catalog Has Grown. Has Your Commerce Experience Kept Up?",
       intro:
         "Most stores start simple and accumulate. What worked at fifty orders a month often quietly caps growth later.",
       have: [
         "Products people genuinely want",
         "An existing store and order flow",
         "Some customer base and reviews",
-        "Operational and fulfilment capability",
+        "Operational and fulfillment capability",
         "Data on what already sells",
       ],
       need: [
@@ -765,14 +765,14 @@ export const industries: Industry[] = [
         eyebrow: "Strategic insight",
         title: "Product Discovery Is No Longer One Search Box.",
         body: [
-          "Customers now find products through conventional search, social feeds, marketplaces and increasingly through AI-assisted answers that summarise options for them.",
+          "Customers now find products through conventional search, social feeds, marketplaces and increasingly through AI-assisted answers that summarize options for them.",
           "That shifts some weight from ranking a page to being clearly described, structured and referenced well enough that systems can represent your products accurately.",
         ],
       },
     ],
     framework: {
       heading: "The Commerce Growth Loop",
-      intro: "Growth compounds when each stage feeds the next rather than being optimised alone.",
+      intro: "Growth compounds when each stage feeds the next rather than being optimized alone.",
       steps: [
         { label: "Discover", desc: "The product is found by someone who could want it." },
         { label: "Consider", desc: "Presentation answers doubts about fit and value." },
@@ -788,7 +788,7 @@ export const industries: Industry[] = [
       },
       {
         title: "Store experience",
-        desc: "How the catalogue, navigation and product pages perform against real intent.",
+        desc: "How the catalog, navigation and product pages perform against real intent.",
       },
       {
         title: "Conversion path",

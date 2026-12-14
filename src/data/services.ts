@@ -42,7 +42,7 @@ export const services: ServiceContent[] = [
     eyebrow: "Website Creation",
     metaTitle: "Website Creation & Design Services | DigitalyMarket",
     metaDescription:
-      "Websites built to explain value quickly and convert attention into enquiries — clear structure, fast performance, honest copy and a technical foundation that supports search.",
+      "Websites built to explain value quickly and convert attention into inquiries — clear structure, fast performance, honest copy and a technical foundation that supports search.",
     h1: "A Website That Explains Your Value and Makes the Next Step Obvious.",
     intro:
       "Most business websites fail quietly. They look acceptable, load slowly, describe the company instead of the customer's problem, and leave the visitor unsure what to do. A website should carry the argument for your business when nobody from your team is in the room.",
@@ -93,8 +93,8 @@ export const services: ServiceContent[] = [
         body: "Design and development with performance, accessibility and search foundations built in.",
       },
       {
-        title: "Optimise",
-        body: "Post-launch review of behaviour and enquiry quality, then targeted refinement.",
+        title: "Optimize",
+        body: "Post-launch review of behavior and inquiry quality, then targeted refinement.",
       },
     ],
     outcomesHeading: "What a Good Website Should Lead To",
@@ -103,7 +103,7 @@ export const services: ServiceContent[] = [
       "A clear, obvious next step on every meaningful page",
       "Fast, accessible pages on mobile and desktop",
       "A technical base that supports search and AI discovery",
-      "Fewer unqualified enquiries and more relevant conversations",
+      "Fewer unqualified inquiries and more relevant conversations",
     ],
     evaluateHeading: "What We'd Evaluate First",
     evaluate: [
@@ -161,12 +161,12 @@ export const services: ServiceContent[] = [
       "Audience and keyword structure that separates buyers from browsers instead of blending them into one average.",
       "Creative and messaging built around the buyer's objection, not the brand's adjectives.",
       "Landing experience: the page the click lands on is part of the campaign, not an afterthought.",
-      "Measurement: conversion tracking, lead quality feedback and a clear read on cost per real enquiry.",
+      "Measurement: conversion tracking, lead quality feedback and a clear read on cost per real inquiry.",
     ],
     signalsHeading: "Signs Paid Marketing Is the Constraint",
     signals: [
       {
-        title: "Spend is up, enquiries aren't",
+        title: "Spend is up, inquiries aren't",
         body: "Impressions and clicks look healthy but very little converts into a conversation.",
       },
       {
@@ -194,20 +194,20 @@ export const services: ServiceContent[] = [
       },
       {
         title: "Structure",
-        body: "Campaigns organised by intent so budget can be shifted toward what performs.",
+        body: "Campaigns organized by intent so budget can be shifted toward what performs.",
       },
       {
         title: "Launch",
         body: "Deliberately small first, with clean measurement, before scaling anything.",
       },
       {
-        title: "Optimise",
-        body: "Continuous testing of audiences, creative and landing pages against cost per qualified enquiry.",
+        title: "Optimize",
+        body: "Continuous testing of audiences, creative and landing pages against cost per qualified inquiry.",
       },
     ],
     outcomesHeading: "What Good Paid Marketing Should Lead To",
     outcomes: [
-      "A clear, defensible cost per qualified enquiry",
+      "A clear, defensible cost per qualified inquiry",
       "Budget concentrated on the segments that convert",
       "Messaging that matches what the buyer is actually deciding",
       "Landing experiences that don't leak the traffic you paid for",
@@ -222,7 +222,7 @@ export const services: ServiceContent[] = [
       "Realistic cost expectations for your category",
     ],
     fitFor: [
-      "Businesses with a defined offer and capacity to handle enquiries",
+      "Businesses with a defined offer and capacity to handle inquiries",
       "Categories where people already search for the solution",
       "Teams that want measurable, adjustable demand",
     ],
@@ -237,7 +237,7 @@ export const services: ServiceContent[] = [
       },
       {
         q: "How do you ensure campaigns attract qualified buyers rather than junk leads?",
-        a: "We align campaign targeting tightly with buyer intent, apply negative keyword filtering, and optimize ad messaging around concrete buyer criteria. Furthermore, we ensure the destination landing page pre-qualifies visitors before they initiate an enquiry.",
+        a: "We align campaign targeting tightly with buyer intent, apply negative keyword filtering, and optimize ad messaging around concrete buyer criteria. Furthermore, we ensure the destination landing page pre-qualifies visitors before they initiate an inquiry.",
       },
       {
         q: "Do you optimize landing experiences as part of paid marketing?",
@@ -245,7 +245,7 @@ export const services: ServiceContent[] = [
       },
       {
         q: "How do you measure campaign performance and progress?",
-        a: "We track verified commercial actions: qualified enquiry volume, conversion rate, buyer engagement, and pipeline progression. You receive clean, transparent reporting that attributes performance directly to specific campaigns and audiences.",
+        a: "We track verified commercial actions: qualified inquiry volume, conversion rate, buyer engagement, and pipeline progression. You receive clean, transparent reporting that attributes performance directly to specific campaigns and audiences.",
       },
     ],
     related: [
@@ -300,7 +300,7 @@ export const services: ServiceContent[] = [
         body: "We audit visibility, technical health, content coverage and how clearly your entity is defined across the web.",
       },
       {
-        title: "Prioritise",
+        title: "Prioritize",
         body: "We separate what will move discovery from what is merely tidy, and sequence the work accordingly.",
       },
       {
@@ -308,7 +308,7 @@ export const services: ServiceContent[] = [
         body: "Technical fixes, structured data, content architecture and pages written to answer real questions.",
       },
       {
-        title: "Optimise",
+        title: "Optimize",
         body: "We track how visibility changes across search and AI surfaces, then keep refining coverage and clarity.",
       },
     ],
@@ -316,9 +316,9 @@ export const services: ServiceContent[] = [
     outcomes: [
       "A business that is described consistently and correctly wherever it appears",
       "Content that answers buying questions rather than restating your services",
-      "Pages that engines can parse, attribute and summarise accurately",
+      "Pages that engines can parse, attribute and summarize accurately",
       "Discovery that compounds instead of resetting with each campaign",
-      "Enquiries from people who already understand what you do",
+      "Inquiries from people who already understand what you do",
     ],
     evaluateHeading: "What We'd Evaluate First",
     evaluate: [

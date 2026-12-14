@@ -10,9 +10,9 @@ export const NAV_LINKS=[
   {label:"Website Development",href:"/services/web-creation"},
   {label:"E-commerce & Marketplace Growth",href:"/services/ecommerce-marketplace-growth"},
   {label:"Performance Marketing",href:"/services/paid-marketing"},
-  {label:"Search Engine Optimisation (SEO)",href:"/services/seo"},
-  {label:"Generative Engine Optimisation (GEO)",href:"/services/GEO"},
-  {label:"Analytics & Conversion Optimisation",href:"/services/analytics-cro"}
+  {label:"Search Engine Optimization (SEO)",href:"/services/seo"},
+  {label:"Generative Engine Optimization (GEO)",href:"/services/GEO"},
+  {label:"Analytics & Conversion Optimization",href:"/services/analytics-cro"}
  ]},
  {label:"Industries",href:"/industries",children:[{label:"All Industries",href:"/industries"},{label:"E-commerce",href:"/industries/ecommerce"},{label:"Manufacturers & B2B",href:"/industries/manufacturing-b2b"},{label:"Local Businesses",href:"/industries/local-business"},{label:"Professional Services",href:"/industries/professional-services"}]},
  {label:"Work",href:"/work",children:[{label:"Selected Work",href:"/work"},{label:"Gems Gallery",href:"/work/gemstone-gallery"},{label:"SensyTalk",href:"/work/SensyTalk"}]},

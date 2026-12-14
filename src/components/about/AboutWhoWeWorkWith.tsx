@@ -5,12 +5,12 @@ import { Reveal } from "@/components/site/Reveal";
 const audiences = [
   {
     title: "Manufacturers & B2B",
-    copy: "Longer buying cycles, technical products and enquiry quality that matters more than volume.",
+    copy: "Longer buying cycles, technical products and inquiry quality that matters more than volume.",
     slug: "manufacturing-b2b",
   },
   {
     title: "Professional & Service Businesses",
-    copy: "Where visible expertise and trust shape enquiries more than spend alone.",
+    copy: "Where visible expertise and trust shape inquiries more than spend alone.",
     slug: "professional-services",
   },
   {

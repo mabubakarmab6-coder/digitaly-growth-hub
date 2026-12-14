@@ -16,7 +16,7 @@ const capabilities = [
     no: "01",
     journey: "Convert",
     problem:
-      "Your website may be getting visitors without turning enough of them into enquiries or customers.",
+      "Your website may be getting visitors without turning enough of them into inquiries or customers.",
     title: "Website Creation",
     outcome:
       "Create a digital experience that makes it easier for the right visitors to understand, trust and act.",

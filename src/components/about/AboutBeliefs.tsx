@@ -14,7 +14,7 @@ const beliefs = [
   {
     no: "03",
     title: "Useful work over vanity metrics",
-    copy: "Impressions and follower counts are easy to grow. We'd rather move enquiries, orders and the quality of demand.",
+    copy: "Impressions and follower counts are easy to grow. We'd rather move inquiries, orders and the quality of demand.",
   },
   {
     no: "04",

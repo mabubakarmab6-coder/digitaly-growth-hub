@@ -11,14 +11,14 @@ import {INQUIRY_PATH} from "@/components/site/constants";
 const photo = photoAsset.url;
 const offerings=[
  {title:"Website & E-commerce Development",href:"/services/web-creation",description:"Creation, redevelopment and redesign of useful, persuasive websites."},
- {title:"E-commerce & Marketplace Growth",href:"/services/ecommerce-marketplace-growth",description:"Catalogue, storefront, seller operations and marketplace performance."},
+ {title:"E-commerce & Marketplace Growth",href:"/services/ecommerce-marketplace-growth",description:"Catalog, storefront, seller operations and marketplace performance."},
  {title:"Performance Marketing",href:"/services/paid-marketing",description:"Search and social acquisition guided by buyer intent and commercial outcomes."},
- {title:"Search Engine Optimisation (SEO)",href:"/services/seo",description:"Technical, local and organic search visibility in conventional search engines."},
- {title:"Generative Engine Optimisation (GEO)",href:"/services/GEO",description:"Business discoverability and representation in generative AI answers."},
- {title:"Analytics, Tracking & CRO",href:"/services/analytics-cro",description:"Measurement foundations, journey diagnosis and conversion optimisation."}
+ {title:"Search Engine Optimization (SEO)",href:"/services/seo",description:"Technical, local and organic search visibility in conventional search engines."},
+ {title:"Generative Engine Optimization (GEO)",href:"/services/GEO",description:"Business discoverability and representation in generative AI answers."},
+ {title:"Analytics, Tracking & CRO",href:"/services/analytics-cro",description:"Measurement foundations, journey diagnosis and conversion optimization."}
 ];
 const title="Digital Growth Services | DigitalyMarket";
-const description="Explore DigitalyMarket's website, marketplace, paid marketing, SEO, GEO and conversion optimisation services.";
+const description="Explore DigitalyMarket's website, marketplace, paid marketing, SEO, GEO and conversion optimization services.";
 const url="https://digitalymarket.com/services";
 export const Route=createFileRoute("/services/")({
  component:Page,

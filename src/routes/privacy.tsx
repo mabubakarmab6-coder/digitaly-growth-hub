@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/components/site/constants";
 
 const title = "Privacy Policy | DigitalyMarket";
 const description =
-  "How DigitalyMarket handles enquiry information and website analytics through Google Analytics 4 and Google Tag Manager.";
+  "How DigitalyMarket handles inquiry information and website analytics through Google Analytics 4 and Google Tag Manager.";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -28,15 +28,15 @@ const sections: { heading: string; body: string[] }[] = [
   {
     heading: "What we collect",
     body: [
-      "When you submit an enquiry, we collect your name, work email, company or business name, the service you select, and any optional context you share about your business or challenge. We also record the page and service context from which you opened the enquiry form, and your browser's user agent.",
+      "When you submit an inquiry, we collect your name, work email, company or business name, the service you select, and any optional context you share about your business or challenge. We also record the page and service context from which you opened the inquiry form, and your browser's user agent.",
       "We do not ask for a phone number, home address or any payment information.",
     ],
   },
   {
     heading: "Why we collect it",
     body: [
-      "We use your enquiry to understand your business, assess whether we can genuinely help, and reply to you by email with the next appropriate step. That is the only purpose.",
-      "Enquiries are stored securely and sent to our connected Google Sheet through Google Apps Script so we can manage and respond to them. These details are not sent to website analytics.",
+      "We use your inquiry to understand your business, assess whether we can genuinely help, and reply to you by email with the next appropriate step. That is the only purpose.",
+      "Inquiries are stored securely and sent to our connected Google Sheet through Google Apps Script so we can manage and respond to them. These details are not sent to website analytics.",
     ],
   },
   {
@@ -48,7 +48,7 @@ const sections: { heading: string; body: string[] }[] = [
   {
     heading: "How long we keep it",
     body: [
-      "Enquiries are retained only as long as needed to evaluate and respond to them, and to keep a record of our business correspondence. You can ask us to delete your enquiry at any time.",
+      "Inquiries are retained only as long as needed to evaluate and respond to them, and to keep a record of our business correspondence. You can ask us to delete your inquiry at any time.",
     ],
   },
   {
@@ -56,7 +56,7 @@ const sections: { heading: string; body: string[] }[] = [
     body: [
       "This website uses Google Analytics 4, delivered through Google Tag Manager, to understand website usage. Google Tag Manager manages the analytics tag; it is not a separate analytics reporting service.",
       "Analytics can collect information about pages viewed, interactions, device and browser details, and traffic sources. Google Analytics may use cookies or similar technologies, depending on your browser settings and the analytics configuration.",
-      "Google Analytics 4 and Google Tag Manager are the only currently enabled website tracking tools. We do not send the name, work email, company name or free-text answers from your enquiry form to Google Analytics.",
+      "Google Analytics 4 and Google Tag Manager are the only currently enabled website tracking tools. We do not send the name, work email, company name or free-text answers from your inquiry form to Google Analytics.",
     ],
   },
   {
@@ -81,7 +81,7 @@ function PrivacyPage() {
                 Privacy Policy
               </h1>
               <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                This policy explains how we handle information you share in an enquiry and how
+                This policy explains how we handle information you share in an inquiry and how
                 Google Analytics helps us understand website usage.
               </p>
 
