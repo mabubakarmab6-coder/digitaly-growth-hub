@@ -1,16 +1,48 @@
+# Crawl preferences only: these rules do not authenticate bots or enforce security.
+# Keep public search and social-preview crawlers enabled.
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
 
-User-agent: *
+# Recognized AI search, user-requested retrieval, and model-training agents.
+# Google-Extended is a product-control token, not a separate HTTP crawler.
+User-agent: Google-Extended
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
+
+# Unrecognized crawlers are denied by default, including unidentified scrapers.
+# Malicious bots can ignore robots.txt or impersonate an allowed user agent.
+User-agent: *
+Disallow: /
 
 Sitemap: https://digitalymarket.com/sitemap.xml
