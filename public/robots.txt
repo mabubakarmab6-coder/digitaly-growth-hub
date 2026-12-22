@@ -12,6 +12,18 @@ Disallow: /api/
 Disallow: /_serverFn/
 Disallow: /lovable/
 
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
+
 User-agent: Twitterbot
 Allow: /
 Disallow: /api/
@@ -19,6 +31,12 @@ Disallow: /_serverFn/
 Disallow: /lovable/
 
 User-agent: facebookexternalhit
+Allow: /
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /lovable/
+
+User-agent: LinkedInBot
 Allow: /
 Disallow: /api/
 Disallow: /_serverFn/

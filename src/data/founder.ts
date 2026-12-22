@@ -11,7 +11,10 @@ export const ORGANIZATION_ID = "https://digitalymarket.com/#organization";
 export const FOUNDER_SITE_URL = "https://mabubakar.digitalymarket.com/";
 export const FOUNDER_SITE_LABEL = "mabubakar.digitalymarket.com";
 export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/growwithabubakar";
-/** Date of the last substantive change to the founder page's own content. */
+/**
+ * Date of the last substantive change to the founder page's own content.
+ * Used for both ProfilePage.dateModified and the page's sitemap lastmod.
+ */
 export const FOUNDER_PAGE_MODIFIED = "2026-12-22";
 
 /** Pages on the founder's personal site, in the order they are offered on the bridge. */

@@ -8,7 +8,8 @@ const groups = robots.split(/\n\s*\n/).map(block => ({
   rules: block.split("\n").filter(line => /^(Allow|Disallow):/.test(line)),
 }));
 const allowedAgents = [
-  "Googlebot", "Bingbot", "Twitterbot", "facebookexternalhit",
+  "Googlebot", "Bingbot", "Applebot", "DuckDuckBot",
+  "Twitterbot", "facebookexternalhit", "LinkedInBot",
   "Google-Extended", "OAI-SearchBot", "ChatGPT-User", "GPTBot",
   "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User",
 ];

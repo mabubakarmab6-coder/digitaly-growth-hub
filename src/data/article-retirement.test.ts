@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { blogPosts } from "./blog";
+import { FOUNDER_PAGE_MODIFIED } from "./founder";
 
 // Integration checks against the running preview; never target production.
 const origin = "http://localhost:8080";
@@ -45,7 +46,7 @@ test("unknown articles still return HTTP 404", async () => {
   assert.equal(response.status, 404);
 });
 
-test("sitemap uses page-specific article dates and omits fallback dates elsewhere", async () => {
+test("sitemap uses page-specific article and founder dates and omits fallback dates elsewhere", async () => {
   const response = await fetch(`${origin}/sitemap.xml`);
   assert.equal(response.status, 200);
   const xml = await response.text();
@@ -55,6 +56,8 @@ test("sitemap uses page-specific article dates and omits fallback dates elsewher
     const article = blogPosts.find(post => entry.includes(`/insights/${post.slug}</loc>`));
     if (article) {
       assert.ok(entry.includes(`<lastmod>${article.modifiedDate ?? article.publishDate}</lastmod>`), article.slug);
+    } else if (entry.includes("https://digitalymarket.com/founder</loc>")) {
+      assert.ok(entry.includes(`<lastmod>${FOUNDER_PAGE_MODIFIED}</lastmod>`), entry);
     } else {
       assert.equal(entry.includes("<lastmod>"), false, entry);
     }

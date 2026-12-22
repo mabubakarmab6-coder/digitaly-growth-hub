@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { blogPosts } from "@/data/blog";
+import { FOUNDER_PAGE_MODIFIED } from "@/data/founder";
 import { industries } from "@/data/industries";
 
 const BASE_URL = "https://digitalymarket.com";
@@ -19,7 +20,12 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
-          { path: "/founder", changefreq: "monthly", priority: "0.7" },
+          {
+            path: "/founder",
+            lastmod: FOUNDER_PAGE_MODIFIED,
+            changefreq: "monthly",
+            priority: "0.7",
+          },
           { path: "/services", changefreq: "weekly", priority: "0.9" },
           { path: "/services/web-creation", changefreq: "monthly", priority: "0.7" },
           { path: "/services/paid-marketing", changefreq: "monthly", priority: "0.7" },
