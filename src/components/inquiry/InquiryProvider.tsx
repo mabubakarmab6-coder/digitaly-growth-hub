@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { inquiryInputSchema, SERVICE_OPTIONS, type InquiryDraft } from "@/lib/inquiry/config";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/inquiry/state";
 import { submitInquiry } from "@/lib/inquiry/submit.functions";
+import { track } from "@/lib/tracking";
 import { Field, TextArea, TextInput } from "./fields";
 
 type OpenInquiry = (sourceService?: string) => void;
@@ -126,6 +127,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   const update = <K extends keyof InquiryDraft>(key: K, value: InquiryDraft[K]) => {
     if (!formStarted.current) {
       formStarted.current = true;
+      track("inquiry_start", { form_name: "inquiry", service_name: draft.selectedService });
     }
     setDraft((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
@@ -144,6 +146,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
         }
       }
       setErrors(nextErrors);
+      track("inquiry_error", { form_name: "inquiry", error_type: "validation" });
       return;
     }
 
@@ -171,6 +174,13 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
         },
       });
       if (!result.ok) throw new Error("Submission was not accepted");
+      // Only a server-confirmed submission is a lead. The submission ID is random, not personal.
+      track("generate_lead", {
+        form_name: "inquiry",
+        lead_type: "business_inquiry",
+        service_name: parsed.data.selectedService,
+        event_id: pendingSubmission.current?.id,
+      });
       pendingSubmission.current = null;
       clearDraft();
       setDraft({
@@ -190,6 +200,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
       console.error(
         "Enquiry submission failed: the server did not confirm delivery. Answers have been retained.",
       );
+      track("inquiry_error", { form_name: "inquiry", error_type: "submission" });
       setSubmitError("Something went wrong while sending your inquiry. Please try again.");
     } finally {
       submissionInFlight.current = false;

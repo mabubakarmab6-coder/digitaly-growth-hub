@@ -54,8 +54,8 @@ const sections: { heading: string; body: string[] }[] = [
   {
     heading: "Analytics",
     body: [
-      "This website uses Google Analytics 4, delivered through Google Tag Manager, to understand website usage. Google Tag Manager manages the analytics tag; it is not a separate analytics reporting service.",
-      "Analytics can collect information about pages viewed, interactions, device and browser details, and traffic sources. Google Analytics may use cookies or similar technologies, depending on your browser settings and the analytics configuration.",
+      "Analytics is off until you allow it. If you do, this website and mabubakar.digitalymarket.com use Google Analytics 4, delivered through Google Tag Manager, to understand website usage. Google Tag Manager manages the analytics tag; it is not a separate analytics reporting service.",
+      "Analytics can collect information about pages viewed, interactions, device and browser details, and traffic sources. If you allow analytics, Google Analytics sets cookies to tell visits apart.",
       "Google Analytics 4 and Google Tag Manager are the only currently enabled website tracking tools. We do not send the name, work email, company name or free-text answers from your inquiry form to Google Analytics.",
     ],
   },
@@ -63,7 +63,7 @@ const sections: { heading: string; body: string[] }[] = [
     heading: "Your choices",
     body: [
       "You can request access to, correction of, or deletion of the information you shared with us. Email us and we'll action it.",
-      "You can manage cookies through your browser settings. These settings may limit analytics collection. For information about Google's processing, see Google's Privacy Policy and its explanation of how Google uses information from sites that use its services.",
+      "You can change or withdraw your analytics choice at any time through Cookie settings in the footer. We remember your choice for 180 days in a cookie shared by both websites. You can also manage cookies through your browser settings. For information about Google's processing, see Google's Privacy Policy and its explanation of how Google uses information from sites that use its services.",
     ],
   },
 ];
