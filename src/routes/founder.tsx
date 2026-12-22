@@ -1,29 +1,95 @@
 import { DymFounderPage } from "@/components/dym-next/DymPages";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import standing from "@/assets/founder-standing.webp.asset.json";
-import seated from "@/assets/founder-seated.webp.asset.json";
-import portrait from "@/assets/founder-portrait.webp.asset.json";
-import { SiteNav } from "@/components/site/SiteNav";
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
-import { Cta } from "@/components/site/Cta";
-import { INQUIRY_PATH } from "@/components/site/constants";
-const url="https://digitalymarket.com/founder";
-const title="M. Abubakar | Founder of DigitalyMarket";
-const description="Meet the founder of DigitalyMarket: a commercial perspective shaped by e-commerce, marketplaces, sales, operations and digital growth.";
-export const Route=createFileRoute("/founder")({
-  component:FounderPage,
-  head:()=>({
-    meta:[{title},{name:"description",content:description},{property:"og:title",content:title},{property:"og:description",content:description},{property:"og:type",content:"website"},{property:"og:url",content:url},{name:"twitter:card",content:"summary_large_image"}],
-    links:[{rel:"canonical",href:url}],
-    scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage",url,mainEntity:{"@type":"Person","@id":`${url}#person`,url,name:"M. Abubakar",jobTitle:"Founder & Growth Strategist",worksFor:{"@type":"Organization","@id":"https://digitalymarket.com/#organization",name:"DigitalyMarket",url:"https://digitalymarket.com/"}}})}],
+import standingJpg from "@/assets/founder-standing.jpg.asset.json";
+import {
+  FOUNDER_FULL_NAME,
+  FOUNDER_LINKEDIN_URL,
+  FOUNDER_NAME,
+  FOUNDER_PAGE_MODIFIED,
+  FOUNDER_PAGE_URL,
+  FOUNDER_PERSON_ID,
+  FOUNDER_SITE_URL,
+  ORGANIZATION_ID,
+  founderFaqs,
+} from "@/data/founder";
+
+const url = FOUNDER_PAGE_URL;
+const title = "M. Abubakar | Founder of DigitalyMarket";
+const description =
+  "Meet M. Abubakar, founder of DigitalyMarket: the commercial experience behind our approach, and the link to his personal site, mabubakar.digitalymarket.com.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${url}#profilepage`,
+      url,
+      name: title,
+      description,
+      dateModified: FOUNDER_PAGE_MODIFIED,
+      mainEntity: { "@id": FOUNDER_PERSON_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@type": "Person",
+      "@id": FOUNDER_PERSON_ID,
+      url,
+      name: FOUNDER_NAME,
+      alternateName: FOUNDER_FULL_NAME,
+      jobTitle: "Founder & Growth Strategist",
+      image: `https://digitalymarket.com${standingJpg.url}`,
+      worksFor: {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: "DigitalyMarket",
+        url: "https://digitalymarket.com/",
+      },
+      sameAs: [FOUNDER_SITE_URL, FOUNDER_LINKEDIN_URL],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://digitalymarket.com/" },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About",
+          item: "https://digitalymarket.com/about",
+        },
+        { "@type": "ListItem", position: 3, name: "Founder", item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: founderFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+
+export const Route = createFileRoute("/founder")({
+  component: FounderPage,
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "profile" },
+      { property: "og:url", content: url },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
   }),
 });
-const experience=[
-  ["E-commerce & marketplaces","Practical exposure to online selling, catalog operations and customer journeys."],
-  ["Sales & business development","Understanding buyer requirements, commercial decisions and long-term relationships."],
-  ["Operations & CRM","Connecting customer experience and operational delivery with business outcomes."],
-  ["Digital strategy","Applying commercial experience to digital growth systems, messaging and acquisition."]
-];
-function FounderPage(){return <DymFounderPage />;}
+
+function FounderPage() {
+  return <DymFounderPage />;
+}

@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/site/BrandLogo";
 import { FooterLocation } from "@/components/site/FooterLocation";
 import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
 import { CONTACT_EMAIL, INQUIRY_PATH, INSTAGRAM_URL, LINKEDIN_URL } from "@/components/site/constants";
+import { FOUNDER_SITE_URL } from "@/data/founder";
 import "./dym-next.css";
 
 type NavigationItem={ title:string; path:string; children:{title:string;path:string}[] };
@@ -69,7 +70,7 @@ export function DymHeader(){
 export function DymFooter({homepage=false}:{homepage?:boolean}){
  return <footer className="dm-footer"><div className="dm-container"><div className="dm-footer-main">
   <div><a href="/" className="dm-footer-logo" aria-label="DigitalyMarket homepage"><BrandLogo/></a><p>DigitalyMarket is a business-first digital growth consultancy. Understand · Strategize · Grow.</p></div>
-  <div><h4>Explore</h4><a href="/about">About</a><a href="/founder">Meet the founder</a><a href="/industries">Who we help</a><a href="/work">Selected work</a></div>
+  <div><h4>Explore</h4><a href="/about">About</a><a href="/founder">Meet the founder</a><a href={FOUNDER_SITE_URL}>Founder's personal site ↗</a><a href="/industries">Who we help</a><a href="/work">Selected work</a></div>
   <div><h4>Capabilities</h4>{dymServices.map(x=><a key={x[2]} href={x[2]}>{x[1]}</a>)}</div>
   <div><h4>Connect</h4><a href={INQUIRY_PATH}>Start a conversation</a><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a><a href="/privacy">Privacy policy</a></div>
  </div>{homepage&&<FooterLocation/>}<div className="dm-footer-bottom"><span>© {new Date().getFullYear()} DigitalyMarket · Understand · Strategize · Grow.</span><span><a href="/privacy">Privacy</a></span></div></div></footer>;
