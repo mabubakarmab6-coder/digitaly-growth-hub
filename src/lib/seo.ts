@@ -77,6 +77,7 @@ const website: Node = {
   "@id": WEBSITE_ID,
   url: absolute("/"),
   name: "DigitalyMarket",
+  alternateName: ["Digitaly Market", "digitalymarket.com"],
   inLanguage: "en-US",
   publisher: { "@id": ORGANIZATION_ID },
 };

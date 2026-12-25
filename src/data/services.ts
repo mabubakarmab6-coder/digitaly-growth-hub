@@ -560,6 +560,16 @@ export const services: ServicePageData[] = [
       "AI companies decide what their tools say, and answers can vary from person to person. No agency can guarantee that you’ll be mentioned or quoted. We can make the facts about you clearer and easier to verify.",
     faqs: [
       {
+        question: "What do generative engine optimization services include?",
+        answer:
+          "Ours cover four things: checking what AI tools say about you, making your facts clear, publishing content people can verify, and repeating the checks. You can start with the first check alone.",
+      },
+      {
+        question: "How much do GEO services cost?",
+        answer:
+          "It depends on how many questions we check, how much needs correcting, and how often you want it repeated. You’ll get a written scope and quote before any work starts.",
+      },
+      {
         question: "What does GEO stand for?",
         answer:
           "Generative Engine Optimization. In plain words, it means helping AI tools find correct information about your business.",

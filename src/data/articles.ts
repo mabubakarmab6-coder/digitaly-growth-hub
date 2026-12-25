@@ -374,6 +374,43 @@ export const articles: Article[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "How does digital marketing work step by step?",
+        answer:
+          "Set a goal, learn who you’re trying to reach, choose a few channels, and send people to a useful page. Then measure what happened and fix the weakest step.",
+      },
+      {
+        question: "What is an example of digital marketing?",
+        answer:
+          "A bakery writes a clear page about birthday cakes, shows up when someone nearby searches for one, and takes the order through a short form. The page, the search result, and the form are all digital marketing.",
+      },
+      {
+        question: "How long does digital marketing take to work?",
+        answer:
+          "Ads can bring visitors within days. Search and content usually take months. Judging any of them fairly takes enough visits to see a pattern.",
+      },
+      {
+        question: "Which channel should I start with?",
+        answer:
+          "Start where your buyers already look. If they search for what you sell, begin with search. If they don’t know it exists yet, ads or social media may suit you better.",
+      },
+      {
+        question: "Can I do digital marketing myself?",
+        answer:
+          "Yes, especially at the start. You know your customers best. Many owners handle the website text and map listing, and ask for help with ads, tracking, or technical fixes.",
+      },
+      {
+        question: "How do I know if it’s working?",
+        answer:
+          "Pick one outcome before you begin, such as quote requests or orders. Compare it before and after, and be careful about crediting one channel for everything.",
+      },
+      {
+        question: "How much should a small business spend?",
+        answer:
+          "There’s no single right number. Work back from what a customer is worth to you, then test with an amount you can afford to lose while you learn.",
+      },
+    ],
     related: [
       "what-is-digital-marketing",
       "what-is-paid-marketing",
@@ -469,6 +506,42 @@ export const articles: Article[] = [
         text: "There’s no one-size-fits-all plan. Test, look at the results, and keep what earns its place.",
       },
     ],
+    faqs: [
+      {
+        question: "What is e-commerce marketing in simple words?",
+        answer: "It’s how an online store finds shoppers, helps them buy, and brings them back.",
+      },
+      {
+        question: "What are the main types of e-commerce marketing?",
+        answer:
+          "Search, paid ads, email, social media, and marketplace listings. Most stores do well with two or three, not all five.",
+      },
+      {
+        question: "Which channel is best for a new online store?",
+        answer:
+          "If people already search for your product, start with search and shopping ads. If they don’t, show the product on social media first. Test one at a time so you know what worked.",
+      },
+      {
+        question: "Why does my store get traffic but no sales?",
+        answer:
+          "The usual causes are the wrong visitors, a product page that leaves questions open, or a surprise at checkout. Check where people leave before you change the ads.",
+      },
+      {
+        question: "Is email marketing still worth it?",
+        answer:
+          "For many stores, yes. It reaches people who already know you. Send it only to people who agreed, and make it easy to stop.",
+      },
+      {
+        question: "How much should an online store spend on marketing?",
+        answer:
+          "Start from your margin. If a customer brings you $20 in profit, spending $25 to win them only makes sense when they come back.",
+      },
+      {
+        question: "Do I need my own website if I sell on a marketplace?",
+        answer:
+          "Not on day one. A marketplace is a quick way to test demand. Your own store gives you more control over the brand and the customer relationship.",
+      },
+    ],
     related: ["what-is-ecommerce-growth", "what-is-ecommerce-seo", "what-is-paid-marketing"],
     ask: {
       title: "Where do your shoppers drop off?",
@@ -557,6 +630,43 @@ export const articles: Article[] = [
       {
         type: "text",
         text: "Steady growth is usually a series of small, sensible fixes in the right order.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does e-commerce growth mean?",
+        answer:
+          "It means increasing an online store’s sales in a way that also protects its profit. That can come from more visitors, more buyers, larger orders, or more repeat customers.",
+      },
+      {
+        question: "What is a good e-commerce growth strategy?",
+        answer:
+          "One that fixes things in order. Make sure your numbers are right, help more current visitors buy, bring customers back, and only then pay for more traffic.",
+      },
+      {
+        question: "How can I grow my online store without more ads?",
+        answer:
+          "Improve the pages that already get visitors, raise the average order with useful bundles, and follow up with past customers who agreed to hear from you.",
+      },
+      {
+        question: "What is a good e-commerce growth rate?",
+        answer:
+          "It depends on your category, size, and margin, so a general benchmark can mislead you. Compare yourself with the same period last year, and check that profit grew along with sales.",
+      },
+      {
+        question: "Which numbers should I track?",
+        answer:
+          "Traffic, conversion rate, average order value, the cost of winning a customer, and repeat purchases. Those five explain most changes in sales.",
+      },
+      {
+        question: "Should I sell on marketplaces as well?",
+        answer:
+          "It can help you reach new shoppers. Work out the fees, returns, and delivery costs for each product first, because a sale with no margin isn’t growth.",
+      },
+      {
+        question: "What’s the difference between e-commerce marketing and e-commerce growth?",
+        answer:
+          "Marketing brings shoppers in and helps them buy. Growth also includes pricing, stock, delivery, and service, because all of them decide whether people come back.",
       },
     ],
     related: [
@@ -732,7 +842,44 @@ export const articles: Article[] = [
       { type: "heading", text: "What nobody can promise" },
       {
         type: "text",
-        text: "No one can guarantee a #1 ranking, and Google itself warns against anyone who does. What you can control is the quality of your pages, how easy they are to reach, and whether you keep improving them.",
+        text: "No one can guarantee a #1 ranking, and Google itself warns against anyone who does. What you can control is the quality of your pages, how easy they are to reach, and whether you keep improving them. That’s what [our SEO service](/services/seo) works on.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does SEO stand for?",
+        answer:
+          "SEO stands for search engine optimization. It means making your website easier for search engines to understand and more useful to the people who search.",
+      },
+      {
+        question: "What is SEO with an example?",
+        answer:
+          "Say you repair bicycles in Leeds. A page titled “Bicycle repair in Leeds” with your prices, hours, and photos can show up when someone nearby searches for that. Making that page clear and easy to find is SEO.",
+      },
+      {
+        question: "How does SEO work?",
+        answer:
+          "Search engines find your page, work out what it’s about, and compare it with others. SEO improves all three steps: access, clarity, and usefulness.",
+      },
+      {
+        question: "What does SEO include?",
+        answer:
+          "Keyword research, page content, titles and headings, internal links, technical fixes, and mentions from other websites. A local business also needs an accurate map listing.",
+      },
+      {
+        question: "How long does SEO take?",
+        answer:
+          "Technical fixes can show up within weeks. New pages often need a few months, and competitive searches can take longer.",
+      },
+      {
+        question: "Can I do SEO myself?",
+        answer:
+          "Yes. Google Search Console is free and shows what people searched before they saw your site. Start by making your most important page answer one question fully.",
+      },
+      {
+        question: "Is SEO still worth it now that people ask AI tools?",
+        answer:
+          "For most businesses, yes. Google’s AI features draw on the same indexed pages as its search results, so clear, accurate pages can help with both.",
       },
     ],
     related: [
@@ -804,7 +951,7 @@ export const articles: Article[] = [
       },
       {
         type: "text",
-        text: "No sitemap, schema, or llms.txt file can guarantee a mention. One test answer isn’t a ranking report, either, because the same question can get a different reply tomorrow.",
+        text: "No sitemap, schema, or llms.txt file can guarantee a mention. One test answer isn’t a ranking report, either, because the same question can get a different reply tomorrow. [Our GEO service](/services/GEO) keeps a dated log for that reason.",
       },
       { type: "heading", text: "How to get started" },
       {

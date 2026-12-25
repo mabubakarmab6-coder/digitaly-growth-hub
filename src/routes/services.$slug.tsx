@@ -5,9 +5,17 @@ import { services } from "@/data/services";
 import { absolute, notFoundHead, pageHead } from "@/lib/seo";
 import { ServicePage } from "@/pages/ServicePage";
 
+/** Earlier service pages, now covered by one page. Search engines still ask for them. */
+const MOVED: Record<string, string> = {
+  "ecommerce-growth": "ecommerce-marketplace-growth",
+  "marketplace-optimization": "ecommerce-marketplace-growth",
+};
+
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
-    const service = services.find((item) => item.slug.toLowerCase() === params.slug.toLowerCase());
+    const requested = params.slug.toLowerCase();
+    const slug = MOVED[requested] ?? requested;
+    const service = services.find((item) => item.slug.toLowerCase() === slug);
     if (!service) throw notFound();
     // One address per service: /services/geo goes to /services/GEO.
     if (service.slug !== params.slug)

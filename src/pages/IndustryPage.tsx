@@ -9,6 +9,7 @@ import {
   Photo,
   Section,
   SiteLink,
+  Steps,
   Ticks,
 } from "@/components/site/parts";
 import type { IndustryPageData } from "@/data/industries";
@@ -62,7 +63,7 @@ export function IndustryPage({ industry }: { industry: IndustryPageData }) {
             </div>
           </div>
           <div>
-            <h2 className="h2">Where we’d start</h2>
+            <h2 className="h2">{industry.startTitle}</h2>
             <p className="lead">{industry.startText}</p>
             <div className="after-h2">
               {industry.start.map((item) => (
@@ -75,6 +76,15 @@ export function IndustryPage({ industry }: { industry: IndustryPageData }) {
           </div>
         </div>
       </Section>
+      {industry.steps ? (
+        <Section tone="pale">
+          <div className="intro">
+            <h2 className="h2">{industry.steps.title}</h2>
+            <p className="lead">{industry.steps.text}</p>
+          </div>
+          <Steps items={industry.steps.items} />
+        </Section>
+      ) : null}
       {industryExamples[industry.slug]}
       <Faq items={industry.faqs} />
       <DraftCta

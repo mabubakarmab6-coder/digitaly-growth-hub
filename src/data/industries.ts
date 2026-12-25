@@ -1,5 +1,5 @@
 import type { FaqItem } from "@/lib/rich-text";
-import type { LinkCard } from "@/components/site/parts";
+import type { LinkCard, TitledText } from "@/components/site/parts";
 import type { ImageName } from "./images";
 
 export interface IndustryPageData {
@@ -7,7 +7,10 @@ export interface IndustryPageData {
   metaTitle: string;
   metaDescription: string;
   name: string;
+  /** Heading above the starting points. Names the topic in the words people search. */
+  startTitle: string;
   startText: string;
+  steps?: { title: string; text: string; items: TitledText[] };
   photo: ImageName;
   photoAlt: string;
   photoPosition: string;
@@ -33,6 +36,7 @@ export const industries: IndustryPageData[] = [
     metaTitle: "Digital Marketing for Manufacturers & B2B",
     metaDescription:
       "Trade buyers check your site before your factory. See the five questions to answer online: capability, order size, lead time, quality, and contact.",
+    startTitle: "Digital marketing for manufacturers: where we’d start",
     startText:
       "Digital marketing for manufacturers usually starts with a site that answers a buyer’s practical questions.",
     name: "Manufacturers and B2B",
@@ -99,6 +103,28 @@ export const industries: IndustryPageData[] = [
         href: "/services/analytics-cro",
       },
     ],
+    steps: {
+      title: "How B2B marketing works for a manufacturer",
+      text: "B2B manufacturing marketing is slower than selling to shoppers. Several people may weigh in before anyone asks for a quote, so each step has to help the next person decide.",
+      items: [
+        {
+          title: "Get found",
+          text: "Give each product, process, or material its own page, using the words buyers and engineers search.",
+        },
+        {
+          title: "Get shortlisted",
+          text: "State order sizes, lead times, and the certificates you hold, so a buyer can compare you fairly.",
+        },
+        {
+          title: "Get asked",
+          text: "Offer a short quote form that asks for the drawing, the quantity, and the date.",
+        },
+        {
+          title: "Get remembered",
+          text: "Reply with clear next steps, then note where the inquiry came from.",
+        },
+      ],
+    },
     faqs: [
       {
         question: "We rely on repeat buyers. Do we need this?",
@@ -144,6 +170,7 @@ export const industries: IndustryPageData[] = [
     metaTitle: "Digital Marketing for E-commerce Sellers",
     metaDescription:
       "What online shoppers check before they pay, and what to fix first on your store, your Amazon or Etsy listings, and your ads.",
+    startTitle: "Digital marketing for online stores: where we’d start",
     startText:
       "Digital marketing for online sellers usually starts with the product page, then the ads.",
     name: "Online sellers",
@@ -255,6 +282,7 @@ export const industries: IndustryPageData[] = [
     metaTitle: "Digital Marketing for Local Businesses",
     metaDescription:
       "Be the one people find nearby. See what to fix on your map listing, your website, and your local ads, starting with the free things.",
+    startTitle: "Digital marketing for local businesses: where we’d start",
     startText:
       "Digital marketing for local businesses usually starts with the map listing, then one clear page.",
     name: "Local businesses",
@@ -364,6 +392,7 @@ export const industries: IndustryPageData[] = [
     metaTitle: "Digital Marketing for Professional Services",
     metaDescription:
       "Clients can’t test advice before they buy it. See how clear service pages, a real profile, and correct AI answers help them decide.",
+    startTitle: "Digital marketing for professional services: where we’d start",
     startText:
       "Digital marketing for professional services usually starts with clear service pages and a real profile.",
     name: "Professional services",

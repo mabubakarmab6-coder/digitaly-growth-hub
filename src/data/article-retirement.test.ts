@@ -51,6 +51,8 @@ test("other spellings of a page's address go to its one canonical address", asyn
   for (const [from, to] of [
     ["/services/geo", "/services/GEO"],
     ["/work/sensytalk", "/work/SensyTalk"],
+    ["/services/ecommerce-growth", "/services/ecommerce-marketplace-growth"],
+    ["/services/marketplace-optimization", "/services/ecommerce-marketplace-growth"],
   ] as const) {
     const response = await fetch(`${origin}${from}`, { redirect: "manual" });
     assert.equal(response.status, 301, from);

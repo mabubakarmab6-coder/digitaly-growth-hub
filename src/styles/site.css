@@ -741,6 +741,8 @@ details[open] .v {
 }
 .hero-links {
   margin-top: 22px;
+  /* Stay on the blue panel, clear of the photo beside it. */
+  max-width: min(560px, calc(45vw - 84px));
   gap: 4px 26px;
 }
 .hero-cta {
@@ -1281,6 +1283,9 @@ footer > .w {
     max-width: none;
     width: auto;
     justify-self: stretch;
+  }
+  .hero-links {
+    max-width: none;
   }
   .hp {
     max-width: 29em !important;
