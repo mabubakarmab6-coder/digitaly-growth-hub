@@ -3,20 +3,32 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const robots = readFileSync("public/robots.txt", "utf8");
-const groups = robots.split(/\n\s*\n/).map(block => ({
-  agents: [...block.matchAll(/^User-agent:\s*(.+)$/gm)].map(match => match[1]),
-  rules: block.split("\n").filter(line => /^(Allow|Disallow):/.test(line)),
+const groups = robots.split(/\n\s*\n/).map((block) => ({
+  agents: [...block.matchAll(/^User-agent:\s*(.+)$/gm)].map((match) => match[1]),
+  rules: block.split("\n").filter((line) => /^(Allow|Disallow):/.test(line)),
 }));
 const allowedAgents = [
-  "Googlebot", "Bingbot", "Applebot", "DuckDuckBot",
-  "Twitterbot", "facebookexternalhit", "LinkedInBot",
-  "Google-Extended", "OAI-SearchBot", "ChatGPT-User", "GPTBot",
-  "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User",
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "DuckDuckBot",
+  "Twitterbot",
+  "facebookexternalhit",
+  "LinkedInBot",
+  "Google-Extended",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Perplexity-User",
 ];
 
 test("recognized search, social, and AI agents may crawl public content", () => {
   for (const agent of allowedAgents) {
-    const matches = groups.filter(group => group.agents.includes(agent));
+    const matches = groups.filter((group) => group.agents.includes(agent));
     assert.equal(matches.length, 1, agent);
     assert.ok(matches[0]?.rules.includes("Allow: /"), agent);
     assert.equal(matches[0]?.rules.includes("Disallow: /"), false, agent);
@@ -24,14 +36,14 @@ test("recognized search, social, and AI agents may crawl public content", () => 
 });
 
 test("unrecognized crawlers are denied by default", () => {
-  const fallback = groups.filter(group => group.agents.includes("*"));
+  const fallback = groups.filter((group) => group.agents.includes("*"));
   assert.equal(fallback.length, 1);
   assert.deepEqual(fallback[0]?.rules, ["Disallow: /"]);
 });
 
 test("all allowed crawlers exclude internal endpoints", () => {
   for (const agent of allowedAgents) {
-    const group = groups.find(entry => entry.agents.includes(agent));
+    const group = groups.find((entry) => entry.agents.includes(agent));
     for (const path of ["/api/", "/_serverFn/", "/lovable/"]) {
       assert.ok(group?.rules.includes(`Disallow: ${path}`), `${agent}: ${path}`);
     }

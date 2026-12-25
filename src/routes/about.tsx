@@ -1,78 +1,24 @@
-import { DymAboutPage } from "@/components/dym-next/DymPages";
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteNav } from "@/components/site/SiteNav";
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
-
-import { AboutHero } from "@/components/about/AboutHero";
-import { AboutStory } from "@/components/about/AboutStory";
-import { AboutWhyWeExist } from "@/components/about/AboutWhyWeExist";
-import { AboutHowWeThink } from "@/components/about/AboutHowWeThink";
-import { AboutBeliefs } from "@/components/about/AboutBeliefs";
-import { AboutExperience } from "@/components/about/AboutExperience";
-import { AboutCapabilities } from "@/components/about/AboutCapabilities";
-import { AboutFounder } from "@/components/about/AboutFounder";
-import { AboutWhoWeWorkWith } from "@/components/about/AboutWhoWeWorkWith";
-import { AboutFaq, aboutFaqs } from "@/components/about/AboutFaq";
-import { AboutFinalCta } from "@/components/about/AboutFinalCta";
-
-const title = "About DigitalyMarket | A Business-First Digital Growth Partner";
-const description =
-  "DigitalyMarket understands the business before recommending the marketing. Meet the thinking, the principles and the founder — M. Abubakar — behind the agency.";
-const url = "https://digitalymarket.com/about";
+import { SiteShell } from "@/components/site/SiteShell";
+import { ORGANIZATION_ID } from "@/data/founder";
+import { pageHead } from "@/lib/seo";
+import { AboutPage } from "@/pages/AboutPage";
 
 export const Route = createFileRoute("/about")({
-  component: AboutPage,
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
-    links: [{ rel: "canonical", href: url }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          name: title,
-          description,
-          url,
-          mainEntity: {
-            "@type": "Organization",
-            name: "DigitalyMarket",
-            url: "https://digitalymarket.com",
-            description:
-              "A business-first digital growth partner offering web creation, paid marketing and GEO.",
-            founder: {
-              "@type": "Person",
-              name: "M. Abubakar",
-              jobTitle: "Founder & Growth Strategist",
-            },
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: aboutFaqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: { "@type": "Answer", text: faq.a },
-          })),
-        }),
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/about",
+      title: "About Us: A Problem-First Marketing Consultancy",
+      description:
+        "DigitalyMarket is a digital marketing consultancy led by M. Abubakar. See how we work, what we put in writing, and the tools we use.",
+      preview: "about",
+      crumb: "About",
+      pageType: "AboutPage",
+      mainEntity: { "@id": ORGANIZATION_ID },
+    }),
+  component: () => (
+    <SiteShell>
+      <AboutPage />
+    </SiteShell>
+  ),
 });
-
-function AboutPage(){return <DymAboutPage/>;}

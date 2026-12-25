@@ -11,27 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as DiagnosticDemoRouteImport } from './routes/diagnostic-demo'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FounderRouteImport } from './routes/founder'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
 import { Route as InsightsSlugRouteImport } from './routes/insights_.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as ServicesGEORouteImport } from './routes/services.GEO'
-import { Route as ServicesAnalyticsCroRouteImport } from './routes/services.analytics-cro'
-import { Route as ServicesEcommerceMarketplaceGrowthRouteImport } from './routes/services.ecommerce-marketplace-growth'
-import { Route as ServicesPaidMarketingRouteImport } from './routes/services.paid-marketing'
-import { Route as ServicesSeoRouteImport } from './routes/services.seo'
-import { Route as ServicesWebCreationRouteImport } from './routes/services.web-creation'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
-import { Route as WorkSensyTalkRouteImport } from './routes/work.SensyTalk'
-import { Route as WorkGemstoneGalleryRouteImport } from './routes/work.gemstone-gallery'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -44,9 +37,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DiagnosticDemoRoute = DiagnosticDemoRouteImport.update({
-  id: '/diagnostic-demo',
-  path: '/diagnostic-demo',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FounderRoute = FounderRouteImport.update({
@@ -59,14 +52,14 @@ const InsightsRoute = InsightsRouteImport.update({
   path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -95,40 +88,14 @@ const InsightsSlugRoute = InsightsSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesRoute,
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesGEORoute = ServicesGEORouteImport.update({
-  id: '/GEO',
-  path: '/GEO',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesAnalyticsCroRoute = ServicesAnalyticsCroRouteImport.update({
-  id: '/analytics-cro',
-  path: '/analytics-cro',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesEcommerceMarketplaceGrowthRoute =
-  ServicesEcommerceMarketplaceGrowthRouteImport.update({
-    id: '/ecommerce-marketplace-growth',
-    path: '/ecommerce-marketplace-growth',
-    getParentRoute: () => ServicesRoute,
-  } as any)
-const ServicesPaidMarketingRoute = ServicesPaidMarketingRouteImport.update({
-  id: '/paid-marketing',
-  path: '/paid-marketing',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesSeoRoute = ServicesSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesWebCreationRoute = ServicesWebCreationRouteImport.update({
-  id: '/web-creation',
-  path: '/web-creation',
-  getParentRoute: () => ServicesRoute,
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
@@ -138,16 +105,6 @@ const WorkIndexRoute = WorkIndexRouteImport.update({
 const WorkSlugRoute = WorkSlugRouteImport.update({
   id: '/work/$slug',
   path: '/work/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkSensyTalkRoute = WorkSensyTalkRouteImport.update({
-  id: '/work/SensyTalk',
-  path: '/work/SensyTalk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkGemstoneGalleryRoute = WorkGemstoneGalleryRouteImport.update({
-  id: '/work/gemstone-gallery',
-  path: '/work/gemstone-gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailTransactionalPreviewRoute =
@@ -160,24 +117,17 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/diagnostic-demo': typeof DiagnosticDemoRoute
+  '/contact': typeof ContactRoute
   '/founder': typeof FounderRoute
   '/insights': typeof InsightsRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
-  '/services/GEO': typeof ServicesGEORoute
-  '/services/analytics-cro': typeof ServicesAnalyticsCroRoute
-  '/services/ecommerce-marketplace-growth': typeof ServicesEcommerceMarketplaceGrowthRoute
-  '/services/paid-marketing': typeof ServicesPaidMarketingRoute
-  '/services/seo': typeof ServicesSeoRoute
-  '/services/web-creation': typeof ServicesWebCreationRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
-  '/work/SensyTalk': typeof WorkSensyTalkRoute
-  '/work/gemstone-gallery': typeof WorkGemstoneGalleryRoute
   '/industries/': typeof IndustriesIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/work/': typeof WorkIndexRoute
@@ -186,23 +136,17 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/diagnostic-demo': typeof DiagnosticDemoRoute
+  '/contact': typeof ContactRoute
   '/founder': typeof FounderRoute
   '/insights': typeof InsightsRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
-  '/services/GEO': typeof ServicesGEORoute
-  '/services/analytics-cro': typeof ServicesAnalyticsCroRoute
-  '/services/ecommerce-marketplace-growth': typeof ServicesEcommerceMarketplaceGrowthRoute
-  '/services/paid-marketing': typeof ServicesPaidMarketingRoute
-  '/services/seo': typeof ServicesSeoRoute
-  '/services/web-creation': typeof ServicesWebCreationRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
-  '/work/SensyTalk': typeof WorkSensyTalkRoute
-  '/work/gemstone-gallery': typeof WorkGemstoneGalleryRoute
   '/industries': typeof IndustriesIndexRoute
   '/services': typeof ServicesIndexRoute
   '/work': typeof WorkIndexRoute
@@ -212,24 +156,17 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/diagnostic-demo': typeof DiagnosticDemoRoute
+  '/contact': typeof ContactRoute
   '/founder': typeof FounderRoute
   '/insights': typeof InsightsRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/insights_/$slug': typeof InsightsSlugRoute
-  '/services/GEO': typeof ServicesGEORoute
-  '/services/analytics-cro': typeof ServicesAnalyticsCroRoute
-  '/services/ecommerce-marketplace-growth': typeof ServicesEcommerceMarketplaceGrowthRoute
-  '/services/paid-marketing': typeof ServicesPaidMarketingRoute
-  '/services/seo': typeof ServicesSeoRoute
-  '/services/web-creation': typeof ServicesWebCreationRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
-  '/work/SensyTalk': typeof WorkSensyTalkRoute
-  '/work/gemstone-gallery': typeof WorkGemstoneGalleryRoute
   '/industries/': typeof IndustriesIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/work/': typeof WorkIndexRoute
@@ -240,24 +177,17 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/diagnostic-demo'
+    | '/contact'
     | '/founder'
     | '/insights'
+    | '/llms.txt'
     | '/privacy'
-    | '/services'
     | '/sitemap.xml'
     | '/start'
     | '/industries/$slug'
     | '/insights/$slug'
-    | '/services/GEO'
-    | '/services/analytics-cro'
-    | '/services/ecommerce-marketplace-growth'
-    | '/services/paid-marketing'
-    | '/services/seo'
-    | '/services/web-creation'
+    | '/services/$slug'
     | '/work/$slug'
-    | '/work/SensyTalk'
-    | '/work/gemstone-gallery'
     | '/industries/'
     | '/services/'
     | '/work/'
@@ -266,23 +196,17 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/diagnostic-demo'
+    | '/contact'
     | '/founder'
     | '/insights'
+    | '/llms.txt'
     | '/privacy'
     | '/sitemap.xml'
     | '/start'
     | '/industries/$slug'
     | '/insights/$slug'
-    | '/services/GEO'
-    | '/services/analytics-cro'
-    | '/services/ecommerce-marketplace-growth'
-    | '/services/paid-marketing'
-    | '/services/seo'
-    | '/services/web-creation'
+    | '/services/$slug'
     | '/work/$slug'
-    | '/work/SensyTalk'
-    | '/work/gemstone-gallery'
     | '/industries'
     | '/services'
     | '/work'
@@ -291,24 +215,17 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/diagnostic-demo'
+    | '/contact'
     | '/founder'
     | '/insights'
+    | '/llms.txt'
     | '/privacy'
-    | '/services'
     | '/sitemap.xml'
     | '/start'
     | '/industries/$slug'
     | '/insights_/$slug'
-    | '/services/GEO'
-    | '/services/analytics-cro'
-    | '/services/ecommerce-marketplace-growth'
-    | '/services/paid-marketing'
-    | '/services/seo'
-    | '/services/web-creation'
+    | '/services/$slug'
     | '/work/$slug'
-    | '/work/SensyTalk'
-    | '/work/gemstone-gallery'
     | '/industries/'
     | '/services/'
     | '/work/'
@@ -318,19 +235,19 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  DiagnosticDemoRoute: typeof DiagnosticDemoRoute
+  ContactRoute: typeof ContactRoute
   FounderRoute: typeof FounderRoute
   InsightsRoute: typeof InsightsRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyRoute: typeof PrivacyRoute
-  ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StartRoute: typeof StartRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
-  WorkSensyTalkRoute: typeof WorkSensyTalkRoute
-  WorkGemstoneGalleryRoute: typeof WorkGemstoneGalleryRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -351,11 +268,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/diagnostic-demo': {
-      id: '/diagnostic-demo'
-      path: '/diagnostic-demo'
-      fullPath: '/diagnostic-demo'
-      preLoaderRoute: typeof DiagnosticDemoRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/founder': {
@@ -372,18 +289,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -423,52 +340,17 @@ declare module '@tanstack/react-router' {
     }
     '/services/': {
       id: '/services/'
-      path: '/'
+      path: '/services'
       fullPath: '/services/'
       preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof ServicesRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/services/GEO': {
-      id: '/services/GEO'
-      path: '/GEO'
-      fullPath: '/services/GEO'
-      preLoaderRoute: typeof ServicesGEORouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/analytics-cro': {
-      id: '/services/analytics-cro'
-      path: '/analytics-cro'
-      fullPath: '/services/analytics-cro'
-      preLoaderRoute: typeof ServicesAnalyticsCroRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/ecommerce-marketplace-growth': {
-      id: '/services/ecommerce-marketplace-growth'
-      path: '/ecommerce-marketplace-growth'
-      fullPath: '/services/ecommerce-marketplace-growth'
-      preLoaderRoute: typeof ServicesEcommerceMarketplaceGrowthRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/paid-marketing': {
-      id: '/services/paid-marketing'
-      path: '/paid-marketing'
-      fullPath: '/services/paid-marketing'
-      preLoaderRoute: typeof ServicesPaidMarketingRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/seo': {
-      id: '/services/seo'
-      path: '/seo'
-      fullPath: '/services/seo'
-      preLoaderRoute: typeof ServicesSeoRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/web-creation': {
-      id: '/services/web-creation'
-      path: '/web-creation'
-      fullPath: '/services/web-creation'
-      preLoaderRoute: typeof ServicesWebCreationRouteImport
-      parentRoute: typeof ServicesRoute
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/work/': {
       id: '/work/'
@@ -484,20 +366,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work/SensyTalk': {
-      id: '/work/SensyTalk'
-      path: '/work/SensyTalk'
-      fullPath: '/work/SensyTalk'
-      preLoaderRoute: typeof WorkSensyTalkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work/gemstone-gallery': {
-      id: '/work/gemstone-gallery'
-      path: '/work/gemstone-gallery'
-      fullPath: '/work/gemstone-gallery'
-      preLoaderRoute: typeof WorkGemstoneGalleryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -508,47 +376,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface ServicesRouteChildren {
-  ServicesGEORoute: typeof ServicesGEORoute
-  ServicesAnalyticsCroRoute: typeof ServicesAnalyticsCroRoute
-  ServicesEcommerceMarketplaceGrowthRoute: typeof ServicesEcommerceMarketplaceGrowthRoute
-  ServicesPaidMarketingRoute: typeof ServicesPaidMarketingRoute
-  ServicesSeoRoute: typeof ServicesSeoRoute
-  ServicesWebCreationRoute: typeof ServicesWebCreationRoute
-  ServicesIndexRoute: typeof ServicesIndexRoute
-}
-
-const ServicesRouteChildren: ServicesRouteChildren = {
-  ServicesGEORoute: ServicesGEORoute,
-  ServicesAnalyticsCroRoute: ServicesAnalyticsCroRoute,
-  ServicesEcommerceMarketplaceGrowthRoute:
-    ServicesEcommerceMarketplaceGrowthRoute,
-  ServicesPaidMarketingRoute: ServicesPaidMarketingRoute,
-  ServicesSeoRoute: ServicesSeoRoute,
-  ServicesWebCreationRoute: ServicesWebCreationRoute,
-  ServicesIndexRoute: ServicesIndexRoute,
-}
-
-const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
-  ServicesRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  DiagnosticDemoRoute: DiagnosticDemoRoute,
+  ContactRoute: ContactRoute,
   FounderRoute: FounderRoute,
   InsightsRoute: InsightsRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyRoute: PrivacyRoute,
-  ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StartRoute: StartRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
   InsightsSlugRoute: InsightsSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
-  WorkSensyTalkRoute: WorkSensyTalkRoute,
-  WorkGemstoneGalleryRoute: WorkGemstoneGalleryRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

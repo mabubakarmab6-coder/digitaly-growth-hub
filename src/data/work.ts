@@ -1,152 +1,261 @@
-import gemsGalleryHero from "@/assets/gems-gallery-hero.webp.asset.json";
-import sensytalkHero from "@/assets/sensytalk-hero.webp.asset.json";
+import type { TitledText } from "@/components/site/parts";
+import type { ImageName } from "./images";
 
 export const GEMS_GALLERY_LIVE_URL = "https://lapidary-lab-suite.vercel.app/";
 
-/** Project featured in the homepage Work section. */
-export const FEATURED_WORK_SLUG = "SensyTalk";
-
-export type ServiceStatus = "Completed" | "Ongoing" | "Planned" | "Not Applicable";
-
-export interface ProjectServiceArea {
-  id: string;
-  title: string;
-  status: ServiceStatus;
-  shortDescription?: string;
-}
-
-export interface WorkProject {
-  id: string;
+export interface Project {
   slug: string;
+  metaTitle: string;
+  metaDescription: string;
+  name: string;
   title: string;
-  category: string;
-  shortDescription: string;
-  fullDescription: string[];
-  challenge?: string;
-  objectives?: string[];
-  approach?: string;
-  client: string;
-  year: string;
-  services: string[]; // High-level tags
-  detailedServices?: ProjectServiceArea[]; // For the 17-section Case Study
-  technologies: string[];
-  imageUrl: string;
+  intro: string;
+  facts: { label: string; text: string }[];
+  image: ImageName;
   imageAlt: string;
-  liveUrl?: string; // External client website
-  projectHubSlug?: string; // e.g. 'gemstone-gallery' mapping to /projects/gemstone-gallery
-  status?: string; // Overall project status
-  nextSteps?: string;
-  results: {
-    metric: string;
-    label: string;
-  }[];
+  imageRatio: string;
+  /** Numbered marks on the picture, in percent, in the order of `choices`. */
+  pins: { x: number; y: number }[];
+  choices: TitledText[];
+  goals: string[];
+  unknown: string;
+  /** Slug of the project linked at the end of the page. */
+  next: string;
+  live?: { label: string; href: string };
 }
 
-export const workProjects: WorkProject[] = [
+export const projects: Project[] = [
   {
-    id: "gemstone-gallery",
-    slug: "gemstone-gallery",
-    title: "Gems Gallery",
-    category: "Website Development & Digital Growth",
-    shortDescription: "Translating an established offline gemstone manufacturing capability into a clearer, more credible, and conversion-oriented B2B digital presence.",
-    fullDescription: [
-      "Gems Gallery is an independent portfolio project exploring how an established, manufacturing-oriented gemstone business can translate its offline expertise into a clearer, more credible and conversion-oriented digital presence.",
-      "The project combined business research, B2B positioning, information architecture, UX, content strategy, SEO foundations, GEO awareness and AI-assisted website development.",
-      "The strategy deliberately positioned the website toward professional buyers (manufacturers, wholesalers, miners) rather than retail consumers. The central question became: What does a professional buyer need to understand before deciding whether to contact a manufacturer?",
-      "The architecture was intentionally focused into a 3-page informational B2B website (Home, Manufacturing, About) designed to establish Understanding → Capability → Trust → Action.",
-      "A website does not automatically create global customers. Instead, it creates an owned digital destination that can support future discovery and acquisition. Therefore, the website was treated as the foundation of a broader digital acquisition system."
+    slug: "digitalymarket",
+    metaTitle: "DigitalyMarket Website: Design Choices Explained",
+    metaDescription:
+      "Why our own site opens with a question instead of a list of services, and the three decisions behind the design.",
+    name: "DigitalyMarket",
+    title: "A site that asks before it sells",
+    intro:
+      "Most agency sites open with a list of services. Ours opens with a question, because few owners arrive knowing which service they need.",
+    facts: [
+      { label: "For", text: "Our own business" },
+      { label: "Visitors", text: "Business owners anywhere in the world" },
+      { label: "Our part", text: "Research, writing, design, and build" },
+      { label: "Tools", text: "ChatGPT, Codex, Claude, and Lovable, with our own review" },
+      { label: "Status", text: "New design, 2026" },
     ],
-    challenge: "Gemstone manufacturing businesses can possess years of practical expertise while still having limited digital infrastructure for communicating that expertise to people outside their existing network. The core challenge was: How can an offline manufacturing capability be translated into a digital experience that helps professional buyers understand the business, evaluate its capabilities and initiate a conversation?",
-    objectives: [
-      "Create an owned digital presence capable of communicating manufacturing capability.",
-      "Facilitate professional inquiries via Quote Requests and WhatsApp.",
-      "Position the brand toward professional B2B buyers rather than retail consumers.",
-      "Design a focused information architecture that builds trust."
+    image: "dym-long",
+    imageAlt:
+      "DigitalyMarket homepage with the question What’s not working in your business and a job card",
+    imageRatio: "16 / 8.7",
+    pins: [
+      { x: 9, y: 38 },
+      { x: 54.4, y: 24 },
+      { x: 54.4, y: 79 },
     ],
-    approach: "The project began with business understanding and research into gemstone workflows and B2B buying considerations. This research drove the strategy, which defined the B2B audience, established the positioning, and dictated the information architecture before moving into UX, content, and AI-assisted execution.",
-    client: "Gems Gallery (Portfolio Project)",
-    year: "2026",
-    services: ["Business Research", "B2B Positioning", "Website Development", "SEO", "GEO"],
-    detailedServices: [
-      { id: "website-creation", title: "Website", status: "Completed", shortDescription: "Designed and developed a focused 3-page B2B website to communicate capabilities and drive inquiries." },
-      { id: "seo", title: "SEO", status: "Completed", shortDescription: "Applied foundational SEO principles including semantic structures, heading hierarchy, and descriptive URLs." },
-      { id: "geo", title: "GEO", status: "Completed", shortDescription: "Considered Generative Engine Optimization by using clear headings, explicit terminology, and structured capability descriptions." },
-      { id: "performance-marketing", title: "Performance Marketing", status: "Not Applicable" },
-      { id: "ecommerce-optimization", title: "E-Commerce Optimization", status: "Not Applicable" },
-      { id: "marketplace-optimization", title: "Marketplace Optimization", status: "Not Applicable" }
-    ],
-    technologies: ["UX Strategy", "Information Architecture", "AI-Assisted Development", "SEO", "GEO"],
-    imageUrl: gemsGalleryHero.url,
-    imageAlt: "Gems Gallery case-study illustration of faceted gemstones and polished stones on a geometric grid",
-    liveUrl: GEMS_GALLERY_LIVE_URL,
-    status: "Completed",
-    nextSteps: "Future improvements could include technical SEO completion, tracking measurement from traffic to inquiry, and content expansion around manufacturing processes.",
-    results: [
+    choices: [
       {
-        metric: "B2B",
-        label: "Focused Audience"
+        title: "One question",
+        text: "The headline is about the visitor’s problem, so nobody has to translate marketing terms first.",
       },
       {
-        metric: "3-Page",
-        label: "Strategic Funnel"
+        title: "A card you can tick",
+        text: "Pick as many problems as you like. The card suggests a sensible order to fix them.",
       },
       {
-        metric: "Foundational",
-        label: "SEO & GEO"
-      }
-    ]
+        title: "One way to reach us",
+        text: "Every button opens the same short form, and a real person reads it.",
+      },
+    ],
+    goals: [
+      "Show real work and a real person early, and explain the process in plain words.",
+      "Keep every claim something we can stand behind. That’s why past results are labeled as past jobs.",
+    ],
+    unknown:
+      "How many visitors turn into conversations. The design is new, so we’ll measure it before we say anything about it.",
+    next: "m-abubakar",
   },
   {
-    id: "sensytalk",
+    slug: "m-abubakar",
+    metaTitle: "M. Abubakar: Building a Founder’s Website",
+    metaDescription:
+      "How we built a personal website that shows past results next to the job they came from, for owners, recruiters, and partners.",
+    name: "M. Abubakar",
+    title: "Past results, with the job they came from",
+    intro:
+      "A personal site can easily turn into a list of adjectives. This one leads with work done in past roles, and names the employer each time.",
+    facts: [
+      { label: "For", text: "M. Abubakar, our founder" },
+      { label: "Visitors", text: "Business owners, recruiters, and partners" },
+      { label: "Our part", text: "Writing, design, and build" },
+      { label: "Status", text: "Live" },
+    ],
+    image: "ma-long",
+    imageAlt: "M. Abubakar’s personal website with a portrait and past results",
+    imageRatio: "16 / 10",
+    pins: [
+      { x: 5, y: 24 },
+      { x: 53, y: 87 },
+      { x: 5, y: 69 },
+    ],
+    choices: [
+      {
+        title: "Says what he does",
+        text: "The headline names the work. The line below names who it’s for.",
+      },
+      {
+        title: "Numbers with a source",
+        text: "Each figure sits next to the company and the marketplace it came from.",
+      },
+      {
+        title: "Skills you can scan",
+        text: "Tools and channels are stacked in one picture, so there’s no long paragraph to get through.",
+      },
+    ],
+    goals: [
+      "Help a visitor decide quickly whether his background fits their problem.",
+      "Keep his own story separate from DigitalyMarket, while making it easy to move between the two.",
+    ],
+    unknown:
+      "Whether the site brings better-matched inquiries. We’d need more time and more data to say so fairly.",
+    next: "gemstone-gallery",
+    live: { label: "Explore his live site", href: "https://mabubakar.digitalymarket.com/" },
+  },
+  {
+    slug: "gemstone-gallery",
+    metaTitle: "Gems Gallery: A Gemstone Manufacturer’s Website",
+    metaDescription:
+      "A three-page portfolio site for gemstone manufacturing. See how it answers what trade buyers ask first, and why it shows hands, not showrooms.",
+    name: "Gems Gallery",
+    title: "Trade buyers want to see the making",
+    intro:
+      "A three-page portfolio site for gemstone manufacturing. It skips the jewelry-ad look and shows the work itself.",
+    facts: [
+      { label: "For", text: "Gemstone manufacturing" },
+      { label: "Visitors", text: "Wholesalers, jewelers, and other trade buyers" },
+      { label: "Our part", text: "Structure, writing, design, and build" },
+      { label: "Pages", text: "Home, Manufacturing, and About" },
+      { label: "Status", text: "Independent portfolio project, online" },
+    ],
+    image: "gems",
+    imageAlt: "Gems Gallery homepage with a hand shaping a rough stone",
+    imageRatio: "16 / 8.7",
+    pins: [
+      { x: 3.5, y: 34 },
+      { x: 3.5, y: 72 },
+      { x: 53, y: 50 },
+    ],
+    choices: [
+      {
+        title: "Plain about what it is",
+        text: "“Gemstone manufacturing” comes first, so a trade buyer knows they’re in the right place.",
+      },
+      {
+        title: "Two clear choices",
+        text: "See how the stones are made, or ask for a quote. Nothing else competes for attention.",
+      },
+      {
+        title: "Hands, not showrooms",
+        text: "The photo shows a stone being shaped. The site labels it as illustrative, which is only fair.",
+      },
+    ],
+    goals: [
+      "Answer what a trade buyer asks first: what you make, how you make it, and whether you take small or large orders.",
+      "Keep it to three pages, so every page has a job.",
+    ],
+    unknown:
+      "Sales or inquiry numbers. This is a portfolio project, and we don’t claim commercial results for it.",
+    next: "SensyTalk",
+    live: { label: "Explore the live site", href: GEMS_GALLERY_LIVE_URL },
+  },
+  {
     slug: "SensyTalk",
-    title: "SensyTalk",
-    category: "B2B SaaS Redesign & CRO Engineering",
-    shortDescription: "Transforming an official Meta WhatsApp Partner's digital presence from a fragmented WordPress page builder into a high-converting, evidence-led B2B SaaS experience.",
-    fullDescription: [
-      "SensyTalk is an official Meta WhatsApp Business Solution Partner (BSP) delivering cloud-based WhatsApp marketing broadcasts, 24/7 AI chatbots, a collaborative multi-agent inbox, and the proprietary SensyConnect Telecalling CRM Android app.",
-      "Despite possessing enterprise-grade messaging infrastructure, SensyTalk's legacy website suffered from deceptive popup lead forms, unpinned navigation, a broken mobile menu, and an absence of direct product proof.",
-      "DigitalyMarket executed an end-to-end transformation: diagnosing conversion leaks through a rigorous CRO audit, establishing a dual-audience messaging architecture, crafting an obsidian and emerald high-contrast design system, and implementing a blazing-fast React 19 Single Page Application.",
-      "The new platform incorporates an interactive business ROI calculator with customizable order values and INR/USD currency toggling, dedicated vertical landing pages for high-intent industries, and a persistent Click-to-WhatsApp widget that lets prospects test automated bot response speeds in real time."
+    metaTitle: "SensyTalk: A Messaging Platform Redesign",
+    metaDescription:
+      "A clearer first step for a busy messaging product. See what we changed in the SensyTalk redesign, and what we can’t measure until launch.",
+    name: "SensyTalk",
+    title: "One clear first step for a busy product",
+    intro:
+      "SensyTalk helps businesses handle customer messages. The product does a lot, so the redesign focuses on what a new visitor should do first.",
+    facts: [
+      { label: "For", text: "SensyTalk, a messaging platform" },
+      { label: "Visitors", text: "Business owners comparing tools" },
+      { label: "Our part", text: "Review, messaging, design system, and build" },
+      { label: "Status", text: "Preview is ready. Launch is pending" },
     ],
-    challenge: "SensyTalk's legacy website operated more like an unpolished promotional flyer than an enterprise B2B platform. High-intent evaluators clicking 'See All Features' were trapped in aggressive lead forms, the header vanished on scroll, mobile subpages were completely unreachable, and the site lacked a live WhatsApp chat trigger to demonstrate product capability.",
-    objectives: [
-      "Pass the 5-Second Test by positioning SensyTalk as a comprehensive B2B messaging operating system rather than a bulk promo tool.",
-      "Eliminate deceptive conversion traps and replace forced lead capture with transparent product tours and interactive specs.",
-      "Engineer a dual-layer evaluation architecture balancing plain-English business ROI with technical Meta Cloud API v18.0 specs.",
-      "Provide empirical product proof with an authentic Click-to-WhatsApp live test widget and real platform screenshots.",
-      "Replace bloated WordPress/Elementor dependencies with a lightweight, high-performance React front-end architecture."
+    image: "sensytalk",
+    imageAlt: "SensyTalk redesign homepage with a dark background and green headline",
+    imageRatio: "16 / 8.7",
+    pins: [
+      { x: 19, y: 30 },
+      { x: 27, y: 95 },
+      { x: 33, y: 5 },
     ],
-    approach: "The project commenced with an evidence-led CRO and technical DOM audit, uncovering empirical structural bottlenecks on the live WordPress site. We then overhauled the value proposition around customer drop-off reduction and 98% open rates before engineering the high-contrast UI and custom React 19 application.",
-    client: "SensyTalk (Meta WhatsApp Business Solution Partner)",
-    year: "2026",
-    services: ["CRO Audit", "B2B Messaging Strategy", "UX/UI Design System", "React 19 Engineering", "SEO & GEO Architecture"],
-    detailedServices: [
-      { id: "cro-audit", title: "Conversion Rate Optimization (CRO)", status: "Completed", shortDescription: "Audited live DOM and user flows, eliminating popup traps and streamlining visitor conversion pathways." },
-      { id: "ux-ui", title: "UX/UI Design System", status: "Completed", shortDescription: "Engineered an obsidian and emerald dark design system with 11.4:1 contrast ratios and modular component cards." },
-      { id: "website-creation", title: "Web Creation & Front-End Engineering", status: "Completed", shortDescription: "Engineered a production-ready Single Page Application with dynamic ROI calculator and deep hash routing." },
-      { id: "seo", title: "Technical SEO Foundations", status: "Completed", shortDescription: "Structured semantic heading hierarchies, canonical URLs, and Core Web Vitals optimization." },
-      { id: "geo", title: "Generative Engine Optimization (GEO)", status: "Completed", shortDescription: "Architected Schema.org JSON-LD and direct question-and-answer vectors for AI answer engines." }
-    ],
-    technologies: ["React 19", "Vite 8", "Tailwind CSS", "Lucide Icons", "TypeScript", "CRO", "SEO", "GEO"],
-    imageUrl: sensytalkHero.url,
-    imageAlt: "SensyTalk website redesign showing WhatsApp marketing messaging and product interface previews",
-    liveUrl: "https://sensytalk-redesign.vercel.app",
-    status: "Preview Deployed (Production Rollout Pending)",
-    nextSteps: "Production DNS cutover from legacy WordPress to Vercel, automated CRM webhook ingestion, and 30-day post-launch conversion tracking.",
-    results: [
+    choices: [
       {
-        metric: "1.72s",
-        label: "Build Speed (Vite 8)"
+        title: "Starts with the customer",
+        text: "The headline is about where their customers already are, not about features.",
       },
       {
-        metric: "11.4:1",
-        label: "WCAG AA Contrast Ratio"
+        title: "Try it or tour it",
+        text: "A visitor can start a trial or look around first. Both choices sit side by side.",
       },
       {
-        metric: "100%",
-        label: "Friction-Free Exploration"
-      }
-    ]
-  }
+        title: "A shorter menu",
+        text: "Products and solutions are grouped, and the menu works properly on a phone.",
+      },
+    ],
+    goals: [
+      "Review the original site for unclear wording and unnecessary steps.",
+      "Set up one consistent set of colors, buttons, and layouts, so new pages match the old ones.",
+    ],
+    unknown:
+      "What it does for sign-ups. The new version hasn’t launched, so there’s nothing to measure yet. Product claims on the site are SensyTalk’s own.",
+    next: "sehatcrunch",
+    live: { label: "Try the preview", href: "https://sensytalk-redesign.vercel.app" },
+  },
+  {
+    slug: "sehatcrunch",
+    metaTitle: "SehatCrunch: A Demo Snack Store",
+    metaDescription:
+      "A demo online store for a made-up snack brand. See how product photos, one main button, and a short path to the cart work together.",
+    name: "SehatCrunch",
+    title: "A snack shelf that works like a store",
+    intro:
+      "We built this demo to show how a small food brand could sell online. The brand is made up, and the store says so at the top of the page.",
+    facts: [
+      { label: "For", text: "A demo of our own" },
+      { label: "Visitors", text: "Shoppers, mostly on their phones" },
+      { label: "Our part", text: "Concept, writing, design, and build" },
+      { label: "Status", text: "Online as a demo. No real orders or payments" },
+    ],
+    image: "sehatcrunch",
+    imageAlt: "SehatCrunch demo store homepage with a pouch of Aloo Bhujia",
+    imageRatio: "16 / 8.7",
+    pins: [
+      { x: 3, y: 72 },
+      { x: 60.5, y: 30 },
+      { x: 26.5, y: 2.8 },
+    ],
+    choices: [
+      {
+        title: "One main button",
+        text: "“Explore” is the strongest thing on the page after the headline.",
+      },
+      {
+        title: "Pack and bowl together",
+        text: "Shoppers see what they’re buying and what it looks like when it’s served.",
+      },
+      {
+        title: "Honest from the top",
+        text: "The first line says it’s a demo, so nobody tries to place a real order.",
+      },
+    ],
+    goals: [
+      "Show how product photos can share one style across a whole catalog.",
+      "Keep the path short: shelf, product, cart.",
+    ],
+    unknown: "Anything about sales. It’s a demo, so there are no customers to count.",
+    next: "digitalymarket",
+    live: { label: "Browse the demo store", href: "https://sehatcrunch-website.vercel.app/" },
+  },
 ];
 
+export const projectBySlug = Object.fromEntries(projects.map((item) => [item.slug, item]));

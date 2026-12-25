@@ -3,35 +3,57 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type FormEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { useServerFn } from "@tanstack/react-start";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { inquiryInputSchema, SERVICE_OPTIONS, type InquiryDraft } from "@/lib/inquiry/config";
+import {
+  inquiryInputSchema,
+  SERVICE_OPTIONS,
+  EMPTY_DRAFT,
+  type InquiryDraft,
+} from "@/lib/inquiry/config";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/inquiry/state";
 import { submitInquiry } from "@/lib/inquiry/submit.functions";
 import { track } from "@/lib/tracking";
-import { Field, TextArea, TextInput } from "./fields";
+import { InquiryForm } from "./InquiryForm";
 
-type OpenInquiry = (sourceService?: string) => void;
-type Errors = Partial<
-  Record<
-    "fullName" | "workEmail" | "companyName" | "selectedService" | "businessAndChallenge",
-    string
-  >
->;
+export type InquiryField =
+  "fullName" | "workEmail" | "companyName" | "selectedService" | "businessAndChallenge";
+type Errors = Partial<Record<InquiryField, string>>;
 
-const InquiryContext = createContext<OpenInquiry | null>(null);
+interface OpenOptions {
+  service?: string | undefined;
+  /** Text to place at the start of the message, ahead of anything the visitor has written. */
+  message?: string | undefined;
+  company?: string | undefined;
+}
+
+interface InquiryContextValue {
+  openInquiry: (options?: OpenOptions) => void;
+  prefillMessage: (message: string) => void;
+  draft: InquiryDraft;
+  errors: Errors;
+  /** False until the page's scripts are running, so nothing can be sent too early. */
+  ready: boolean;
+  submitting: boolean;
+  submitError: string;
+  done: boolean;
+  update: <K extends keyof InquiryDraft>(key: K, value: InquiryDraft[K]) => void;
+  handleSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
+  reset: () => void;
+  registerEmbed: (form: RefObject<HTMLFormElement | null>) => () => void;
+}
+
+const InquiryContext = createContext<InquiryContextValue | null>(null);
 
 function normalizeService(value?: string) {
   if (!value) return "";
+  if ((SERVICE_OPTIONS as readonly string[]).includes(value)) return value;
   const normalized = value.toLowerCase();
   if (normalized.includes("geo") || normalized.includes("generative")) return "GEO";
   if (normalized.includes("paid") || normalized.includes("performance")) return "Paid Marketing";
@@ -47,15 +69,16 @@ function normalizeService(value?: string) {
   return "";
 }
 
-export function useInquiry() {
-  const openInquiry = useContext(InquiryContext);
-  if (!openInquiry) throw new Error("useInquiry must be used within InquiryProvider");
-  return openInquiry;
+export function useInquiryForm() {
+  const value = useContext(InquiryContext);
+  if (!value) throw new Error("useInquiryForm must be used within InquiryProvider");
+  return value;
 }
 
 export function InquiryProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState<InquiryDraft>(() => ({ ...loadDraft() }));
+  const [draft, setDraft] = useState<InquiryDraft>(EMPTY_DRAFT);
+  const [draftLoaded, setDraftLoaded] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -64,24 +87,64 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   const submissionInFlight = useRef(false);
   const pendingSubmission = useRef<{ fingerprint: string; id: string } | null>(null);
   const lastTrigger = useRef<HTMLAnchorElement | null>(null);
+  const embeddedForm = useRef<RefObject<HTMLFormElement | null> | null>(null);
+  const prefilled = useRef("");
   const submit = useServerFn(submitInquiry);
 
-  const openInquiry = useCallback((sourceService?: string) => {
-    let sourcePage = `${window.location.pathname}${window.location.search}`.slice(0, 500);
-    // Sanitize sourcePage: ensure /start is never stored
-    if (!sourcePage || sourcePage === "/start" || sourcePage.startsWith("/start?")) {
-      sourcePage = "/";
-    }
-    const service = normalizeService(sourceService || sourcePage);
-    setDone(false);
-    setSubmitError("");
-    setDraft((current) => ({
-      ...current,
-      sourcePage,
-      sourceService: service,
-      selectedService: current.selectedService || service,
-    }));
-    setOpen(true);
+  // Replaces the text that an earlier button put in, and keeps what the visitor wrote after it.
+  const prefillMessage = useCallback((message: string) => {
+    const previous = prefilled.current;
+    setDraft((current) => {
+      const text = current.businessAndChallenge;
+      const own = previous && text.startsWith(previous) ? text.slice(previous.length) : text;
+      if (message && own.startsWith(message)) return current;
+      return { ...current, businessAndChallenge: `${message}${own}` };
+    });
+    prefilled.current = message;
+  }, []);
+
+  const openInquiry = useCallback(
+    ({ service: sourceService, message, company }: OpenOptions = {}) => {
+      let sourcePage = `${window.location.pathname}${window.location.search}`.slice(0, 500);
+      // Sanitize sourcePage: ensure /start is never stored
+      if (!sourcePage || sourcePage === "/start" || sourcePage.startsWith("/start?")) {
+        sourcePage = "/";
+      }
+      const service = normalizeService(sourceService || sourcePage);
+      setDone(false);
+      setSubmitError("");
+      setDraft((current) => ({
+        ...current,
+        sourcePage,
+        sourceService: service,
+        selectedService:
+          message !== undefined && service ? service : current.selectedService || service,
+        companyName: current.companyName || company || "",
+      }));
+      if (message !== undefined) prefillMessage(message);
+      const form = embeddedForm.current?.current;
+      if (form) {
+        form.scrollIntoView({ block: "start" });
+        form.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+        return;
+      }
+      setOpen(true);
+    },
+    [prefillMessage],
+  );
+
+  const registerEmbed = useCallback((form: RefObject<HTMLFormElement | null>) => {
+    embeddedForm.current = form;
+    setOpen(false);
+    return () => {
+      embeddedForm.current = null;
+    };
+  }, []);
+
+  // The saved draft is read after the first render, so the server's HTML and the browser's agree.
+  useEffect(() => {
+    setDraft((current) => (current === EMPTY_DRAFT ? { ...loadDraft() } : current));
+    setDraftLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -98,9 +161,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
     const interceptInquiryLinks = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>(
-        'a[href="/start"], a[href$="/start"], a[href="#inquire"], a[data-inquiry]',
-      );
+      const link = target.closest<HTMLAnchorElement>("a[data-inquiry]");
       if (
         !link ||
         event.button !== 0 ||
@@ -112,17 +173,19 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
         return;
       event.preventDefault();
       lastTrigger.current = link;
-      openInquiry(link.dataset["inquiryService"]);
+      openInquiry({
+        service: link.dataset["inquiryService"],
+        message: link.dataset["inquiryMessage"],
+        company: link.dataset["inquiryCompany"],
+      });
     };
     document.addEventListener("click", interceptInquiryLinks, true);
     return () => document.removeEventListener("click", interceptInquiryLinks, true);
   }, [openInquiry]);
 
   useEffect(() => {
-    if (!done) saveDraft(draft);
-  }, [draft, done]);
-
-  const contextValue = useMemo(() => openInquiry, [openInquiry]);
+    if (draftLoaded && !done) saveDraft(draft);
+  }, [draft, draftLoaded, done]);
 
   const update = <K extends keyof InquiryDraft>(key: K, value: InquiryDraft[K]) => {
     if (!formStarted.current) {
@@ -146,6 +209,8 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
         }
       }
       setErrors(nextErrors);
+      const first = event.currentTarget.elements.namedItem(Object.keys(nextErrors)[0] ?? "");
+      if (first instanceof HTMLElement) first.focus();
       track("inquiry_error", { form_name: "inquiry", error_type: "validation" });
       return;
     }
@@ -194,6 +259,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
         website: "",
       });
       formStarted.current = false;
+      prefilled.current = "";
       setDone(true);
     } catch {
       // Do not log user answers or credentials in the browser.
@@ -231,188 +297,43 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const value: InquiryContextValue = {
+    openInquiry,
+    prefillMessage,
+    draft,
+    errors,
+    ready: draftLoaded,
+    submitting,
+    submitError,
+    done,
+    update,
+    handleSubmit,
+    reset: closeSuccess,
+    registerEmbed,
+  };
+
   return (
-    <InquiryContext.Provider value={contextValue}>
+    <InquiryContext.Provider value={value}>
       {children}
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="inquiry-dialog top-0 left-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden border-0 p-0 sm:top-1/2 sm:left-1/2 sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border">
-          {done ? (
-            <div className="flex min-h-[28rem] flex-col items-center justify-center px-6 py-14 text-center sm:px-12">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Check className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <DialogTitle className="mt-6 text-3xl leading-tight text-foreground">
-                Thanks — We've Got It.
-              </DialogTitle>
-              <DialogDescription className="mt-4 max-w-lg text-base leading-relaxed">
-                We've received your inquiry and will review the information you've shared. We'll get
-                back to you by email with the appropriate next step.
-              </DialogDescription>
-              <Button
-                type="button"
-                onClick={closeSuccess}
-                className="action-primary mt-8 min-h-12 rounded-full px-7"
-              >
-                Back to DigitalyMarket
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
-              <header className="shrink-0 border-b border-hairline px-5 pt-6 pb-5 sm:px-8 sm:pt-8">
-                <p className="eyebrow pr-10">Start a conversation</p>
-                <DialogTitle className="mt-3 pr-10 text-2xl leading-tight text-foreground sm:text-3xl">
-                  Let's Understand What You Need
-                </DialogTitle>
-                <DialogDescription className="mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
-                  Tell us a little about your business and what you're looking to improve.
-                </DialogDescription>
-              </header>
-
-              <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-7 space-y-6">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Full Name *" htmlFor="inquiry-full-name" error={errors.fullName}>
-                    <TextInput
-                      id="inquiry-full-name"
-                      name="fullName"
-                      autoComplete="name"
-                      maxLength={100}
-                      autoFocus
-                      value={draft.fullName}
-                      invalid={Boolean(errors.fullName)}
-                      onChange={(event) => update("fullName", event.target.value)}
-                    />
-                  </Field>
-                  <Field label="Work Email *" htmlFor="inquiry-work-email" error={errors.workEmail}>
-                    <TextInput
-                      id="inquiry-work-email"
-                      name="workEmail"
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      maxLength={255}
-                      value={draft.workEmail}
-                      invalid={Boolean(errors.workEmail)}
-                      onChange={(event) => update("workEmail", event.target.value)}
-                    />
-                  </Field>
-                </div>
-
-                <Field
-                  label="Company / Business Name *"
-                  htmlFor="inquiry-company"
-                  error={errors.companyName}
-                >
-                  <TextInput
-                    id="inquiry-company"
-                    name="companyName"
-                    autoComplete="organization"
-                    maxLength={200}
-                    value={draft.companyName}
-                    invalid={Boolean(errors.companyName)}
-                    onChange={(event) => update("companyName", event.target.value)}
-                  />
-                </Field>
-
-                <Field
-                  label="What best describes what you need help with? *"
-                  htmlFor="inquiry-service"
-                  error={errors.selectedService}
-                >
-                  <select
-                    id="inquiry-service"
-                    name="selectedService"
-                    required
-                    aria-invalid={Boolean(errors.selectedService) || undefined}
-                    value={draft.selectedService ?? ""}
-                    onChange={(event) => update("selectedService", event.target.value)}
-                    className={cn(
-                      "min-h-12 w-full rounded-xl border border-hairline bg-card px-4 py-3 text-base text-foreground shadow-soft/50 outline-none focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/20",
-                      errors.selectedService && "border-destructive/60",
-                    )}
-                  >
-                    <option value="" disabled>
-                      Select a service
-                    </option>
-                    {SERVICE_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-
-                <Field
-                  label="Tell us about your business and what you'd like help with."
-                  htmlFor="inquiry-context"
-                  error={errors.businessAndChallenge}
-                >
-                  <TextArea
-                    id="inquiry-context"
-                    name="businessAndChallenge"
-                    maxLength={4000}
-                    rows={6}
-                    value={draft.businessAndChallenge}
-                    onChange={(event) => update("businessAndChallenge", event.target.value)}
-                    placeholder="Tell us what your business does, what you're trying to achieve, or where you're facing a challenge. Explain it in your own words."
-                    className="min-h-36"
-                  />
-                </Field>
-
-                <div className="sr-only" aria-hidden="true">
-                  <label htmlFor="inquiry-website">Website</label>
-                  <input
-                    id="inquiry-website"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={draft.website}
-                    onChange={(event) => update("website", event.target.value)}
-                  />
-                </div>
-
-                <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
-                  By sending this inquiry, you agree that DigitalyMarket may contact you about it.
-                  See our{" "}
-                  <a
-                    href="/privacy"
-                    className="font-semibold text-primary underline-offset-4 hover:underline"
-                  >
-                    Privacy Policy
-                  </a>
-                  .
-                </p>
-
-                {submitError ? (
-                  <p
-                    role="alert"
-                    className="mt-4 rounded-lg border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive"
-                  >
-                    {submitError}
-                  </p>
-                ) : null}
+      <Dialog.Root open={open} onOpenChange={handleOpenChange}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="inq-back" />
+          <Dialog.Content className="inq-d" aria-describedby={undefined}>
+            <div className="inq-card">
+              <div className="phead">
+                <span>Start a conversation</span>
+                <Dialog.Close className="inq-x" aria-label="Close the form">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22">
+                    <path d="M3 3L19 19M19 3L3 19" stroke="currentColor" strokeWidth="2.6" />
+                  </svg>
+                </Dialog.Close>
               </div>
-
-              <footer className="shrink-0 border-t border-hairline bg-background px-5 py-4 sm:px-8">
-                <Button
-                  type="submit"
-                  disabled={submitting}
-                  className="action-primary min-h-12 w-full rounded-full px-7 text-sm font-semibold"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending
-                    </>
-                  ) : (
-                    <>
-                      Send Inquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </>
-                  )}
-                </Button>
-              </footer>
-            </form>
-          )}
-        </DialogContent>
-      </Dialog>
+              <Dialog.Title className="sr">Inquiry form</Dialog.Title>
+              <InquiryForm />
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </InquiryContext.Provider>
   );
 }

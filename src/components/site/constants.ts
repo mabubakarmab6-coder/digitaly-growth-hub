@@ -1,21 +1,77 @@
-/** DigitalyMarket public navigation and inquiry-first contact architecture. */
-export const INQUIRY_PATH="/start";
-export const CONTACT_EMAIL="mohammad@digitalymarket.com";
-export const INSTAGRAM_URL="https://www.instagram.com/digital.y.market/";
-export const LINKEDIN_URL="https://www.linkedin.com/company/digitalymarket/";
-export const NAV_LINKS=[
- {label:"Home",href:"/",children:[{label:"Homepage",href:"/"},{label:"Business Problems",href:"/#problems"},{label:"Our Approach",href:"/#approach"}]},
- {label:"Services",href:"/services",children:[
-  {label:"All Services",href:"/services",description:"Find the right starting point"},
-  {label:"Website Development",href:"/services/web-creation"},
-  {label:"E-commerce & Marketplace Growth",href:"/services/ecommerce-marketplace-growth"},
-  {label:"Performance Marketing",href:"/services/paid-marketing"},
-  {label:"Search Engine Optimization (SEO)",href:"/services/seo"},
-  {label:"Generative Engine Optimization (GEO)",href:"/services/GEO"},
-  {label:"Analytics & Conversion Optimization",href:"/services/analytics-cro"}
- ]},
- {label:"Industries",href:"/industries",children:[{label:"All Industries",href:"/industries"},{label:"E-commerce",href:"/industries/ecommerce"},{label:"Manufacturers & B2B",href:"/industries/manufacturing-b2b"},{label:"Local Businesses",href:"/industries/local-business"},{label:"Professional Services",href:"/industries/professional-services"}]},
- {label:"Work",href:"/work",children:[{label:"Selected Work",href:"/work"},{label:"Gems Gallery",href:"/work/gemstone-gallery"},{label:"SensyTalk",href:"/work/SensyTalk"}]},
- {label:"About",href:"/about",children:[{label:"About the Agency",href:"/about"},{label:"Meet the Founder",href:"/founder"},{label:"Our Methodology",href:"/#approach"}]},
- {label:"Contact",href:"/start",children:[{label:"Start a Growth Conversation",href:"/start"},{label:"How We Work",href:"/#approach"},{label:"Frequently Asked Questions",href:"/#faq"}]}
-] as const;
+export const SITE_URL = "https://digitalymarket.com";
+export const CONTACT_EMAIL = "mohammad@digitalymarket.com";
+export const CONTACT_PATH = "/contact";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/digitalymarket/";
+export const MAP_URL = "https://maps.app.goo.gl/2L7PwnkLXAcJ3Zsq5";
+
+interface MenuLink {
+  label: string;
+  href: string;
+  /** Opens the inquiry form instead of following the link. */
+  inquiry?: boolean;
+}
+
+export interface MenuItem {
+  label: string;
+  href: string;
+  children: MenuLink[];
+}
+
+export const navigation: MenuItem[] = [
+  { label: "Home", href: "/", children: [] },
+  {
+    label: "Services",
+    href: "/services",
+    children: [
+      { label: "All services", href: "/services" },
+      { label: "Website & E-commerce Development", href: "/services/web-creation" },
+      { label: "E-commerce & Marketplace Growth", href: "/services/ecommerce-marketplace-growth" },
+      { label: "Performance Marketing", href: "/services/paid-marketing" },
+      { label: "Search Engine Optimization (SEO)", href: "/services/seo" },
+      { label: "Generative Engine Optimization (GEO)", href: "/services/GEO" },
+      { label: "Analytics, Tracking & CRO", href: "/services/analytics-cro" },
+    ],
+  },
+  {
+    label: "Industries",
+    href: "/industries",
+    children: [
+      { label: "All industries", href: "/industries" },
+      { label: "E-commerce businesses", href: "/industries/ecommerce" },
+      { label: "Manufacturers", href: "/industries/manufacturing-b2b" },
+      { label: "Local businesses", href: "/industries/local-business" },
+      { label: "Professional services", href: "/industries/professional-services" },
+    ],
+  },
+  {
+    label: "Work",
+    href: "/work",
+    children: [
+      { label: "Selected work", href: "/work" },
+      { label: "DigitalyMarket", href: "/work/digitalymarket" },
+      { label: "M. Abubakar", href: "/work/m-abubakar" },
+      { label: "Gems Gallery", href: "/work/gemstone-gallery" },
+      { label: "SensyTalk", href: "/work/SensyTalk" },
+      { label: "SehatCrunch", href: "/work/sehatcrunch" },
+    ],
+  },
+  { label: "Insights", href: "/insights", children: [] },
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      { label: "About DigitalyMarket", href: "/about" },
+      { label: "Meet the founder", href: "/founder" },
+      { label: "Our methodology", href: "/#copies" },
+    ],
+  },
+  {
+    label: "Contact",
+    href: CONTACT_PATH,
+    children: [
+      { label: "Start a growth conversation", href: CONTACT_PATH, inquiry: true },
+      { label: "Our approach", href: "/#copies" },
+      { label: "Frequently asked questions", href: "/#faq" },
+    ],
+  },
+];

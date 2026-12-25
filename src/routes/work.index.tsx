@@ -1,33 +1,31 @@
-import { DymWorkPage } from "@/components/dym-next/DymPages";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { SiteNav } from "@/components/site/SiteNav";
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { GlobalFloatingCta } from "@/components/site/GlobalFloatingCta";
-import { Reveal } from "@/components/site/Reveal";
-import { workProjects } from "@/data/work";
-
-const title = "Our Work & Digital Portfolio | DigitalyMarket";
-const description =
-  "Explore our latest work where we turn complex challenges into scalable digital solutions for modern businesses.";
-const url = "https://digitalymarket.com/work";
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteShell } from "@/components/site/SiteShell";
+import { projects } from "@/data/work";
+import { absolute, itemList, pageHead } from "@/lib/seo";
+import { WorkPage } from "@/pages/WorkPage";
 
 export const Route = createFileRoute("/work/")({
-  component: WorkIndex,
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
-    links: [{ rel: "canonical", href: url }],
-  }),
+  head: () =>
+    pageHead({
+      path: "/work",
+      title: "Our Work: Five Websites and the Reasons Behind Them",
+      description:
+        "See five websites DigitalyMarket has built, what each one’s visitors ask first, and which projects are live, in preview, or demos.",
+      preview: "work",
+      crumb: "Work",
+      pageType: "CollectionPage",
+      mainEntity: { "@id": `${absolute("/work")}#list` },
+      nodes: [
+        itemList(
+          absolute("/work"),
+          "Websites built by DigitalyMarket",
+          projects.map((item) => ({ name: item.name, path: `/work/${item.slug}` })),
+        ),
+      ],
+    }),
+  component: () => (
+    <SiteShell>
+      <WorkPage />
+    </SiteShell>
+  ),
 });
-
-function WorkIndex(){return <DymWorkPage/>;}

@@ -1,51 +1,47 @@
-import { MapPin, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { MAP_URL } from "./constants";
+import { ExternalButton } from "./parts";
 
-const locationUrl = "https://maps.app.goo.gl/2L7PwnkLXAcJ3Zsq5";
-// Coordinates from the place pin in the user-supplied Google Maps link.
+// Coordinates from the place pin in MAP_URL.
 const locationCoordinates = "26.9532127,75.864946";
 
+/** The footer's address and a small Google map. */
 export function FooterLocation() {
   const [ready, setReady] = useState(false);
   const key = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"];
   useEffect(() => {
     // Never expose credential-bearing preview hostnames to external map requests.
-    setReady(!window.location.hostname.endsWith(".lovableproject.com") && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1");
+    const host = window.location.hostname;
+    setReady(!host.endsWith(".lovableproject.com") && host !== "localhost" && host !== "127.0.0.1");
   }, []);
   const embedUrl = key
     ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&q=${encodeURIComponent(locationCoordinates)}&zoom=16`
     : null;
   return (
-    <section aria-labelledby="footer-location-title" className="mt-8 border-t border-hairline pt-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h3 id="footer-location-title" className="flex items-center gap-2 text-base font-semibold text-foreground">
-          <MapPin className="h-4 w-4 text-primary" aria-hidden="true" /> Our Location
-        </h3>
-        <Button asChild variant="outline" size="sm">
-          <a href={locationUrl} target="_blank" rel="noopener noreferrer">
-            Open in Google Maps <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </Button>
+    <div className="foot">
+      <div>
+        <h2 className="h2">Based in Jaipur, working worldwide</h2>
+        <p>
+          We work with businesses anywhere. If you’d like to visit us in Jaipur, India, please write
+          first.
+        </p>
+        <ExternalButton href={MAP_URL} yellow>
+          Find us on the map
+        </ExternalButton>
       </div>
-      {ready && embedUrl ? (
-        <iframe
-          title="DigitalyMarket location on Google Maps"
-          src={embedUrl}
-          className="block h-64 w-full rounded-md border border-hairline sm:h-72"
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
-      ) : (
-        <div className="flex h-64 items-center justify-center rounded-md border border-hairline bg-surface sm:h-72">
-          <Button asChild variant="outline">
-            <a href={locationUrl} target="_blank" rel="noopener noreferrer">
-              <MapPin className="h-4 w-4" aria-hidden="true" /> DigitalyMarket on Google Maps
-            </a>
-          </Button>
-        </div>
-      )}
-    </section>
+      <div className="map vis">
+        {ready && embedUrl ? (
+          <iframe
+            title="DigitalyMarket location on Google Maps"
+            src={embedUrl}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <span>Jaipur, Rajasthan, India</span>
+        )}
+      </div>
+    </div>
   );
 }

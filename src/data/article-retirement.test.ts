@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { blogPosts } from "./blog";
+import { articles } from "./articles";
 import { FOUNDER_PAGE_MODIFIED } from "./founder";
 
 // Integration checks against the running preview; never target production.
@@ -18,7 +18,7 @@ const restoredSlugs = [
 ];
 
 test("all nine restored articles return HTTP 200", async () => {
-  for (const path of restoredSlugs.map(slug => `/insights/${slug}`)) {
+  for (const path of restoredSlugs.map((slug) => `/insights/${slug}`)) {
     const response = await fetch(`${origin}${path}`, { redirect: "manual" });
     assert.equal(response.status, 200, path);
   }
@@ -41,21 +41,47 @@ test("the public sitemap includes the Insights overview and all nine restored ar
   assert.ok(xml.includes("https://digitalymarket.com/services/web-creation</loc>"));
 });
 
+test("the retired inquiry address goes to the Contact page", async () => {
+  const response = await fetch(`${origin}/start`, { redirect: "manual" });
+  assert.equal(response.status, 301);
+  assert.equal(new URL(response.headers.get("location") ?? "", origin).pathname, "/contact");
+});
+
+test("other spellings of a page's address go to its one canonical address", async () => {
+  for (const [from, to] of [
+    ["/services/geo", "/services/GEO"],
+    ["/work/sensytalk", "/work/SensyTalk"],
+  ] as const) {
+    const response = await fetch(`${origin}${from}`, { redirect: "manual" });
+    assert.equal(response.status, 301, from);
+    assert.equal(new URL(response.headers.get("location") ?? "", origin).pathname, to);
+  }
+});
+
 test("unknown articles still return HTTP 404", async () => {
-  const response = await fetch(`${origin}/insights/not-a-real-article`, { redirect: "manual" });
-  assert.equal(response.status, 404);
+  for (const path of [
+    "/insights/not-a-real-article",
+    "/services/nope",
+    "/work/nope",
+    "/industries/nope",
+    "/nope",
+  ]) {
+    const response = await fetch(`${origin}${path}`, { redirect: "manual" });
+    assert.equal(response.status, 404, path);
+    assert.match(await response.text(), /noindex/, path);
+  }
 });
 
 test("sitemap uses page-specific article and founder dates and omits fallback dates elsewhere", async () => {
   const response = await fetch(`${origin}/sitemap.xml`);
   assert.equal(response.status, 200);
   const xml = await response.text();
-  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1] ?? "");
-  assert.equal(entries.length, 29);
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1] ?? "");
+  assert.equal(entries.length, 33);
   for (const entry of entries) {
-    const article = blogPosts.find(post => entry.includes(`/insights/${post.slug}</loc>`));
+    const article = articles.find((item) => entry.includes(`/insights/${item.slug}</loc>`));
     if (article) {
-      assert.ok(entry.includes(`<lastmod>${article.modifiedDate ?? article.publishDate}</lastmod>`), article.slug);
+      assert.ok(entry.includes(`<lastmod>${article.modified}</lastmod>`), article.slug);
     } else if (entry.includes("https://digitalymarket.com/founder</loc>")) {
       assert.ok(entry.includes(`<lastmod>${FOUNDER_PAGE_MODIFIED}</lastmod>`), entry);
     } else {
@@ -66,7 +92,7 @@ test("sitemap uses page-specific article and founder dates and omits fallback da
 
 test("sitemap keeps the approved origin, unique reachable URLs, and canonical GEO casing", async () => {
   const xml = await (await fetch(`${origin}/sitemap.xml`)).text();
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1] ?? "");
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1] ?? "");
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes("https://digitalymarket.com/services/GEO"));
   assert.equal(urls.includes("https://digitalymarket.com/services/geo"), false);

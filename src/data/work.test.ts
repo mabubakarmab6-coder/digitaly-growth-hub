@@ -1,17 +1,17 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { FEATURED_WORK_SLUG, GEMS_GALLERY_LIVE_URL, workProjects } from "./work";
+import { GEMS_GALLERY_LIVE_URL, projectBySlug, projects } from "./work";
 
-test("Gems Gallery uses the approved Vercel hosting address", () => {
+test("Gems Gallery uses the approved Vercel hosting address and its existing path", () => {
   assert.equal(GEMS_GALLERY_LIVE_URL, "https://lapidary-lab-suite.vercel.app/");
-  assert.equal(workProjects.find((project) => project.id === "gemstone-gallery")?.liveUrl, "https://lapidary-lab-suite.vercel.app/");
+  assert.equal(projectBySlug["gemstone-gallery"]?.live?.href, GEMS_GALLERY_LIVE_URL);
 });
 
-test("Gems Gallery retains its existing case-study path", () => {
-  assert.equal(workProjects.find((project) => project.id === "gemstone-gallery")?.slug, "gemstone-gallery");
-});
-
-test("Homepage Work section features SensyTalk", () => {
-  assert.equal(FEATURED_WORK_SLUG, "SensyTalk");
-  assert.equal(workProjects.find((project) => project.slug === FEATURED_WORK_SLUG)?.title, "SensyTalk");
+test("the five projects keep their approved order, and each leads to another", () => {
+  assert.deepEqual(
+    projects.map((item) => item.name),
+    ["DigitalyMarket", "M. Abubakar", "Gems Gallery", "SensyTalk", "SehatCrunch"],
+  );
+  for (const item of projects)
+    assert.ok(projectBySlug[item.next] && item.next !== item.slug, item.slug);
 });
