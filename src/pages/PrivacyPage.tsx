@@ -19,7 +19,7 @@ export function PrivacyPage() {
         <div>
           <h1 className="ph1">Privacy Policy</h1>
           <p className="tag">
-            Last updated <time dateTime="2026-12-25">December 25, 2026</time>
+            Last updated <time dateTime="2026-12-26">December 26, 2026</time>
           </p>
           <p className="p" style={{ margin: "18px 0 16px" }}>
             {policySections.length} sections. In a hurry?{" "}

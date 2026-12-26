@@ -1,9 +1,13 @@
-# Tracking contract v1.0.0
+# Tracking contract v1.1.0
 
 `public/tracking.js` handles consent, GTM loading and events for digitalymarket.com (DyM) and
 mabubakar.digitalymarket.com (MA). Both sites must serve the same file; only `data-property` differs.
 
-- GTM (`GTM-KKPZ3XL5`) is requested only after the visitor allows analytics or marketing.
+- GTM (`GTM-KKPZ3XL5`) is requested only after the visitor allows analytics.
+- The Meta Pixel (`1791505495459296`) is loaded by `tracking.js` itself, not by GTM, only after the visitor allows
+  marketing and only on the live DyM site. Do not add a second Meta tag in GTM: leads would be counted twice.
+- The pixel sends `PageView`, `Lead` (from `generate_lead`, with `event_id` as the event ID) and `Contact` (from
+  `contact_click`). Automatic event collection is off.
 - The choice lives in the `dym_consent` cookie on `.digitalymarket.com` for 180 days.
 - Without consent, events are dropped, not queued.
 - `[data-cookie-settings]` on any element reopens the choices.

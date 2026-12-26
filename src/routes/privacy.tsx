@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy")({
         "How DigitalyMarket collects, uses, stores, and protects personal data, how cookies work on our websites, and how to ask us to correct or delete it.",
       preview: "home",
       crumb: "Privacy Policy",
-      modified: "2026-12-25",
+      modified: "2026-12-26",
     }),
   component: () => (
     <SiteShell>

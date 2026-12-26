@@ -1,6 +1,8 @@
-/*! DigitalyMarket + M. Abubakar measurement layer, contract v1.0.0
+/*! DigitalyMarket + M. Abubakar measurement layer, contract v1.1.0
  * One file, served by both sites. Set data-property="DyM" or "MA" on the script tag.
- * - Nothing is requested from Google until the visitor allows it (GTM is not loaded before that).
+ * - Nothing is requested from Google or Meta until the visitor allows it.
+ * - Google Tag Manager needs analytics consent. The Meta Pixel needs marketing consent,
+ *   and runs only on the live DyM site.
  * - The choice is stored once on .digitalymarket.com, so it carries across both sites.
  * - Never push names, emails, phone numbers, form answers or mailto addresses.
  */
@@ -10,7 +12,8 @@
   var tag = d.currentScript;
   var PROPERTY = (tag && tag.getAttribute("data-property")) || "DyM";
   var GTM_ID = "GTM-KKPZ3XL5";
-  var VERSION = "1.0.0";
+  var PIXEL_ID = "1791505495459296";
+  var VERSION = "1.1.0";
   var COOKIE = "dym_consent";
   var MAX_AGE = 60 * 60 * 24 * 180;
   var ROOT = "digitalymarket.com";
@@ -56,9 +59,36 @@
     s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
     d.head.appendChild(s);
   }
+  /* Meta Pixel. Kept here, not in GTM, so the tag and the wording of the cookie box always ship together. */
+  var pixelOn = false;
+  var PIXEL_EVENTS = { generate_lead: "Lead", contact_click: "Contact" };
+  function loadPixel() {
+    if (pixelOn || PROPERTY !== "DyM" || location.hostname.replace(/^www\./, "") !== ROOT) return;
+    pixelOn = true;
+    if (!w.fbq) {
+      var q = w.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+      if (!w._fbq) w._fbq = q;
+      q.push = q; q.loaded = true; q.version = "2.0"; q.queue = [];
+      var s = d.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      d.head.appendChild(s);
+    }
+    w.fbq("set", "autoConfig", false, PIXEL_ID); // no automatic collection of button clicks or page data
+    w.fbq("init", PIXEL_ID);
+    w.fbq("track", "PageView"); // later page changes are counted by the pixel itself
+  }
+  function trackPixel(name, o) {
+    if (!pixelOn || !PIXEL_EVENTS[name]) return;
+    var p = {};
+    if (o.service_name) p.content_name = o.service_name;
+    if (o.lead_type) p.content_category = o.lead_type;
+    w.fbq("track", PIXEL_EVENTS[name], p, o.event_id ? { eventID: o.event_id } : undefined);
+  }
   function apply(c) {
     gtag("consent", "update", signals(c));
-    if (c.analytics || c.marketing) loadGtm();
+    if (c.analytics) loadGtm(); // GTM holds Google Analytics tags only
+    if (c.marketing) loadPixel();
   }
   function choose(c) {
     var before = consent;
@@ -107,6 +137,7 @@
       sent[name + o.event_id] = 1;
     }
     w.dataLayer.push(o);
+    trackPixel(name, o);
     return true;
   }
 
@@ -171,19 +202,19 @@
       "#dym-consent label{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:inherit;font:inherit}#dym-consent input{margin-top:4px;width:16px;height:16px}" +
       "#dym-consent .b{display:flex;flex-wrap:wrap;gap:8px}#dym-consent button{flex:1 1 120px;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid #14213D;background:#fff;color:#14213D;font:600 14px/1 system-ui,sans-serif;cursor:pointer}" +
       "#dym-consent button.p{background:#14213D;color:#fff}#dym-consent :focus-visible{outline:3px solid #3355FF;outline-offset:2px}</style>" +
-      "<p>We'd like to use analytics cookies to see which pages are useful. They stay off unless you allow them. Your choice covers digitalymarket.com and mabubakar.digitalymarket.com. <a href=\"https://digitalymarket.com/privacy\">Privacy policy</a></p>" +
+      "<p>We'd like to use cookies to see which pages are useful (Google Analytics) and whether our ads work (Meta). They stay off unless you allow them. Your choice covers digitalymarket.com and mabubakar.digitalymarket.com. <a href=\"https://digitalymarket.com/privacy\">Privacy policy</a></p>" +
       (manage
         ? "<label><input type=\"checkbox\" data-k=\"analytics\"" + (c.analytics ? " checked" : "") + "><span><b>Analytics.</b> Page views and clicks, through Google Analytics.</span></label>" +
-          "<label><input type=\"checkbox\" data-k=\"marketing\"" + (c.marketing ? " checked" : "") + "><span><b>Marketing.</b> Measuring and personalizing ads. No ad tags are active today.</span></label>" +
+          "<label><input type=\"checkbox\" data-k=\"marketing\"" + (c.marketing ? " checked" : "") + "><span><b>Marketing.</b> Measuring our Facebook and Instagram ads and choosing who sees them, through the Meta Pixel on digitalymarket.com.</span></label>" +
           "<div class=\"b\"><button type=\"button\" data-c=\"none\">Reject all</button><button type=\"button\" data-c=\"save\">Save choices</button></div>"
-        : "<div class=\"b\"><button type=\"button\" data-c=\"none\">Reject</button><button type=\"button\" data-c=\"analytics\">Accept analytics</button><button type=\"button\" data-c=\"manage\">Choose</button></div>");
+        : "<div class=\"b\"><button type=\"button\" data-c=\"none\">Reject all</button><button type=\"button\" data-c=\"all\">Accept all</button><button type=\"button\" data-c=\"manage\">Choose</button></div>");
     box.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("button") : null;
       if (!b) return;
       var k = b.getAttribute("data-c");
       if (k === "manage") return openBanner(true);
       if (k === "none") return choose({ analytics: false, marketing: false });
-      if (k === "analytics") return choose({ analytics: true, marketing: false });
+      if (k === "all") return choose({ analytics: true, marketing: true });
       choose({ analytics: box.querySelector("[data-k=analytics]").checked, marketing: box.querySelector("[data-k=marketing]").checked });
     });
     d.body.appendChild(box);
