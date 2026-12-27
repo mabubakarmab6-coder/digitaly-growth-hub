@@ -1,0 +1,487 @@
+/*
+ * The Jaipur page only. The site's ink blue and yellow stay;
+ * the pale blue backgrounds become the pink of the old city's walls.
+ */
+.jp {
+  --wall: #dd8b72;
+  --wall-dark: #b3543d;
+  --lime: #fff4ec;
+  --mist: #fcece4;
+  --pale: #f7d5c7;
+  --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M0 130V58H4A10.3 10.3 0 0 1 8 40A9.6 9.6 0 0 1 18 26A9.2 9.2 0 0 1 31 16A7.3 7.3 0 0 1 42 9A6.0 6.0 0 0 1 50 2A6.0 6.0 0 0 1 58 9A7.3 7.3 0 0 1 69 16A9.2 9.2 0 0 1 82 26A9.6 9.6 0 0 1 92 40A10.3 10.3 0 0 1 96 58H100V130Z'/%3E%3C/svg%3E");
+}
+.jp-arch {
+  -webkit-mask: var(--arch) center / 100% 100% no-repeat;
+  mask: var(--arch) center / 100% 100% no-repeat;
+}
+
+/* ---------- the bazaar in the hero ---------- */
+.jp-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(var(--ink) 55%, #3a3f9c);
+  color: #fff;
+}
+.jp-hero .ph1 {
+  color: #fff;
+}
+.jp-hero .w {
+  position: relative;
+}
+.jp-hero .two {
+  align-items: end;
+}
+.jp-hero .two > :first-child {
+  align-self: center;
+  padding-bottom: clamp(24px, 4vw, 64px);
+}
+.jp-hero .top {
+  padding-bottom: 0;
+}
+.jp-scene {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  justify-self: end;
+}
+.jp-upper {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+}
+.jp-wall {
+  fill: var(--wall);
+}
+.jp-dome,
+.jp-bay {
+  fill: var(--wall-dark);
+  stroke: var(--lime);
+  stroke-width: 2;
+}
+.jp-bay {
+  fill: #c96f57;
+}
+.jp-line {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 3;
+}
+.jp-window {
+  fill: var(--note);
+  stroke: var(--lime);
+  stroke-width: 2;
+}
+.jp-jaali {
+  fill: none;
+  stroke: var(--wall-dark);
+  stroke-width: 1.6;
+}
+.jp-motif {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2;
+}
+.jp-ground {
+  background: var(--wall);
+  padding: 0 3%;
+}
+.jp-shops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+.jp-sign {
+  margin: 0 0 8px;
+  padding: 7px 4px 4px;
+  background: #fffdf8;
+  border: 2px solid var(--deep);
+  color: var(--deep);
+  font-size: clamp(14px, 1.45vw, 21px);
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.jp-sign span {
+  display: inline-block;
+}
+.jp-door {
+  position: relative;
+  aspect-ratio: 100 / 130;
+  background: var(--lime);
+}
+.jp-inside {
+  position: absolute;
+  inset: 5px 5px 0;
+  overflow: hidden;
+  background: var(--deep);
+}
+.jp-inside img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jp-shutter {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#8f98c9 0 7px, #6f79b3 7px 9px, #a9b1da 9px 11px);
+  border-bottom: 8px solid var(--deep);
+  transform: translateY(-91%);
+}
+.jp-steps {
+  height: 26px;
+  margin: 0 -4%;
+  border-top: 7px solid var(--lime);
+  background: var(--wall-dark);
+}
+.jp-caption {
+  margin: 0;
+  padding: 12px 0;
+  background: var(--deep);
+  font-family: var(--hand);
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ---------- kites ---------- */
+.jp-kite {
+  position: absolute;
+  z-index: 0;
+  width: 74px;
+  height: auto;
+  pointer-events: none;
+}
+.jp-kite-one {
+  top: 10px;
+  left: 47%;
+}
+.jp-kite-two {
+  top: 24px;
+  right: 6%;
+  width: 54px;
+}
+.jp-kite-three {
+  top: -6px;
+  right: 24%;
+  width: 42px;
+}
+.jp-string {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1.4;
+}
+.jp-paper {
+  fill: var(--wall);
+}
+.jp-paper-top {
+  fill: var(--note);
+}
+.jp-kite-two .jp-paper {
+  fill: #fff;
+}
+.jp-kite-two .jp-paper-top {
+  fill: var(--wall);
+}
+.jp-kite-three .jp-paper {
+  fill: var(--note);
+}
+.jp-kite-three .jp-paper-top {
+  fill: #fff;
+}
+.jp-bow {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2;
+}
+
+/* ---------- block print ---------- */
+.jp-border {
+  display: block;
+  stroke: var(--ink);
+  background: #fff;
+}
+.jp-buti {
+  fill: var(--ink);
+  stroke: none;
+}
+.jp-buti .jp-hole {
+  fill: #fff;
+}
+
+/* ---------- photos in arches ---------- */
+.jp-frame {
+  padding: 8px 8px 0;
+  background: var(--wall-dark);
+  max-width: 520px;
+  margin: 0 auto;
+}
+.jp-frame .photo {
+  border-radius: 0;
+}
+.jp-more {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px 28px;
+}
+
+/* ---------- the bahi, a shopkeeper's red account book ---------- */
+.jp-bahi {
+  padding: clamp(12px, 1.6vw, 22px);
+  background: #a3402f;
+  border-radius: 6px;
+  outline: 2px dashed rgba(255, 244, 236, 0.75);
+  outline-offset: -8px;
+}
+.jp-bahi > div {
+  padding: clamp(18px, 2.4vw, 34px);
+  background: #fffaf0;
+}
+.jp-bahi-title {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #a3402f;
+  font-family: var(--hand);
+  font-size: 25px;
+  line-height: 1.3;
+  color: #8a3223;
+}
+
+/* ---------- nine blocks of the city ---------- */
+.jp-city {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 14px;
+  margin: 0;
+  list-style: none;
+  background: var(--wall);
+  border: 6px double var(--lime);
+  outline: 6px solid var(--wall);
+}
+.jp-city a {
+  display: block;
+  height: 100%;
+  padding: clamp(16px, 1.8vw, 26px);
+  background: #fff;
+  color: var(--deep);
+  text-decoration: none;
+}
+.jp-city a:hover,
+.jp-city a:focus-visible {
+  background: var(--note);
+}
+.jp-city .jp-trade {
+  margin: 6px 0 10px;
+  color: #8a3223;
+  font-weight: 600;
+}
+.jp-city .p:last-child {
+  margin: 0;
+}
+
+/* ---------- WhatsApp first, then phone, then email ---------- */
+.jp-line-btn {
+  --b: var(--ink);
+  --h: var(--note);
+  border: 2px solid currentColor;
+  color: var(--deep);
+}
+.jp-hero .jp-line-btn {
+  color: #fff;
+}
+.jp-hero .jp-line-btn:hover,
+.jp-hero .jp-line-btn:focus-visible {
+  color: var(--deep);
+}
+.jp-end .jp-line-btn {
+  --b: var(--note);
+  --h: #fff;
+}
+.jp-contact {
+  display: grid;
+  gap: 14px;
+}
+.jp-contact .p {
+  margin: 4px 0 0;
+}
+.jp-wa {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(16, 26, 87, 0.35);
+}
+.jp-wa:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+/* room for the button under the last line of the footer */
+.jp > footer {
+  padding-bottom: 72px;
+}
+
+/* ---------- closing section and footer ---------- */
+.jp-end {
+  position: relative;
+  overflow: hidden;
+  background: var(--note);
+}
+.jp-end .w {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 28px;
+}
+.jp-skyline {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 15vw, 250px);
+  margin-bottom: -1px;
+  fill: var(--deep);
+}
+.jp-hill {
+  fill: #ecb84f;
+  opacity: 0.55;
+}
+.jp-hill-wall {
+  fill: none;
+  stroke: #b98322;
+  stroke-width: 5;
+}
+.jp-lamp,
+.jp-gate {
+  fill: var(--note);
+}
+.jp-meet {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px clamp(20px, 2.6vw, 44px);
+}
+.jp-meet .h2 {
+  font-size: clamp(30px, 2.8vw, 40px);
+}
+.jp-meet p {
+  margin: 0;
+}
+footer .jp-credits {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+}
+footer .jp-credits summary {
+  display: list-item;
+  padding: 6px 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: inherit;
+  cursor: pointer;
+}
+footer .jp-credits a {
+  color: inherit;
+}
+
+@media (max-width: 1100px) {
+  .jp-more {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .jp-meet {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .jp-hero .two {
+    gap: 18px;
+  }
+  .jp-hero .two > :first-child {
+    padding-bottom: 0;
+  }
+  .jp-scene {
+    max-width: none;
+    justify-self: stretch;
+  }
+  .jp-sign {
+    font-size: clamp(13px, 3.7vw, 24px);
+  }
+  .jp-kite-one,
+  .jp-kite-three {
+    display: none;
+  }
+  .jp-kite-two {
+    top: 0;
+    right: 4%;
+    width: 44px;
+  }
+  .jp-city {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+}
+@media (max-width: 520px) {
+  .jp-more {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The shutters go up one by one, the signs get painted, then the windows light up. */
+@media (prefers-reduced-motion: no-preference) {
+  .jp-shutter {
+    animation: jp-open 1.5s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+    animation-delay: calc(0.5s + var(--n) * 0.45s);
+  }
+  @keyframes jp-open {
+    from {
+      transform: none;
+    }
+  }
+  .jp-sign span {
+    animation: jp-paint 1s steps(14) backwards;
+    animation-delay: calc(0.2s + var(--n) * 0.45s);
+  }
+  @keyframes jp-paint {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .jp-window {
+    animation: jp-light 0.8s ease-out backwards;
+  }
+  @keyframes jp-light {
+    from {
+      fill: #7c3424;
+    }
+  }
+  .jp-kite {
+    animation: jp-fly 7s ease-in-out infinite alternate;
+    transform-origin: 65% 100%;
+  }
+  .jp-kite-two {
+    animation-duration: 9s;
+    animation-delay: -4s;
+  }
+  .jp-kite-three {
+    animation-duration: 11s;
+    animation-delay: -7s;
+  }
+  @keyframes jp-fly {
+    from {
+      transform: rotate(-9deg) translateY(6px);
+    }
+    to {
+      transform: rotate(10deg) translateY(-8px);
+    }
+  }
+}

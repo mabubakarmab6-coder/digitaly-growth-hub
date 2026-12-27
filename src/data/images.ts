@@ -36,6 +36,26 @@ export const siteImages = {
   "who-made": { file: "factory-machinery", width: 618, height: 800 },
   "who-online": { file: "packing-online-order", width: 400, height: 400 },
   "who-pro": { file: "professional-working-laptop", width: 500, height: 400 },
+  // The Jaipur page. Sources and licences: photoCredits in src/data/jaipur.ts.
+  "jp-jewellery": { file: "jaipur-jewellery-shop", width: 480, height: 624 },
+  "jp-block-print": { file: "jaipur-hand-block-printing", width: 550, height: 590 },
+  "jp-mojari": { file: "jaipur-mojari-stall-jal-mahal", width: 480, height: 540 },
+  "jp-bazaar": {
+    file: "jaipur-old-city-shops-from-hawa-mahal",
+    width: 960,
+    height: 1129,
+    small: true,
+  },
+  "jp-pottery": { file: "jaipur-blue-pottery-vase", width: 900, height: 1064, small: true },
+  "jp-tripolia": { file: "jaipur-tripolia-bazaar-shops", width: 800, height: 800, small: true },
+  "jp-street": { file: "jaipur-shops-near-hawa-mahal", width: 750, height: 750, small: true },
+  "jp-stall": {
+    file: "jaipur-market-stall-camel-hangings",
+    width: 900,
+    height: 900,
+    small: true,
+  },
+  "jp-jantar-mantar": { file: "jaipur-jantar-mantar", width: 853, height: 853, small: true },
 } satisfies Record<string, SiteImage>;
 
 export type ImageName = keyof typeof siteImages;

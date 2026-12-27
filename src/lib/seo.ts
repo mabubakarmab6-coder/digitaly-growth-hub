@@ -33,6 +33,7 @@ const organization: Node = {
   "@type": "ProfessionalService",
   "@id": ORGANIZATION_ID,
   name: "DigitalyMarket",
+  alternateName: "Digitaly Market",
   url: absolute("/"),
   description:
     "DigitalyMarket is a digital marketing consultancy based in Jaipur, India. It works with businesses anywhere on websites, online stores and marketplaces, paid marketing, SEO, GEO, and tracking.",
@@ -106,10 +107,14 @@ interface PageSeo {
   trail?: Crumb[];
   pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ProfilePage";
   modified?: string;
+  /** Only for a page that also shows the number. */
+  telephone?: string;
   mainEntity?: Node;
   /** What the page is about, such as a Service or an article. */
   nodes?: Node[];
   faqs?: FaqItem[];
+  /** Language of the text, when it is not American English. */
+  language?: string;
   og?: "website" | "article" | "profile";
   extraMeta?: { property?: string; name?: string; content: string }[];
 }
@@ -123,7 +128,7 @@ export function pageHead(page: PageSeo) {
     ? [{ label: "Home", href: "/" }, ...(page.trail ?? []), { label: page.crumb, href: page.path }]
     : [];
   const graph: Node[] = [
-    organization,
+    page.telephone ? { ...organization, telephone: page.telephone } : organization,
     founder,
     website,
     {
@@ -132,7 +137,7 @@ export function pageHead(page: PageSeo) {
       url,
       name: page.title,
       description: page.description,
-      inLanguage: "en-US",
+      inLanguage: page.language ?? "en-US",
       isPartOf: { "@id": WEBSITE_ID },
       primaryImageOfPage: { "@type": "ImageObject", url: preview, width: 1200, height: 630 },
       ...(page.modified ? { dateModified: page.modified } : {}),

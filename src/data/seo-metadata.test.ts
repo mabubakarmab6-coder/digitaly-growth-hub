@@ -8,7 +8,7 @@ const publicOrigin = "https://digitalymarket.com";
 test("all public sitemap pages have unique titles and descriptions and self-referencing social metadata", async () => {
   const xml = await (await fetch(`${origin}/sitemap.xml`)).text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1] ?? "");
-  assert.equal(urls.length, 33);
+  assert.equal(urls.length, 34);
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   for (const url of urls) {

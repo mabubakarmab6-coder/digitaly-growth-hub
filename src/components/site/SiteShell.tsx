@@ -4,11 +4,23 @@ import { FooterLocation } from "./FooterLocation";
 import { ExternalLink, SiteLink } from "./parts";
 import { SiteHeader } from "./SiteHeader";
 
-function SiteFooter() {
+/** What a page can change about the frame around it. */
+export interface ShellOptions {
+  /** Extra class on the frame, for a page with its own look. */
+  className?: string;
+  /** Language of the page's text, when it is not American English. */
+  lang?: string;
+  /** Takes the place of the footer's address and map. */
+  footerTop?: ReactNode;
+  /** Goes under the footer's small print. */
+  footerNote?: ReactNode;
+}
+
+function SiteFooter({ footerTop, footerNote }: ShellOptions) {
   return (
     <footer>
       <div className="w">
-        <FooterLocation />
+        {footerTop ?? <FooterLocation />}
         <div className="foot-row">
           <span>© {new Date().getFullYear()} DigitalyMarket</span>
           <a href={`mailto:${CONTACT_EMAIL}`} className="foot-mail">
@@ -28,20 +40,24 @@ function SiteFooter() {
           brand names belong to their owners. Mentioning them doesn’t mean they endorse or partner
           with us.
         </p>
+        {footerNote}
       </div>
     </footer>
   );
 }
 
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, ...options }: ShellOptions & { children: ReactNode }) {
   return (
-    <div className="site">
+    <div
+      className={options.className ? `site ${options.className}` : "site"}
+      {...(options.lang ? { lang: options.lang } : {})}
+    >
       <a className="skip" href="#main">
         Skip to content
       </a>
       <SiteHeader />
       <main id="main">{children}</main>
-      <SiteFooter />
+      <SiteFooter {...options} />
     </div>
   );
 }

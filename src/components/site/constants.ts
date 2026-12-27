@@ -1,5 +1,9 @@
 export const SITE_URL = "https://digitalymarket.com";
 export const CONTACT_EMAIL = "mohammad@digitalymarket.com";
+/** For the Jaipur page only (WhatsApp and calls), by the owner’s decision. The rest of the site uses the form and email. */
+export const CONTACT_PHONE = "+91 77349 05729";
+export const CONTACT_PHONE_HREF = "tel:+917734905729";
+export const WHATSAPP_URL = "https://wa.me/917734905729";
 export const CONTACT_PATH = "/contact";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/digitalymarket/";
 export const MAP_URL = "https://maps.app.goo.gl/2L7PwnkLXAcJ3Zsq5";

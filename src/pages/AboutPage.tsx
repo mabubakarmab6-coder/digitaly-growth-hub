@@ -1,4 +1,5 @@
-import { CtaStrip, DataTable, Photo, Section, SiteLink, image } from "@/components/site/parts";
+import { CtaStrip, DataTable, Faq, Photo, Section, SiteLink, image } from "@/components/site/parts";
+import { faqs } from "@/data/faqs";
 
 export function AboutPage() {
   return (
@@ -115,6 +116,7 @@ export function AboutPage() {
           />
         </div>
       </Section>
+      <Faq title="About our name" items={faqs.about} />
       <CtaStrip
         title="That’s us. What about you?"
         line="Tell us about the business and what’s been bothering you."

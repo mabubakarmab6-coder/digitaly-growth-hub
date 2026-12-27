@@ -9,9 +9,9 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       path: "/",
-      title: "Digital Marketing Consultancy for Growing Businesses",
+      title: "Digitaly Market: Digital Marketing Consultancy",
       description:
-        "Not sure what’s holding your business back online? DigitalyMarket helps with websites, marketplaces, ads, SEO, GEO, and tracking. Start with the problem.",
+        "DigitalyMarket (Digitaly Market) is a Jaipur-based consultancy for websites, marketplaces, ads, SEO, GEO, and tracking. Tell us what isn’t working.",
       preview: "home",
       faqs: faqs.home,
       nodes: [

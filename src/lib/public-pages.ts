@@ -1,6 +1,7 @@
 import { articles } from "@/data/articles";
 import { FOUNDER_PAGE_MODIFIED } from "@/data/founder";
 import { industries } from "@/data/industries";
+import { jaipur } from "@/data/jaipur";
 import { services } from "@/data/services";
 import { projects } from "@/data/work";
 
@@ -60,3 +61,11 @@ export const publicPages: Record<string, PublicPage[]> = {
   ],
   Policies: [{ path: "/privacy", name: "Privacy Policy", summary: "Data and cookies." }],
 };
+
+/**
+ * Pages for search and directory visitors only. They are in the sitemap, but no page, menu,
+ * footer or llms.txt on this site may link to them (owner's decision).
+ */
+export const searchOnlyPages: PublicPage[] = [
+  { path: jaipur.path, name: jaipur.name, summary: jaipur.metaDescription },
+];

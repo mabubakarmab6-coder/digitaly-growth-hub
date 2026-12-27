@@ -79,7 +79,7 @@ test("sitemap uses page-specific article and founder dates and omits fallback da
   assert.equal(response.status, 200);
   const xml = await response.text();
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1] ?? "");
-  assert.equal(entries.length, 33);
+  assert.equal(entries.length, 34);
   for (const entry of entries) {
     const article = articles.find((item) => entry.includes(`/insights/${item.slug}</loc>`));
     if (article) {

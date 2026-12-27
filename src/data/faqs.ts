@@ -59,6 +59,23 @@ export const faqs = {
         "You’re welcome to write. Put “Hiring” or “Partnership” in your message, so it’s easy to spot.",
     },
   ],
+  about: [
+    {
+      question: "Is it DigitalyMarket or Digitaly Market?",
+      answer:
+        "Both are us. We write DigitalyMarket as one word on this site. Our Google Business Profile and some directories show Digitaly Market as two words. It’s the same consultancy in Jaipur, led by M. Abubakar.",
+    },
+    {
+      question: "What does DigitalyMarket do?",
+      answer:
+        "DigitalyMarket is a digital marketing consultancy. We work on websites, online stores and marketplaces, paid marketing, SEO, Generative Engine Optimization (GEO), and tracking.",
+    },
+    {
+      question: "Is DigitalyMarket the same as “digital market” or “digital marketing”?",
+      answer:
+        "No. Search engines sometimes read our name as a typing mistake. DigitalyMarket is a business name, and our official website is digitalymarket.com.",
+    },
+  ],
   home: [
     {
       question: "Do I need to know which service I want?",

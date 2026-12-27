@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DigitalMarketingJaipurRouteImport } from './routes/digital-marketing-jaipur'
 import { Route as FounderRouteImport } from './routes/founder'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
@@ -40,6 +41,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DigitalMarketingJaipurRoute = DigitalMarketingJaipurRouteImport.update({
+  id: '/digital-marketing-jaipur',
+  path: '/digital-marketing-jaipur',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FounderRoute = FounderRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/digital-marketing-jaipur': typeof DigitalMarketingJaipurRoute
   '/founder': typeof FounderRoute
   '/insights': typeof InsightsRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/digital-marketing-jaipur': typeof DigitalMarketingJaipurRoute
   '/founder': typeof FounderRoute
   '/insights': typeof InsightsRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/digital-marketing-jaipur': typeof DigitalMarketingJaipurRoute
   '/founder': typeof FounderRoute
   '/insights': typeof InsightsRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/digital-marketing-jaipur'
     | '/founder'
     | '/insights'
     | '/llms.txt'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/digital-marketing-jaipur'
     | '/founder'
     | '/insights'
     | '/llms.txt'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/digital-marketing-jaipur'
     | '/founder'
     | '/insights'
     | '/llms.txt'
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  DigitalMarketingJaipurRoute: typeof DigitalMarketingJaipurRoute
   FounderRoute: typeof FounderRoute
   InsightsRoute: typeof InsightsRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
@@ -273,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digital-marketing-jaipur': {
+      id: '/digital-marketing-jaipur'
+      path: '/digital-marketing-jaipur'
+      fullPath: '/digital-marketing-jaipur'
+      preLoaderRoute: typeof DigitalMarketingJaipurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/founder': {
@@ -380,6 +400,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  DigitalMarketingJaipurRoute: DigitalMarketingJaipurRoute,
   FounderRoute: FounderRoute,
   InsightsRoute: InsightsRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,

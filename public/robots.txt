@@ -53,6 +53,12 @@ User-agent: Claude-User
 User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: Perplexity-User
+User-agent: Amazonbot
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: meta-externalfetcher
 Allow: /
 Disallow: /api/
 Disallow: /_serverFn/

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
+import { faqs } from "@/data/faqs";
 import { ORGANIZATION_ID } from "@/data/founder";
 import { pageHead } from "@/lib/seo";
 import { AboutPage } from "@/pages/AboutPage";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/about")({
       crumb: "About",
       pageType: "AboutPage",
       mainEntity: { "@id": ORGANIZATION_ID },
+      faqs: faqs.about,
     }),
   component: () => (
     <SiteShell>

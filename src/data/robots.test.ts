@@ -24,6 +24,12 @@ const allowedAgents = [
   "ClaudeBot",
   "PerplexityBot",
   "Perplexity-User",
+  "Amazonbot",
+  "Amzn-SearchBot",
+  "Amzn-User",
+  "DuckAssistBot",
+  "MistralAI-User",
+  "meta-externalfetcher",
 ];
 
 test("recognized search, social, and AI agents may crawl public content", () => {

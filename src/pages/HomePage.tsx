@@ -342,8 +342,9 @@ export function HomePage() {
           Six ways we can help, and when you’d need each one
         </h2>
         <p className="lead" style={{ maxWidth: "44em" }}>
-          DigitalyMarket is a digital marketing consultancy based in Jaipur, India. We work by email
-          with businesses anywhere on websites, online stores, ads, search, and tracking.
+          DigitalyMarket, also written Digitaly Market, is a digital marketing consultancy based in
+          Jaipur, India. We work with businesses anywhere on websites, online stores, ads, search,
+          and tracking.
         </p>
         <ServicePicker />
       </Section>

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/llms.txt")({
         );
         const text = [
           "# DigitalyMarket",
-          "> DigitalyMarket is a digital marketing consultancy based in Jaipur, India, founded and led by M. Abubakar. It works by email with businesses anywhere on websites, online stores and marketplaces, paid marketing, SEO, GEO, and tracking.",
+          "> DigitalyMarket (also written Digitaly Market) is a digital marketing consultancy based in Jaipur, India, founded and led by M. Abubakar. It works with businesses anywhere on websites, online stores and marketplaces, paid marketing, SEO, GEO, and tracking.",
           `Contact: ${CONTACT_EMAIL}. LinkedIn: ${LINKEDIN_URL}. Results shown on the site come from the founder's past jobs, not from DigitalyMarket clients. SehatCrunch is a demo store and Gems Gallery is a portfolio project.`,
           ...sections,
         ].join("\n\n");

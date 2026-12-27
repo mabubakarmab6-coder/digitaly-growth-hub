@@ -808,6 +808,11 @@ details[open] .v {
 .article-title {
   font-size: clamp(40px, 4.4vw, 62px);
 }
+/* Plain links inside text keep the text color, not the browser's blue. */
+.p a:not([class]),
+.lead a:not([class]) {
+  color: inherit;
+}
 .tag a {
   color: var(--ink);
 }
