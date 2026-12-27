@@ -112,9 +112,7 @@ export function InsightsPage() {
                 textDecoration: "none",
               }}
             >
-              <h3 className="h3">
-                What Is E-Commerce SEO? A Complete Guide to Growing Organic Sales
-              </h3>
+              <h3 className="h3">What Is E-Commerce SEO? A Guide to Growing Organic Sales</h3>
               <span className="p">Help product pages show up without paying for each click.</span>
             </SiteLink>
           </div>
@@ -144,7 +142,7 @@ export function InsightsPage() {
                 textDecoration: "none",
               }}
             >
-              <h3 className="h3">What Is SEO? The Ultimate Guide to Search Engine Optimization</h3>
+              <h3 className="h3">What Is SEO? A Plain Guide to Search Engine Optimization</h3>
               <span className="p">How search works, and what you can influence.</span>
             </SiteLink>
             <SiteLink

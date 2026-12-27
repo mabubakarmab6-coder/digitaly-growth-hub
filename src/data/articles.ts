@@ -685,7 +685,7 @@ export const articles: Article[] = [
     metaTitle: "What Is E-Commerce SEO? A Guide for Stores",
     metaDescription:
       "What e-commerce SEO is, how it differs from regular SEO, and how to help product and category pages show up in search.",
-    title: "What Is E-Commerce SEO? A Complete Guide to Growing Organic Sales",
+    title: "What Is E-Commerce SEO? A Guide to Growing Organic Sales",
     shortTitle: "What Is E-Commerce SEO?",
     teaser: "Help product pages show up without paying for each click.",
     crumb: "E-commerce SEO",
@@ -693,7 +693,7 @@ export const articles: Article[] = [
     image: "svc-web",
     imageAlt: "Hands typing on a laptop at a white desk",
     published: "2026-08-19",
-    modified: "2026-12-25",
+    modified: "2026-12-27",
     blocks: [
       {
         type: "text",
@@ -772,7 +772,7 @@ export const articles: Article[] = [
     metaTitle: "What Is SEO? How Search Engine Optimization Works",
     metaDescription:
       "What SEO is, how Google finds and ranks pages, what you can influence, and what no one can promise you.",
-    title: "What Is SEO? The Ultimate Guide to Search Engine Optimization",
+    title: "What Is SEO? A Plain Guide to Search Engine Optimization",
     shortTitle: "What Is SEO?",
     teaser: "How search works, and what you can influence.",
     crumb: "SEO",
@@ -780,7 +780,7 @@ export const articles: Article[] = [
     image: "svc-open",
     imageAlt: "An open sign hanging on a shop door",
     published: "2026-08-15",
-    modified: "2026-12-25",
+    modified: "2026-12-27",
     blocks: [
       {
         type: "text",

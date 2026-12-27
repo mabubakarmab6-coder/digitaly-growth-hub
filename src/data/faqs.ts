@@ -36,7 +36,7 @@ export const faqs = {
     },
     {
       question: "Where can I read what he writes?",
-      answer: "His guides are in Insights. Shorter personal notes are on his own site.",
+      answer: "His guides are in Insights, on this site.",
     },
   ],
   contact: [

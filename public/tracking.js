@@ -176,6 +176,7 @@
       if (h === location.hostname.replace(/^www\./, "")) return;
       if (h === ROOT) track("property_switch", { destination_property: "DyM", cta_location: region(a) });
       else if (h === "mabubakar." + ROOT) track("property_switch", { destination_property: "MA", cta_location: region(a) });
+      else if (h === "wa.me") track("contact_click", { contact_method: "whatsapp", cta_location: region(a) });
       else if (/(^|\.)linkedin\.com$/.test(h)) track("contact_click", { contact_method: "linkedin", cta_location: region(a) });
     }
   }, true);

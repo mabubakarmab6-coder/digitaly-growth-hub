@@ -156,7 +156,7 @@ export function FounderPage() {
             <h2 className="h2">Two sites, one person</h2>
             <p className="lead">
               DigitalyMarket is where you hire us. His own site covers his background, past roles,
-              and personal notes.
+              and how he works.
             </p>
             <SiteLink className="lnk" href="/work/m-abubakar">
               How we built his site

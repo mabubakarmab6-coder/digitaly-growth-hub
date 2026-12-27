@@ -15,4 +15,4 @@ export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/growwithabubaka
  * Date of the last substantive change to the founder page's own content.
  * Used for both ProfilePage.dateModified and the page's sitemap lastmod.
  */
-export const FOUNDER_PAGE_MODIFIED = "2026-12-25";
+export const FOUNDER_PAGE_MODIFIED = "2026-12-27";

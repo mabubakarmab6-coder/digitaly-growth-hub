@@ -18,7 +18,7 @@ mabubakar.digitalymarket.com (MA). Both sites must serve the same file; only `da
 | `inquiry_start` | First field edited | `form_name` |
 | `inquiry_error` | Validation or submission fails | `error_type` |
 | `cta_click` | A link that opens the inquiry form is clicked | `cta_text`, `cta_location` |
-| `contact_click` | Email, phone or LinkedIn link is clicked | `contact_method`, `lead_type`, `cta_location` |
+| `contact_click` | Email, phone, WhatsApp or LinkedIn link is clicked | `contact_method`, `lead_type`, `cta_location` |
 | `property_switch` | A link between DyM and MA is clicked | `destination_property`, `cta_location` |
 
 Every event also carries `website_property`, `page_type` and `contract_version`.
