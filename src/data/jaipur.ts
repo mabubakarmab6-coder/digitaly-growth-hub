@@ -303,8 +303,6 @@ export const jaipur = {
     "Two or three lines are enough, in Hindi or English. Your message goes to our founder, and you’ll get a reply.",
   endCta: "WhatsApp us",
   endCallCta: "Call",
-  footerTitle: "Right here in Jaipur",
-  footerText: "Want to meet? Drop us a message, and we’ll fix a time that suits you.",
 };
 
 interface PhotoCredit {

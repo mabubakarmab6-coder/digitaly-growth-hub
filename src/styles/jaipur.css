@@ -362,16 +362,6 @@
 .jp-gate {
   fill: var(--note);
 }
-.jp-meet {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 16px clamp(20px, 2.6vw, 44px);
-}
-.jp-meet .h2 {
-  font-size: clamp(30px, 2.8vw, 40px);
-}
-.jp-meet p {
-  margin: 0;
-}
 footer .jp-credits {
   margin-top: 10px;
   padding: 0;
@@ -395,10 +385,6 @@ footer .jp-credits a {
   }
 }
 @media (max-width: 860px) {
-  .jp-meet {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-  }
   .jp-hero .two {
     gap: 18px;
   }

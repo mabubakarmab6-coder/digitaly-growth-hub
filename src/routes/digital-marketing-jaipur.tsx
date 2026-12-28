@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CONTACT_PHONE, MAP_URL } from "@/components/site/constants";
-import { ExternalButton, ExternalLink } from "@/components/site/parts";
+import { CONTACT_PHONE } from "@/components/site/constants";
+import { ExternalLink } from "@/components/site/parts";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ORGANIZATION_ID } from "@/data/founder";
 import { jaipur, photoCredits, type JaipurPhoto } from "@/data/jaipur";
@@ -31,18 +31,6 @@ const imageNodes = photos.flatMap(({ photo, alt }) => {
     contentLocation: { "@type": "Place", name: "Jaipur, Rajasthan, India" },
   };
 });
-
-function FooterMeet() {
-  return (
-    <div className="foot jp-meet">
-      <h2 className="h2">{jaipur.footerTitle}</h2>
-      <p>{jaipur.footerText}</p>
-      <ExternalButton href={MAP_URL} yellow>
-        Find us on the map
-      </ExternalButton>
-    </div>
-  );
-}
 
 function PhotoCredits() {
   return (
@@ -97,7 +85,7 @@ export const Route = createFileRoute("/digital-marketing-jaipur")({
     return { ...head, links: [...head.links, { rel: "stylesheet", href: jaipurCss }] };
   },
   component: () => (
-    <SiteShell className="jp" lang="en-IN" footerTop={<FooterMeet />} footerNote={<PhotoCredits />}>
+    <SiteShell className="jp" lang="en-IN" footerNote={<PhotoCredits />}>
       <JaipurPage />
     </SiteShell>
   ),

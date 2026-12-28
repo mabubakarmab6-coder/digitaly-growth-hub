@@ -10,17 +10,15 @@ export interface ShellOptions {
   className?: string;
   /** Language of the page's text, when it is not American English. */
   lang?: string;
-  /** Takes the place of the footer's address and map. */
-  footerTop?: ReactNode;
   /** Goes under the footer's small print. */
   footerNote?: ReactNode;
 }
 
-function SiteFooter({ footerTop, footerNote }: ShellOptions) {
+function SiteFooter({ footerNote }: ShellOptions) {
   return (
     <footer>
       <div className="w">
-        {footerTop ?? <FooterLocation />}
+        <FooterLocation />
         <div className="foot-row">
           <span>© {new Date().getFullYear()} DigitalyMarket</span>
           <a href={`mailto:${CONTACT_EMAIL}`} className="foot-mail">
