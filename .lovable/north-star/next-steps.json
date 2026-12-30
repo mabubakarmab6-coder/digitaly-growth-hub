@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "run_id": "01a2c61a-1470-72f4-939b-217927e7b724",
+  "refreshed_at": "2026-12-30T08:41:20.326155795Z",
+  "nudged_at": "2026-12-30T08:30:18.877Z",
+  "title": "Next steps to more completed business inquiries",
+  "period": "December 23 to December 30, 2026",
+  "window": {
+    "from": "2026-12-23",
+    "to": "2026-12-30",
+    "visits": 57
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "email-matching-businesses",
+      "lane": "reach",
+      "title": "Email businesses that fit your services",
+      "status": "open",
+      "why": "57 visits came in the last 7 days, down from 86 the week before, and 7 of them came from Google.",
+      "problem": "Too few businesses find the site to send an inquiry",
+      "cause": "Most visits come straight to the site and only 7 of 57 found it through Google, so few new businesses ever see the offer.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Businesses that submit a completed inquiry each month",
+        "window_days": 30
+      },
+      "cta": "Find businesses to email",
+      "change": "Pick 20 manufacturing or local businesses and send each a short personal note inviting a reply.",
+      "message": "Find 20 businesses that fit my services, such as manufacturing or local businesses, and draft a short personal email for each that invites them to tell us what isn't working. Visits fell to 57 in the last 7 days from 86 the week before. This is step email-matching-businesses in .lovable/north-star/next-steps.json.",
+      "surface": "builder",
+      "journey_step": "Arrived on the site",
+      "context": "Visits, December 23 to 30, 2026, leaving out declared bots: 57, against 86 the 7 days before. Sources: 41 of 57 with no referrer, 8 from the site's own domain, 7 from Google, 1 other. Industry pages drew visits (manufacturing B2B 4, professional services 2, local business 2). Find contacts with the find-outreach-contacts skill and choose the channel with the marketing skill. Drafts only; the owner sends them."
+    },
+    {
+      "id": "home-page-work-video",
+      "lane": "reach",
+      "title": "Make a short video of your client work for the home page",
+      "status": "open",
+      "why": "23 of 57 visits opened the home page, and 5 of 57 reached the Contact page.",
+      "problem": "Home page visitors read about your work but don't see it in action",
+      "cause": "The home page shows results in text and still pictures only, so a first-time visitor has to take the work on trust.",
+      "kind": "feature",
+      "source": "video",
+      "target": {
+        "metric": "Businesses that submit a completed inquiry each month",
+        "window_days": 30
+      },
+      "cta": "Make a work video",
+      "change": "Add a 30-second video near the top of the home page showing sites and results you built.",
+      "message": "Make a 30-second video of the websites and results we've built for clients and put it near the top of the home page. 23 of 57 visits this week opened the home page and only 5 reached the Contact page. Ask me which projects to show. This is step home-page-work-video in .lovable/north-star/next-steps.json.",
+      "surface": "builder",
+      "journey_step": "Arrived on the site",
+      "context": "The site has no video today. Visits December 23 to 30, 2026: 57; home page 23; a service, industry or work page 24; Contact page 5. Make it with the video-router skill; a video spends credits. Keep the approved logo and Title Case headings."
+    },
+    {
+      "id": "inquiry-confirmation-email",
+      "lane": "polish",
+      "title": "Email each business a copy of its inquiry",
+      "status": "open",
+      "problem": "Businesses that send an inquiry get nothing in their inbox",
+      "cause": "After sending, people see a thank-you on screen but get no email, so nothing reminds them who they wrote to or what comes next.",
+      "kind": "feature",
+      "source": "code",
+      "cta": "Send an inquiry copy",
+      "change": "Email each sender their answers and when to expect a reply, right after the form is sent.",
+      "message": "After a business sends the contact form, email them a short copy of what they sent and when to expect our reply. Today they only see a thank-you on screen. Ask me what reply time to promise. This is step inquiry-confirmation-email in .lovable/north-star/next-steps.json.",
+      "surface": "builder",
+      "context": "The form already saves each inquiry, emails the team a notification and forwards it to the owner's sheet; only the team email exists. Add a second email template for the sender through the app's existing email sending, sent only once the inquiry is saved, so no new service is needed. Keep the form itself visually unchanged, as the owner asked."
+    },
+    {
+      "id": "check-app-for-bugs",
+      "lane": "launch",
+      "title": "Check the site for bugs",
+      "status": "open",
+      "problem": "The site hasn't had a bug check yet",
+      "cause": "A check looks through the site and lists what is broken, so you can pick what to fix.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check for bugs",
+      "change": "Run a bug check across the whole site, the contact form included, and get a list to pick from.",
+      "message": "Check my site for bugs and list what you find so I can pick what to fix. It has never had a bug check. This is step check-app-for-bugs in .lovable/north-star/next-steps.json.",
+      "surface": "builder",
+      "context": "No bug check has run; the project has 362 files and saves inquiries in a backend. Project monitoring has no open findings. Use the check-for-bugs skill."
+    }
+  ]
+}
